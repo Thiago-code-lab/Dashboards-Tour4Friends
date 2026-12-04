@@ -2,6 +2,38 @@ import { expect, test } from '@playwright/test';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
+test('recarregar o laboratório preserva os filtros históricos sem aplicar o período de 2027', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('t4f-demo-source', 'relational-2027');
+    sessionStorage.setItem('t4f-data-mode', 'api');
+    localStorage.setItem(
+      't4f-preferences-v1',
+      JSON.stringify({
+        filters: {
+          start: '2024-01-01',
+          end: '2026-12-31',
+          route: 'all',
+          modality: 'all',
+          category: 'all',
+        },
+        thresholds: { attention: 75, critical: 85, costOverrun: 20 },
+        statuses: {},
+      }),
+    );
+  });
+  await page.goto('#/operacoes');
+  await expect(
+    page.getByRole('heading', { name: 'Entre no ambiente conectado', exact: true }),
+  ).toBeVisible();
+  const filters = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('t4f-preferences-v1')!).filters,
+  );
+  expect(filters.start).toBe('2024-01-01');
+  expect(filters.end).toBe('2026-12-31');
+});
+
 test('base 2027 alimenta os módulos, preserva moeda e permite voltar ao histórico', async ({
   page,
 }) => {
