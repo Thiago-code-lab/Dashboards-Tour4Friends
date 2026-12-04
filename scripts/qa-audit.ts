@@ -109,6 +109,7 @@ try {
   }
   for (let run = 0; run < 5; run++) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await context.addInitScript(() => localStorage.setItem('t4f-demo-source', 'historical'));
     const page = await context.newPage();
     const started = Date.now();
     await page.goto(
