@@ -20,8 +20,9 @@ export function IntelligencePanel({
   const futureMean = forecast.predictions.length
     ? forecast.predictions.reduce((sum, row) => sum + row.predicted, 0) /
       forecast.predictions.length
-    : 0;
-  const change = lastMean > 0 ? (100 * (futureMean - lastMean)) / lastMean : null;
+    : null;
+  const change =
+    lastMean > 0 && futureMean !== null ? (100 * (futureMean - lastMean)) / lastMean : null;
   const costCount = analysis.anomalies.filter(
     (row) => row.indicator === 'Custo por viajante-dia',
   ).length;
@@ -35,15 +36,19 @@ export function IntelligencePanel({
       impact: 'Erros de demanda afetam o volume mensal negociado.',
       action: selected
         ? 'Compare erro, amostra e faixa exploratória antes de contratar capacidade.'
-        : 'Amplie o histórico; use o fallback apenas como sensibilidade.',
+        : forecast.selected
+          ? 'Amplie o histórico; use o fallback apenas como sensibilidade.'
+          : 'Amplie o histórico antes de estimar demanda futura.',
     },
     {
       title: 'Tendência de planejamento',
       level: change !== null && Math.abs(change) >= 25 ? 'Atenção' : 'Informação',
       detected:
-        change === null
-          ? 'Sem média recente positiva para calcular variação.'
-          : `Média projetada ${number(futureMean)} contra ${number(lastMean)} nos seis meses recentes (${number(change)}%).`,
+        futureMean === null
+          ? 'Sem projeção disponível para calcular tendência.'
+          : change === null
+            ? 'Sem média recente positiva para calcular variação.'
+            : `Média projetada ${number(futureMean)} contra ${number(lastMean)} nos seis meses recentes (${number(change)}%).`,
       impact: 'A diferença pode refletir sazonalidade e não demonstra crescimento estrutural.',
       action: 'Confira saídas programadas e compromissos por etapa no simulador.',
     },

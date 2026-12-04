@@ -5,6 +5,8 @@ import { analyze } from '../src/lib/analytics/metrics';
 import { forecastDataset } from '../src/lib/forecasting/dataset';
 import { RELATIONAL_FILTERS } from '../src/lib/data-source';
 import { money, compactMoney } from '../src/lib/format';
+import { deriveAlerts } from '../src/lib/analytics/alerts';
+import { DEFAULT_THRESHOLDS } from '../src/lib/analytics/metrics';
 
 const raw = JSON.parse(
   readFileSync(new URL('../public/data/relational-2027/dataset.json', import.meta.url), 'utf8'),
@@ -28,6 +30,10 @@ describe('Base relacional 2027', () => {
     expect(view.pipeline).toBe(7400);
     expect(view.cost).toBeCloseTo(35172);
     expect(view.nps).toBe(50);
+    for (const month of view.monthly) expect(month.cost).toBeCloseTo(month.revenue * 0.4);
+    const alerts = deriveAlerts(data, RELATIONAL_FILTERS, DEFAULT_THRESHOLDS);
+    expect(alerts.some((alert) => alert.departureId === 'SAI-014')).toBe(false);
+    expect(alerts.some((alert) => alert.departureId === 'SAI-013')).toBe(true);
   });
 
   it('preserva Lisboa sem inventar duração, etapas ou vendas', () => {

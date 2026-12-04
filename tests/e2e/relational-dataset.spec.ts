@@ -10,6 +10,9 @@ test('base 2027 alimenta os módulos, preserva moeda e permite voltar ao histór
   await page.goto('#/');
   await expect(page.getByLabel('Base dos painéis')).toHaveValue('relational-2027');
   await expect(page.getByText('Visão consolidada · EUR')).toBeVisible();
+  await expect(
+    page.getByText('Sem projeção disponível para calcular tendência.', { exact: true }),
+  ).toBeVisible();
   await expect(page.getByText('20 reservas · valores em euros', { exact: false })).toBeVisible();
   await page.goto('#/reservas');
   await expect(

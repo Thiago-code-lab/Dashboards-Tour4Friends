@@ -119,7 +119,12 @@ export function analyze(data: Dataset, filters: Filters) {
     };
   });
   const bookingsByMonth = Map.groupBy(bookingRows, (b) => b.travelDate.slice(0, 7));
-  const costsByMonth = Map.groupBy(costs, (c) => c.date.slice(0, 7));
+  const costsByMonth = Map.groupBy(costs, (c) =>
+    (data.metadata.profile === 'relational_2027' ? depMap.get(c.departureId)!.date : c.date).slice(
+      0,
+      7,
+    ),
+  );
   const feedbackByMonth = Map.groupBy(feedback, (f) => f.date.slice(0, 7));
   const monthly = monthRange(
     data.metadata.profile === 'relational_2027' && filters.start < data.metadata.historyStart
