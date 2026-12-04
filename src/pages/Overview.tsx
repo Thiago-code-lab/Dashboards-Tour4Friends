@@ -14,7 +14,7 @@ import { useAnalysis } from '../app/context';
 import { PageHeading, GlobalFilters } from '../components/layout';
 import { Badge, Empty, Kpi, Panel, Progress } from '../components/ui';
 import { DemandChart, FinancialChart } from '../components/charts';
-import { compactMoney, dateLabel, money, number, percent, sum } from '../lib/format';
+import { dateLabel, number, percent, sum } from '../lib/format';
 import { useForecast } from '../hooks/useForecast';
 import { margin } from '../lib/analytics/metrics';
 import { useIntelligence } from '../hooks/useIntelligence';
@@ -22,7 +22,7 @@ import { IntelligencePanel } from '../components/intelligence-panel';
 import { PresentationGuide } from '../components/presentation-guide';
 
 export default function Overview() {
-  const { view, activeAlerts, insights, filters } = useAnalysis();
+  const { view, activeAlerts, insights, filters, data, money, compactMoney } = useAnalysis();
   const forecast = useForecast();
   const analysis = useIntelligence(forecast);
   const critical = activeAlerts.filter((a) => a.severity === 'critical');
@@ -45,7 +45,7 @@ export default function Overview() {
         <span>
           <i /> {dateLabel(filters.start)} a {dateLabel(filters.end)}
         </span>
-        <span>Visão consolidada · BRL</span>
+        <span>Visão consolidada · {data.metadata.currency}</span>
       </div>
       <div className="kpi-grid">
         <Kpi

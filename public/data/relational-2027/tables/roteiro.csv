@@ -1,0 +1,8 @@
+﻿codigo_roteiro;nome_completo;nome_curto;tipo;numero_dias;dias_caminhada;distancia_total_km
+ROT-001;Caminho Francês Completo - SJPP a Santiago de Compostela;Francês SJPP;a pé;40;32;785
+ROT-002;Caminho Francês desde Astorga - Astorga a Santiago de Compostela;Francês Astorga;a pé;18;12;263
+ROT-003;Caminho Francês Clássico - Sarria a Santiago de Compostela;Francês Sarria;a pé;11;5;118
+ROT-004;Caminho Português desde Lisboa a Santiago de Compostela;Português Lisboa;a pé;;;
+ROT-005;Caminho Português Central - Porto a Santiago de Compostela;Português Central;a pé;18;12;231.4
+ROT-006;Caminho Português da Costa - Porto a Santiago de Compostela;Português Costa;a pé;18;12;270
+ROT-007;Caminho Português Curto - Valença do Minho / Tui a Santiago de Compostela;Português Valença/Tui;a pé;12;6;122

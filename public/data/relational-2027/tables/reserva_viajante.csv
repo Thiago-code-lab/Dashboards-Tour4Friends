@@ -1,0 +1,38 @@
+﻿codigo_reserva;codigo_cliente;tipo_quarto
+RES-001;CLI-001;single
+RES-002;CLI-002;single
+RES-003;CLI-003;single
+RES-004;CLI-004;single
+RES-005;CLI-005;single
+RES-006;CLI-006;single
+RES-007;CLI-007;single
+RES-008;CLI-008;single
+RES-009;CLI-009;single
+RES-010;CLI-010;single
+RES-011;CLI-011;single
+RES-012;CLI-012;single
+RES-013;CLI-013;single
+RES-014;CLI-014;single
+RES-015;CLI-015;duplo casal
+RES-015;CLI-016;duplo casal
+RES-016;CLI-017;duplo casal
+RES-016;CLI-018;duplo casal
+RES-017;CLI-019;duplo casal
+RES-017;CLI-020;duplo casal
+RES-018;CLI-001;duplo casal
+RES-018;CLI-002;duplo casal
+RES-019;CLI-003;duplo twin
+RES-019;CLI-004;duplo twin
+RES-019;CLI-005;duplo twin
+RES-019;CLI-006;duplo twin
+RES-019;CLI-007;single
+RES-020;CLI-008;duplo twin
+RES-020;CLI-009;duplo twin
+RES-020;CLI-010;duplo twin
+RES-020;CLI-011;duplo twin
+RES-020;CLI-012;duplo twin
+RES-020;CLI-013;duplo twin
+RES-020;CLI-014;duplo twin
+RES-020;CLI-015;duplo twin
+RES-020;CLI-016;duplo twin
+RES-020;CLI-017;duplo twin

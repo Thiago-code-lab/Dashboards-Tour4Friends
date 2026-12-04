@@ -25,7 +25,6 @@ import {
 } from 'lucide-react';
 import { useApp } from '../app/context';
 import { dateLabel } from '../lib/format';
-import { DEFAULT_FILTERS } from '../lib/analytics/metrics';
 import type { Filters } from '../types/domain';
 import { dependentScope, historicalWays } from '../lib/analytics/route-scope';
 import { ConnectionBar } from './connection';
@@ -271,7 +270,7 @@ export function PageHeading({
 }
 
 export function GlobalFilters() {
-  const { data, filters, setFilters } = useApp();
+  const { data, filters, setFilters, defaultFilters } = useApp();
   const [draft, setDraft] = useState<Filters>(filters);
   const [error, setError] = useState('');
   useEffect(() => setDraft(filters), [filters]);
@@ -282,7 +281,8 @@ export function GlobalFilters() {
         : { ...previous, [key]: value },
     );
   const wayRoutes = (data?.routes ?? []).filter(
-    (route) => !draft.way || draft.way === 'all' || historicalWays[route.id] === draft.way,
+    (route) =>
+      !draft.way || draft.way === 'all' || (route.way ?? historicalWays[route.id]) === draft.way,
   );
   const routeOptions = wayRoutes.filter(
     (route) => draft.modality === 'all' || route.modality === draft.modality,
@@ -327,19 +327,23 @@ export function GlobalFilters() {
         </div>
       </label>
       <label>
-        <span>Caminho (histórico)</span>
+        <span>
+          {data?.metadata.profile === 'relational_2027' ? 'Caminho' : 'Caminho (histórico)'}
+        </span>
         <select
           aria-label="Filtrar caminho"
           value={draft.way ?? 'all'}
           onChange={(event) => change('way', event.target.value)}
         >
-          <option value="all">Histórico completo</option>
+          <option value="all">Todos os caminhos</option>
           <option>Francês</option>
           <option>Português</option>
         </select>
       </label>
       <label>
-        <span>Roteiro histórico</span>
+        <span>
+          {data?.metadata.profile === 'relational_2027' ? 'Roteiro' : 'Roteiro histórico'}
+        </span>
         <select
           aria-label="Filtrar roteiro"
           value={draft.route}
@@ -389,7 +393,7 @@ export function GlobalFilters() {
           aria-label="Limpar filtros"
           title="Limpar filtros"
           onClick={() => {
-            setFilters(DEFAULT_FILTERS);
+            setFilters(defaultFilters);
             setError('');
           }}
         >
@@ -397,8 +401,8 @@ export function GlobalFilters() {
         </button>
       </div>
       <p className="basis-full text-xs text-slate-600">
-        Histórico sintético em BRL; categorias originais preservadas. As sete partidas e os tiers
-        comerciais de 2027 estão no{' '}
+        Base sintética em {data?.metadata.currency ?? 'BRL'}; categorias da base selecionada. As
+        sete partidas e os tiers comerciais de 2027 estão no{' '}
         <Link to="/catalogo" className="underline">
           Catálogo e orçamento
         </Link>

@@ -93,6 +93,10 @@ jobs:
           python scripts/generate_demo_data.py
           git diff --exit-code -- public/data/demo.json
       - run: npm run data:validate
+      - name: Verify relational 2027 snapshot
+        run: |
+          npm run data:relational
+          git diff --exit-code -- public/data/relational-2027/dataset.json
       - run: npm test
       - name: Reproduce advanced analytical results
         run: npm run analytics:report

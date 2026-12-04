@@ -6,8 +6,10 @@ export interface DataRepository {
   load(signal?: AbortSignal): Promise<Dataset>;
 }
 export class StaticDataRepository implements DataRepository {
+  constructor(private readonly source: 'historical' | 'relational-2027' = 'historical') {}
   async load(signal?: AbortSignal): Promise<Dataset> {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/demo.json`, {
+    const path = this.source === 'historical' ? 'data/demo.json' : 'data/relational-2027/dataset.json';
+    const response = await fetch(`${import.meta.env.BASE_URL}${path}`, {
       signal,
       cache: 'no-store',
     });

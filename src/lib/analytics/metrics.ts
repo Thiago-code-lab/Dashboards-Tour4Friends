@@ -119,10 +119,17 @@ export function analyze(data: Dataset, filters: Filters) {
     };
   });
   const bookingsByMonth = Map.groupBy(bookingRows, (b) => b.travelDate.slice(0, 7));
-  const costsByMonth = Map.groupBy(costs, (c) => c.date.slice(0, 7));
+  const costsByMonth = Map.groupBy(costs, (c) =>
+    (data.metadata.profile === 'relational_2027' ? depMap.get(c.departureId)!.date : c.date).slice(
+      0,
+      7,
+    ),
+  );
   const feedbackByMonth = Map.groupBy(feedback, (f) => f.date.slice(0, 7));
   const monthly = monthRange(
-    filters.start,
+    data.metadata.profile === 'relational_2027' && filters.start < data.metadata.historyStart
+      ? data.metadata.historyStart
+      : filters.start,
     filters.end < data.metadata.historyEnd ? filters.end : data.metadata.historyEnd,
   ).map((month) => {
     const rows = bookingsByMonth.get(month) ?? [];
@@ -194,6 +201,7 @@ export function analyze(data: Dataset, filters: Filters) {
       (b) => b.totalAmount,
     );
   return {
+    currency: data.metadata.currency,
     bookings,
     confirmed,
     bookingRows,

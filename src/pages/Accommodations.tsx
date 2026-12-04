@@ -264,7 +264,8 @@ export default function Accommodations() {
               ),
             },
             { key: 'locality', label: 'Etapa', value: (a) => a.locality },
-            { key: 'category', label: 'Categoria', value: (a) => a.category },
+            { key: 'category', label: 'Categoria contratada', value: (a) => a.category },
+            { key: 'hotelCategory', label: 'Categoria do hotel', value: (a) => a.hotelCategory ?? a.category },
             {
               key: 'capacity',
               label: 'Vagas',

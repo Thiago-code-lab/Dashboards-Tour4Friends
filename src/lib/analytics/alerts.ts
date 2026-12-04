@@ -6,7 +6,14 @@ export function deriveAlerts(data: Dataset, filters: Filters, thresholds: Thresh
   const view = analyze(data, filters);
   const reference = data.metadata.referenceDate;
   const alerts: Alert[] = [];
-  const upcoming = view.departures.filter((d) => d.date >= reference);
+  const activeDepartures = new Set(
+    view.bookings.filter((b) => b.status !== 'cancelled').map((b) => b.departureId),
+  );
+  const upcoming = view.departures.filter(
+    (d) =>
+      d.date >= reference &&
+      (data.metadata.profile !== 'relational_2027' || activeDepartures.has(d.id)),
+  );
   const add = (alert: Alert) => alerts.push(alert);
   for (const dep of upcoming) {
     const days = (Date.parse(dep.date) - Date.parse(reference)) / 86400000;

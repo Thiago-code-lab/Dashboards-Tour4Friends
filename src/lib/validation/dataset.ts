@@ -3,6 +3,7 @@ import { datasetSchema, type Dataset } from '../../types/domain';
 /** Validate the complete snapshot before replacing any currently valid data. */
 export function validateDataset(input: unknown): Dataset {
   const data = datasetSchema.parse(input);
+  const relational = data.metadata.profile === 'relational_2027';
   const errors: string[] = [];
   const check = (condition: boolean, message: string) => {
     if (!condition) errors.push(message);
@@ -17,6 +18,12 @@ export function validateDataset(input: unknown): Dataset {
   const leads = new Map(data.leads.map((l) => [l.id, l]));
   const bookings = new Map(data.bookings.map((b) => [b.id, b]));
   const partners = new Map(data.partners.map((p) => [p.id, p]));
+  for (const route of data.routes) {
+    check(
+      relational || (route.days !== null && route.distanceKm !== null && route.stages.length > 0),
+      `${route.id}: roteiro histórico incompleto`,
+    );
+  }
   check(
     data.metadata.historyStart <= data.metadata.historyEnd &&
       data.metadata.historyEnd < data.metadata.referenceDate,
@@ -24,6 +31,7 @@ export function validateDataset(input: unknown): Dataset {
   );
   for (const dep of data.departures) {
     check(routes.has(dep.routeId), `${dep.id}: roteiro inexistente`);
+    check(routes.get(dep.routeId)?.days != null, `${dep.id}: duração do roteiro ausente`);
     check(
       dep.date <= dep.endDate && dep.transferDue <= dep.date,
       `${dep.id}: datas inconsistentes`,
@@ -36,12 +44,23 @@ export function validateDataset(input: unknown): Dataset {
     );
   }
   validateBookings(data, check);
-  for (const partner of data.partners)
-    check(routes.has(partner.routeId), `${partner.id}: roteiro inexistente`);
+  for (const partner of data.partners) {
+    check(
+      partner.routeId === null ? relational : routes.has(partner.routeId),
+      `${partner.id}: roteiro inexistente`,
+    );
+    check(
+      (partner.routeIds ?? []).every((routeId) => routes.has(routeId)),
+      `${partner.id}: vínculo de roteiro inválido`,
+    );
+  }
   for (const row of data.allocations) {
     const dep = deps.get(row.departureId);
     check(
-      !!dep && partners.get(row.partnerId)?.routeId === dep.routeId,
+      !!dep &&
+        !!partners.get(row.partnerId) &&
+        (partners.get(row.partnerId)?.routeIds?.includes(dep.routeId) ??
+          partners.get(row.partnerId)?.routeId === dep.routeId),
       `${row.id}: hospedagem/saída incompatíveis`,
     );
     check(
@@ -55,22 +74,36 @@ export function validateDataset(input: unknown): Dataset {
   }
   for (const row of data.costs) {
     const dep = deps.get(row.departureId);
-    check(!!dep && row.date === dep.date, `${row.id}: custo sem saída/data compatível`);
+    check(
+      !!dep && (relational || row.date === dep.date),
+      `${row.id}: custo sem saída/data compatível`,
+    );
+    check(
+      row.status !== 'realized' || row.date <= data.metadata.referenceDate,
+      `${row.id}: custo realizado após o corte`,
+    );
     check(
       (row.status === 'realized') === (!!dep && dep.date <= data.metadata.referenceDate),
       `${row.id}: status financeiro incompatível`,
     );
   }
+  const feedbackTravelers = new Set<string>();
   for (const row of data.feedback) {
     const booking = bookings.get(row.bookingId);
     const dep = booking && deps.get(booking.departureId);
     check(
       booking?.status === 'confirmed' &&
+        (!row.customerId || booking.travelerIds.includes(row.customerId)) &&
         !!dep &&
         row.date >= dep.endDate &&
         row.date <= data.metadata.referenceDate,
       `${row.id}: avaliação sem viagem concluída`,
     );
+    if (row.customerId) {
+      const pair = `${row.bookingId}/${row.customerId}`;
+      check(!feedbackTravelers.has(pair), `${row.id}: avaliação duplicada do viajante`);
+      feedbackTravelers.add(pair);
+    }
   }
   for (const row of data.payments) {
     const booking = bookings.get(row.bookingId);
@@ -146,7 +179,10 @@ function validateBookings(data: Dataset, check: (ok: boolean, message: string) =
       `${booking.id}: confirmação de reserva inativa`,
     );
     check(
-      !!lead && (lead.stage === 'won') === (booking.status === 'confirmed'),
+      !!lead &&
+        (data.metadata.profile === 'relational_2027'
+          ? lead.stage === 'won'
+          : (lead.stage === 'won') === (booking.status === 'confirmed')),
       `${booking.id}: conversão inconsistente`,
     );
     for (const customerId of booking.travelerIds) {

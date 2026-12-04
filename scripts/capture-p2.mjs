@@ -11,6 +11,8 @@ const captures = [];
 const errors = [];
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  // The academic report reconciles these captures against the original demo.json.
+  await page.addInitScript(() => localStorage.setItem('t4f-demo-source', 'historical'));
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());

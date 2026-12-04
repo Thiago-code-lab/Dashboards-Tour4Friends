@@ -1,5 +1,23 @@
 # T4F Performance
 
+## Base relacional 2027 nos painéis
+
+O seletor **Base dos painéis** carrega, por padrão, a base fictícia das 17 tabelas CSV entregues:
+20 reservas, 20 clientes, 7 roteiros e 350 pernoites. Valores em **EUR**, cenário em **24/10/2027**.
+Os indicadores são calculados a partir dessa base; a alternativa histórica em BRL continua disponível.
+A escolha e os filtros de cada base são preservados separadamente no navegador.
+
+O site público usa um snapshot estático validado, sem conexão com MySQL. Para atualizar, edite os
+CSVs em `public/data/relational-2027/tables`, execute `npm run data:relational`, revise os testes e
+publique o novo build. CSV/SQL originais podem ser baixados pelo botão da base selecionada.
+O snapshot não altera o laboratório PostgreSQL nem os preços documentais do Catálogo e orçamento.
+
+Lisboa mantém métricas desconhecidas nulas. Econômica/Alternativa e triplo não têm vendas inventadas.
+Hotéis atendem múltiplos roteiros e suas categorias reais ficam separadas das contratadas.
+Leads fechados representam contratos, inclusive os posteriormente pendentes/cancelados.
+A previsão fica indisponível: há apenas cinco meses completos, maio a setembro de 2027.
+As adaptações e demais limites aparecem na identificação da base e em Sobre e metodologia.
+
 ## P2 de Visualização de Dados · entrega para revisão
 
 Pacote específico em [docs/p2-visualizacao](docs/p2-visualizacao/README.md): auditoria da cadeia de PRs #4–#8, planejamento, narrativa dos dez capítulos, wireframe, capturas reais, sete análises rastreáveis, manual, comprovação PostgreSQL e roteiro de avaliação do parceiro. [Relatório acadêmico P2 em PDF](docs/p2-visualizacao/P2_Visualizacao_de_Dados_T4F_Performance.pdf).

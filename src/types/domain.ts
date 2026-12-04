@@ -28,7 +28,9 @@ export const datasetSchema = z.object({
     referenceDate: isoDate,
     historyStart: isoDate,
     historyEnd: isoDate,
-    currency: z.literal('BRL'),
+    currency: z.enum(['BRL', 'EUR']),
+    profile: z.literal('relational_2027').optional(),
+    notes: z.array(z.string().max(600)).optional(),
   }),
   routes: z.array(
     z.object({
@@ -37,12 +39,21 @@ export const datasetSchema = z.object({
       shortName: id,
       modality: z.enum(['A pé', 'Bicicleta', 'Cultural']),
       country: id,
-      days: count.positive(),
-      distanceKm: count,
-      stages: z.array(id).min(1),
+      days: count.positive().nullable(),
+      distanceKm: z.number().finite().nonnegative().nullable(),
+      stages: z.array(id),
+      way: z.enum(['Francês', 'Português']).optional(),
     }),
   ),
-  customers: z.array(z.object({ id, label: id })),
+  customers: z.array(
+    z.object({
+      id,
+      label: id,
+      city: id.optional(),
+      age: count.optional(),
+      sex: z.enum(['F', 'M']).optional(),
+    }),
+  ),
   departures: z.array(
     z.object({
       id,
@@ -66,7 +77,17 @@ export const datasetSchema = z.object({
       potentialValue: money,
     }),
   ),
-  partners: z.array(z.object({ id, name: id, routeId: id, locality: id })),
+  partners: z.array(
+    z.object({
+      id,
+      name: id,
+      routeId: id.nullable(),
+      routeIds: z.array(id).optional(),
+      locality: id,
+      rooms: count.positive().optional(),
+      category: categorySchema.optional(),
+    }),
+  ),
   allocations: z.array(
     z.object({
       id,
@@ -75,6 +96,7 @@ export const datasetSchema = z.object({
       locality: id,
       date: isoDate,
       category: categorySchema,
+      hotelCategory: categorySchema.optional(),
       capacity: count.positive(),
       confirmed: z.boolean(),
     }),
@@ -95,6 +117,7 @@ export const datasetSchema = z.object({
     z.object({
       id,
       bookingId: id,
+      customerId: id.optional(),
       date: isoDate,
       nps: count.max(10),
       service: count.max(10),

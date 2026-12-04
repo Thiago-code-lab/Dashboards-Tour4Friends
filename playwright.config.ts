@@ -6,6 +6,17 @@ export default defineConfig({
   timeout: 45000,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
+    // Legacy scenarios explicitly exercise their original BRL snapshot.
+    // Relational scenarios override this state to test the new default.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: 'http://127.0.0.1:4173',
+          localStorage: [{ name: 't4f-demo-source', value: 'historical' }],
+        },
+      ],
+    },
     baseURL: 'http://127.0.0.1:4173/Dashboards-Tour4Friends/',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

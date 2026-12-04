@@ -16,13 +16,13 @@ import {
 import { useAnalysis } from '../app/context';
 import { PageHeading, GlobalFilters } from '../components/layout';
 import { Badge, DataTable, Empty, Kpi, Panel } from '../components/ui';
-import { compactMoney, money, monthLabel, number, percent, sum } from '../lib/format';
+import { monthLabel, number, percent, sum } from '../lib/format';
 import { exportCsv } from '../lib/csv';
 import { Management } from '../components/management';
 
 const routeColors = ['#708fce', '#7F9A80', '#556e92', '#a4b9d0', '#576d60', '#b5bdd0'];
 export default function Routes() {
-  const { view } = useAnalysis();
+  const { view, money, compactMoney } = useAnalysis();
   const [params, setParams] = useSearchParams();
   const selected =
     view.routeStats.find((r) => r.id === params.get('roteiro')) ?? view.routeStats[0];
@@ -247,20 +247,27 @@ export default function Routes() {
               <div>
                 <h3>{selected.name}</h3>
                 <p>
-                  {selected.country} · {selected.days} dias · {selected.modality}
-                  {selected.distanceKm > 0 ? ` · ${selected.distanceKm} km ilustrativos` : ''}
+                  {selected.country} ·{' '}
+                  {selected.days === null ? 'Duração não informada' : `${selected.days} dias`} ·{' '}
+                  {selected.modality}
+                  {selected.distanceKm !== null && selected.distanceKm > 0
+                    ? ` · ${selected.distanceKm} km de referência`
+                    : ''}
                 </p>
               </div>
               <Badge tone="blue">Catálogo acadêmico</Badge>
             </div>
             <ol className="route-stages">
               {selected.stages.map((stage, i) => (
-                <li key={stage}>
+                <li key={`${selected.id}-${i}`}>
                   <span>{i + 1}</span>
                   <strong>{stage}</strong>
                 </li>
               ))}
             </ol>
+            {!selected.stages.length && (
+              <p className="panel-note">Etapas ainda não informadas para este roteiro.</p>
+            )}
             <div className="detail-metrics">
               <span>
                 Receita <strong>{money(selected.revenue)}</strong>

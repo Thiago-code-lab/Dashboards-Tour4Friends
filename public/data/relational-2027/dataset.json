@@ -1,0 +1,7363 @@
+{
+  "metadata": {
+    "source_type": "synthetic_demo",
+    "version": "t4f-relational-2027-v1",
+    "seed": 0,
+    "generatedAt": "2026-12-04T00:00:00Z",
+    "referenceDate": "2027-10-24",
+    "historyStart": "2027-05-01",
+    "historyEnd": "2027-09-30",
+    "currency": "EUR",
+    "profile": "relational_2027",
+    "notes": [
+      "Cenário fictício em 24/10/2027, derivado das 17 tabelas CSV entregues. Valores em EUR, sem conversão cambial.",
+      "20 reservas: 18 confirmadas, uma pendente e uma cancelada; 20 leads fechados representam contratos, não o funil completo.",
+      "Lisboa a pé sem duração, distância, etapas, preço ou vendas. Econômica/Alternativa e triplo sem tarifas ou vendas.",
+      "SJPP 40 dias/32 caminhadas é uma adaptação simulada com trechos longos; validar o percurso antes de uso comercial.",
+      "Custos consolidados em 40% das vendas ativas; não há rateio por fornecedor. Hotéis, confirmações e contatos são fictícios.",
+      "Categorias das vagas seguem o contrato. Onde não há Premium, o hotel é Conforto. Os dados preservam as duas categorias.",
+      "Previsão usa apenas maio a setembro de 2027: cinco meses completos, insuficientes para validação sazonal anual.",
+      "As proporções 70%/30% usam reservas; mulheres são 75% dos 20 clientes, aproximação de 73%."
+    ]
+  },
+  "routes": [
+    {
+      "id": "ROT-001",
+      "name": "Caminho Francês Completo - SJPP a Santiago de Compostela",
+      "shortName": "Francês SJPP",
+      "modality": "A pé",
+      "country": "Espanha / França",
+      "days": 40,
+      "distanceKm": 785,
+      "stages": [
+        "Madrid",
+        "Saint-Jean-Pied-de-Port",
+        "Roncesvalles",
+        "Zubiri",
+        "Pamplona",
+        "Puente la Reina",
+        "Estella",
+        "Los Arcos",
+        "Logroño",
+        "Nájera",
+        "Santo Domingo de la Calzada",
+        "Belorado",
+        "Burgos",
+        "Burgos",
+        "Hornillos del Camino",
+        "Castrojeriz",
+        "Frómista",
+        "Carrión de los Condes",
+        "Terradillos de los Templarios",
+        "Bercianos del Real Camino",
+        "Mansilla de las Mulas",
+        "León",
+        "León",
+        "Astorga",
+        "Foncebadón",
+        "Molinaseca",
+        "Cacabelos",
+        "Vega de Valcarce",
+        "O Cebreiro",
+        "Triacastela",
+        "Sarria",
+        "Portomarín",
+        "Palas de Rei",
+        "Arzúa",
+        "O Pedrouzo",
+        "Santiago de Compostela",
+        "Santiago de Compostela",
+        "Madrid"
+      ],
+      "way": "Francês"
+    },
+    {
+      "id": "ROT-002",
+      "name": "Caminho Francês desde Astorga - Astorga a Santiago de Compostela",
+      "shortName": "Francês Astorga",
+      "modality": "A pé",
+      "country": "Espanha",
+      "days": 18,
+      "distanceKm": 263,
+      "stages": [
+        "Madrid",
+        "Astorga",
+        "Foncebadón",
+        "Molinaseca",
+        "Cacabelos",
+        "Vega de Valcarce",
+        "O Cebreiro",
+        "Triacastela",
+        "Sarria",
+        "Portomarín",
+        "Palas de Rei",
+        "Arzúa",
+        "O Pedrouzo",
+        "Santiago de Compostela",
+        "Santiago de Compostela",
+        "Madrid"
+      ],
+      "way": "Francês"
+    },
+    {
+      "id": "ROT-003",
+      "name": "Caminho Francês Clássico - Sarria a Santiago de Compostela",
+      "shortName": "Francês Sarria",
+      "modality": "A pé",
+      "country": "Espanha",
+      "days": 11,
+      "distanceKm": 118,
+      "stages": [
+        "Madrid",
+        "Sarria",
+        "Portomarín",
+        "Palas de Rei",
+        "Arzúa",
+        "O Pedrouzo",
+        "Santiago de Compostela",
+        "Santiago de Compostela",
+        "Madrid"
+      ],
+      "way": "Francês"
+    },
+    {
+      "id": "ROT-004",
+      "name": "Caminho Português desde Lisboa a Santiago de Compostela",
+      "shortName": "Português Lisboa",
+      "modality": "A pé",
+      "country": "Portugal / Espanha",
+      "days": null,
+      "distanceKm": null,
+      "stages": [],
+      "way": "Português"
+    },
+    {
+      "id": "ROT-005",
+      "name": "Caminho Português Central - Porto a Santiago de Compostela",
+      "shortName": "Português Central",
+      "modality": "A pé",
+      "country": "Portugal / Espanha",
+      "days": 18,
+      "distanceKm": 231.4,
+      "stages": [
+        "Porto",
+        "São Pedro de Rates",
+        "Barcelos",
+        "Balugães",
+        "Ponte de Lima",
+        "Rubiães",
+        "Valença do Minho",
+        "O Porriño",
+        "Redondela",
+        "Pontevedra",
+        "Caldas de Reis",
+        "Padrón",
+        "Santiago de Compostela",
+        "Santiago de Compostela",
+        "Porto"
+      ],
+      "way": "Português"
+    },
+    {
+      "id": "ROT-006",
+      "name": "Caminho Português da Costa - Porto a Santiago de Compostela",
+      "shortName": "Português Costa",
+      "modality": "A pé",
+      "country": "Portugal / Espanha",
+      "days": 18,
+      "distanceKm": 270,
+      "stages": [
+        "Porto",
+        "Vila do Conde",
+        "Esposende",
+        "Viana do Castelo",
+        "Caminha",
+        "A Guarda",
+        "Oia",
+        "Baiona",
+        "Vigo",
+        "Redondela",
+        "Pontevedra",
+        "Caldas de Reis",
+        "Santiago de Compostela",
+        "Santiago de Compostela",
+        "Porto"
+      ],
+      "way": "Português"
+    },
+    {
+      "id": "ROT-007",
+      "name": "Caminho Português Curto - Valença do Minho / Tui a Santiago de Compostela",
+      "shortName": "Português Valença/Tui",
+      "modality": "A pé",
+      "country": "Portugal / Espanha",
+      "days": 12,
+      "distanceKm": 122,
+      "stages": [
+        "Valença do Minho",
+        "Tui",
+        "O Porriño",
+        "Redondela",
+        "Pontevedra",
+        "Caldas de Reis",
+        "Padrón",
+        "Santiago de Compostela",
+        "Santiago de Compostela",
+        "Tui"
+      ],
+      "way": "Português"
+    }
+  ],
+  "customers": [
+    {
+      "id": "CLI-001",
+      "label": "Mariana Almeida",
+      "city": "São Paulo - SP",
+      "age": 52,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-002",
+      "label": "Fernanda Costa",
+      "city": "Rio de Janeiro - RJ",
+      "age": 48,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-003",
+      "label": "Camila Oliveira",
+      "city": "Curitiba - PR",
+      "age": 61,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-004",
+      "label": "Patrícia Santos",
+      "city": "Belo Horizonte - MG",
+      "age": 55,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-005",
+      "label": "Juliana Rodrigues",
+      "city": "Porto Alegre - RS",
+      "age": 43,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-006",
+      "label": "Beatriz Lima",
+      "city": "Florianópolis - SC",
+      "age": 67,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-007",
+      "label": "Renata Pereira",
+      "city": "Campinas - SP",
+      "age": 58,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-008",
+      "label": "Luciana Ferreira",
+      "city": "Niterói - RJ",
+      "age": 49,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-009",
+      "label": "Cláudia Ribeiro",
+      "city": "Santos - SP",
+      "age": 63,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-010",
+      "label": "Sandra Martins",
+      "city": "Londrina - PR",
+      "age": 71,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-011",
+      "label": "Adriana Carvalho",
+      "city": "Joinville - SC",
+      "age": 45,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-012",
+      "label": "Cristina Gomes",
+      "city": "Ribeirão Preto - SP",
+      "age": 54,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-013",
+      "label": "Simone Araújo",
+      "city": "Vitória - ES",
+      "age": 60,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-014",
+      "label": "Vanessa Barbosa",
+      "city": "Caxias do Sul - RS",
+      "age": 42,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-015",
+      "label": "Helena Rocha",
+      "city": "São José dos Campos - SP",
+      "age": 33,
+      "sex": "F"
+    },
+    {
+      "id": "CLI-016",
+      "label": "Paulo Rocha",
+      "city": "Brasília - DF",
+      "age": 57,
+      "sex": "M"
+    },
+    {
+      "id": "CLI-017",
+      "label": "Carlos Teixeira",
+      "city": "São Paulo - SP",
+      "age": 64,
+      "sex": "M"
+    },
+    {
+      "id": "CLI-018",
+      "label": "Roberto Monteiro",
+      "city": "Rio de Janeiro - RJ",
+      "age": 50,
+      "sex": "M"
+    },
+    {
+      "id": "CLI-019",
+      "label": "Luiz Moreira",
+      "city": "Curitiba - PR",
+      "age": 69,
+      "sex": "M"
+    },
+    {
+      "id": "CLI-020",
+      "label": "João Correia",
+      "city": "Recife - PE",
+      "age": 78,
+      "sex": "M"
+    }
+  ],
+  "departures": [
+    {
+      "id": "SAI-001",
+      "routeId": "ROT-001",
+      "date": "2027-05-01",
+      "endDate": "2027-06-09",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-01"
+    },
+    {
+      "id": "SAI-002",
+      "routeId": "ROT-002",
+      "date": "2027-05-03",
+      "endDate": "2027-05-20",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-03"
+    },
+    {
+      "id": "SAI-003",
+      "routeId": "ROT-003",
+      "date": "2027-05-05",
+      "endDate": "2027-05-15",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-05"
+    },
+    {
+      "id": "SAI-004",
+      "routeId": "ROT-005",
+      "date": "2027-05-07",
+      "endDate": "2027-05-24",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-07"
+    },
+    {
+      "id": "SAI-005",
+      "routeId": "ROT-006",
+      "date": "2027-05-09",
+      "endDate": "2027-05-26",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-09"
+    },
+    {
+      "id": "SAI-006",
+      "routeId": "ROT-007",
+      "date": "2027-05-11",
+      "endDate": "2027-05-22",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-11"
+    },
+    {
+      "id": "SAI-007",
+      "routeId": "ROT-001",
+      "date": "2027-05-13",
+      "endDate": "2027-06-21",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-13"
+    },
+    {
+      "id": "SAI-008",
+      "routeId": "ROT-002",
+      "date": "2027-05-15",
+      "endDate": "2027-06-01",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-15"
+    },
+    {
+      "id": "SAI-009",
+      "routeId": "ROT-003",
+      "date": "2027-05-17",
+      "endDate": "2027-05-27",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-17"
+    },
+    {
+      "id": "SAI-010",
+      "routeId": "ROT-005",
+      "date": "2027-05-19",
+      "endDate": "2027-06-05",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-19"
+    },
+    {
+      "id": "SAI-011",
+      "routeId": "ROT-006",
+      "date": "2027-05-21",
+      "endDate": "2027-06-07",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-21"
+    },
+    {
+      "id": "SAI-012",
+      "routeId": "ROT-007",
+      "date": "2027-05-23",
+      "endDate": "2027-06-03",
+      "capacity": 1,
+      "transferConfirmed": true,
+      "transferDue": "2027-04-23"
+    },
+    {
+      "id": "SAI-013",
+      "routeId": "ROT-001",
+      "date": "2027-10-25",
+      "endDate": "2027-12-03",
+      "capacity": 1,
+      "transferConfirmed": false,
+      "transferDue": "2027-09-25"
+    },
+    {
+      "id": "SAI-014",
+      "routeId": "ROT-002",
+      "date": "2027-10-28",
+      "endDate": "2027-11-14",
+      "capacity": 1,
+      "transferConfirmed": false,
+      "transferDue": "2027-09-28"
+    },
+    {
+      "id": "SAI-015",
+      "routeId": "ROT-003",
+      "date": "2027-09-01",
+      "endDate": "2027-09-11",
+      "capacity": 2,
+      "transferConfirmed": true,
+      "transferDue": "2027-08-02"
+    },
+    {
+      "id": "SAI-016",
+      "routeId": "ROT-007",
+      "date": "2027-09-07",
+      "endDate": "2027-09-18",
+      "capacity": 2,
+      "transferConfirmed": true,
+      "transferDue": "2027-08-08"
+    },
+    {
+      "id": "SAI-017",
+      "routeId": "ROT-002",
+      "date": "2027-09-13",
+      "endDate": "2027-09-30",
+      "capacity": 2,
+      "transferConfirmed": true,
+      "transferDue": "2027-08-14"
+    },
+    {
+      "id": "SAI-018",
+      "routeId": "ROT-005",
+      "date": "2027-09-19",
+      "endDate": "2027-10-06",
+      "capacity": 2,
+      "transferConfirmed": true,
+      "transferDue": "2027-08-20"
+    },
+    {
+      "id": "SAI-019",
+      "routeId": "ROT-005",
+      "date": "2027-09-25",
+      "endDate": "2027-10-12",
+      "capacity": 5,
+      "transferConfirmed": true,
+      "transferDue": "2027-08-26"
+    },
+    {
+      "id": "SAI-020",
+      "routeId": "ROT-006",
+      "date": "2027-10-01",
+      "endDate": "2027-10-18",
+      "capacity": 10,
+      "transferConfirmed": true,
+      "transferDue": "2027-09-01"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "RES-001",
+      "customerId": "CLI-001",
+      "travelerIds": [
+        "CLI-001"
+      ],
+      "leadId": "LEAD-001",
+      "departureId": "SAI-001",
+      "bookedAt": "2026-12-12",
+      "confirmedAt": "2026-12-13",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 7400,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-002",
+      "customerId": "CLI-002",
+      "travelerIds": [
+        "CLI-002"
+      ],
+      "leadId": "LEAD-002",
+      "departureId": "SAI-002",
+      "bookedAt": "2026-12-14",
+      "confirmedAt": "2026-12-15",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 2440,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-003",
+      "customerId": "CLI-003",
+      "travelerIds": [
+        "CLI-003"
+      ],
+      "leadId": "LEAD-003",
+      "departureId": "SAI-003",
+      "bookedAt": "2026-12-16",
+      "confirmedAt": "2026-12-17",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 1980,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-004",
+      "customerId": "CLI-004",
+      "travelerIds": [
+        "CLI-004"
+      ],
+      "leadId": "LEAD-004",
+      "departureId": "SAI-004",
+      "bookedAt": "2026-12-18",
+      "confirmedAt": "2026-12-19",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 2280,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-005",
+      "customerId": "CLI-005",
+      "travelerIds": [
+        "CLI-005"
+      ],
+      "leadId": "LEAD-005",
+      "departureId": "SAI-005",
+      "bookedAt": "2026-12-20",
+      "confirmedAt": "2026-12-21",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 3250,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-006",
+      "customerId": "CLI-006",
+      "travelerIds": [
+        "CLI-006"
+      ],
+      "leadId": "LEAD-006",
+      "departureId": "SAI-006",
+      "bookedAt": "2026-12-22",
+      "confirmedAt": "2026-12-23",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 1580,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-007",
+      "customerId": "CLI-007",
+      "travelerIds": [
+        "CLI-007"
+      ],
+      "leadId": "LEAD-007",
+      "departureId": "SAI-007",
+      "bookedAt": "2026-12-24",
+      "confirmedAt": "2026-12-25",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 7400,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-008",
+      "customerId": "CLI-008",
+      "travelerIds": [
+        "CLI-008"
+      ],
+      "leadId": "LEAD-008",
+      "departureId": "SAI-008",
+      "bookedAt": "2026-12-26",
+      "confirmedAt": "2026-12-27",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 2440,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-009",
+      "customerId": "CLI-009",
+      "travelerIds": [
+        "CLI-009"
+      ],
+      "leadId": "LEAD-009",
+      "departureId": "SAI-009",
+      "bookedAt": "2026-12-28",
+      "confirmedAt": "2026-12-29",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 1980,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-010",
+      "customerId": "CLI-010",
+      "travelerIds": [
+        "CLI-010"
+      ],
+      "leadId": "LEAD-010",
+      "departureId": "SAI-010",
+      "bookedAt": "2026-12-30",
+      "confirmedAt": "2026-12-31",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 2280,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-011",
+      "customerId": "CLI-011",
+      "travelerIds": [
+        "CLI-011"
+      ],
+      "leadId": "LEAD-011",
+      "departureId": "SAI-011",
+      "bookedAt": "2027-01-01",
+      "confirmedAt": "2027-01-02",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 3250,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-012",
+      "customerId": "CLI-012",
+      "travelerIds": [
+        "CLI-012"
+      ],
+      "leadId": "LEAD-012",
+      "departureId": "SAI-012",
+      "bookedAt": "2027-01-03",
+      "confirmedAt": "2027-01-04",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 1580,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-013",
+      "customerId": "CLI-013",
+      "travelerIds": [
+        "CLI-013"
+      ],
+      "leadId": "LEAD-013",
+      "departureId": "SAI-013",
+      "bookedAt": "2027-06-07",
+      "confirmedAt": null,
+      "status": "pending",
+      "category": "Premium",
+      "totalAmount": 7400,
+      "formComplete": false,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-014",
+      "customerId": "CLI-014",
+      "travelerIds": [
+        "CLI-014"
+      ],
+      "leadId": "LEAD-014",
+      "departureId": "SAI-014",
+      "bookedAt": "2027-06-10",
+      "confirmedAt": null,
+      "status": "cancelled",
+      "category": "Conforto",
+      "totalAmount": 2440,
+      "formComplete": false,
+      "cancellationReason": "Desistência antes da confirmação e do primeiro pagamento."
+    },
+    {
+      "id": "RES-015",
+      "customerId": "CLI-015",
+      "travelerIds": [
+        "CLI-015",
+        "CLI-016"
+      ],
+      "leadId": "LEAD-015",
+      "departureId": "SAI-015",
+      "bookedAt": "2027-04-14",
+      "confirmedAt": "2027-04-15",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 2900,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-016",
+      "customerId": "CLI-017",
+      "travelerIds": [
+        "CLI-017",
+        "CLI-018"
+      ],
+      "leadId": "LEAD-016",
+      "departureId": "SAI-016",
+      "bookedAt": "2027-04-20",
+      "confirmedAt": "2027-04-21",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 2280,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-017",
+      "customerId": "CLI-019",
+      "travelerIds": [
+        "CLI-019",
+        "CLI-020"
+      ],
+      "leadId": "LEAD-017",
+      "departureId": "SAI-017",
+      "bookedAt": "2027-04-26",
+      "confirmedAt": "2027-04-27",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 4780,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-018",
+      "customerId": "CLI-001",
+      "travelerIds": [
+        "CLI-001",
+        "CLI-002"
+      ],
+      "leadId": "LEAD-018",
+      "departureId": "SAI-018",
+      "bookedAt": "2027-05-02",
+      "confirmedAt": "2027-05-03",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 3280,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-019",
+      "customerId": "CLI-003",
+      "travelerIds": [
+        "CLI-003",
+        "CLI-004",
+        "CLI-005",
+        "CLI-006",
+        "CLI-007"
+      ],
+      "leadId": "LEAD-019",
+      "departureId": "SAI-019",
+      "bookedAt": "2027-05-08",
+      "confirmedAt": "2027-05-09",
+      "status": "confirmed",
+      "category": "Premium",
+      "totalAmount": 12130,
+      "formComplete": true,
+      "cancellationReason": null
+    },
+    {
+      "id": "RES-020",
+      "customerId": "CLI-008",
+      "travelerIds": [
+        "CLI-008",
+        "CLI-009",
+        "CLI-010",
+        "CLI-011",
+        "CLI-012",
+        "CLI-013",
+        "CLI-014",
+        "CLI-015",
+        "CLI-016",
+        "CLI-017"
+      ],
+      "leadId": "LEAD-020",
+      "departureId": "SAI-020",
+      "bookedAt": "2027-05-14",
+      "confirmedAt": "2027-05-15",
+      "status": "confirmed",
+      "category": "Conforto",
+      "totalAmount": 17300,
+      "formComplete": true,
+      "cancellationReason": null
+    }
+  ],
+  "leads": [
+    {
+      "id": "LEAD-001",
+      "routeId": "ROT-001",
+      "category": "Premium",
+      "createdAt": "2026-12-02",
+      "channel": "Instagram",
+      "stage": "won",
+      "potentialValue": 7400
+    },
+    {
+      "id": "LEAD-002",
+      "routeId": "ROT-002",
+      "category": "Conforto",
+      "createdAt": "2026-12-04",
+      "channel": "indicação",
+      "stage": "won",
+      "potentialValue": 2440
+    },
+    {
+      "id": "LEAD-003",
+      "routeId": "ROT-003",
+      "category": "Premium",
+      "createdAt": "2026-12-06",
+      "channel": "site",
+      "stage": "won",
+      "potentialValue": 1980
+    },
+    {
+      "id": "LEAD-004",
+      "routeId": "ROT-005",
+      "category": "Conforto",
+      "createdAt": "2026-12-08",
+      "channel": "WhatsApp",
+      "stage": "won",
+      "potentialValue": 2280
+    },
+    {
+      "id": "LEAD-005",
+      "routeId": "ROT-006",
+      "category": "Premium",
+      "createdAt": "2026-12-10",
+      "channel": "Instagram",
+      "stage": "won",
+      "potentialValue": 3250
+    },
+    {
+      "id": "LEAD-006",
+      "routeId": "ROT-007",
+      "category": "Conforto",
+      "createdAt": "2026-12-12",
+      "channel": "indicação",
+      "stage": "won",
+      "potentialValue": 1580
+    },
+    {
+      "id": "LEAD-007",
+      "routeId": "ROT-001",
+      "category": "Premium",
+      "createdAt": "2026-12-14",
+      "channel": "site",
+      "stage": "won",
+      "potentialValue": 7400
+    },
+    {
+      "id": "LEAD-008",
+      "routeId": "ROT-002",
+      "category": "Conforto",
+      "createdAt": "2026-12-16",
+      "channel": "WhatsApp",
+      "stage": "won",
+      "potentialValue": 2440
+    },
+    {
+      "id": "LEAD-009",
+      "routeId": "ROT-003",
+      "category": "Premium",
+      "createdAt": "2026-12-18",
+      "channel": "Instagram",
+      "stage": "won",
+      "potentialValue": 1980
+    },
+    {
+      "id": "LEAD-010",
+      "routeId": "ROT-005",
+      "category": "Conforto",
+      "createdAt": "2026-12-20",
+      "channel": "indicação",
+      "stage": "won",
+      "potentialValue": 2280
+    },
+    {
+      "id": "LEAD-011",
+      "routeId": "ROT-006",
+      "category": "Premium",
+      "createdAt": "2026-12-22",
+      "channel": "site",
+      "stage": "won",
+      "potentialValue": 3250
+    },
+    {
+      "id": "LEAD-012",
+      "routeId": "ROT-007",
+      "category": "Conforto",
+      "createdAt": "2026-12-24",
+      "channel": "WhatsApp",
+      "stage": "won",
+      "potentialValue": 1580
+    },
+    {
+      "id": "LEAD-013",
+      "routeId": "ROT-001",
+      "category": "Premium",
+      "createdAt": "2027-05-28",
+      "channel": "Instagram",
+      "stage": "won",
+      "potentialValue": 7400
+    },
+    {
+      "id": "LEAD-014",
+      "routeId": "ROT-002",
+      "category": "Conforto",
+      "createdAt": "2027-05-31",
+      "channel": "indicação",
+      "stage": "won",
+      "potentialValue": 2440
+    },
+    {
+      "id": "LEAD-015",
+      "routeId": "ROT-003",
+      "category": "Premium",
+      "createdAt": "2027-04-04",
+      "channel": "site",
+      "stage": "won",
+      "potentialValue": 2900
+    },
+    {
+      "id": "LEAD-016",
+      "routeId": "ROT-007",
+      "category": "Conforto",
+      "createdAt": "2027-04-10",
+      "channel": "WhatsApp",
+      "stage": "won",
+      "potentialValue": 2280
+    },
+    {
+      "id": "LEAD-017",
+      "routeId": "ROT-002",
+      "category": "Premium",
+      "createdAt": "2027-04-16",
+      "channel": "Instagram",
+      "stage": "won",
+      "potentialValue": 4780
+    },
+    {
+      "id": "LEAD-018",
+      "routeId": "ROT-005",
+      "category": "Conforto",
+      "createdAt": "2027-04-22",
+      "channel": "indicação",
+      "stage": "won",
+      "potentialValue": 3280
+    },
+    {
+      "id": "LEAD-019",
+      "routeId": "ROT-005",
+      "category": "Premium",
+      "createdAt": "2027-04-28",
+      "channel": "site",
+      "stage": "won",
+      "potentialValue": 12130
+    },
+    {
+      "id": "LEAD-020",
+      "routeId": "ROT-006",
+      "category": "Conforto",
+      "createdAt": "2027-05-04",
+      "channel": "WhatsApp",
+      "stage": "won",
+      "potentialValue": 17300
+    }
+  ],
+  "partners": [
+    {
+      "id": "PAR-001",
+      "name": "SIM - Hospedagem Madrid Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Madrid",
+      "rooms": 22,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-002",
+      "name": "SIM - Hospedagem Madrid Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Madrid",
+      "rooms": 22,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-003",
+      "name": "SIM - Hospedagem Madrid Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Madrid",
+      "rooms": 22,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-004",
+      "name": "SIM - Hospedagem Saint-Jean-Pied-de-Port Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Saint-Jean-Pied-de-Port",
+      "rooms": 12,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-005",
+      "name": "SIM - Hospedagem Saint-Jean-Pied-de-Port Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Saint-Jean-Pied-de-Port",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-006",
+      "name": "SIM - Hospedagem Saint-Jean-Pied-de-Port Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Saint-Jean-Pied-de-Port",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-007",
+      "name": "SIM - Hospedagem Roncesvalles Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Roncesvalles",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-008",
+      "name": "SIM - Hospedagem Roncesvalles Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Roncesvalles",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-009",
+      "name": "SIM - Hospedagem Roncesvalles Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Roncesvalles",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-010",
+      "name": "SIM - Hospedagem Zubiri Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Zubiri",
+      "rooms": 10,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-011",
+      "name": "SIM - Hospedagem Zubiri Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Zubiri",
+      "rooms": 11,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-012",
+      "name": "SIM - Hospedagem Pamplona Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Pamplona",
+      "rooms": 22,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-013",
+      "name": "SIM - Hospedagem Pamplona Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Pamplona",
+      "rooms": 22,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-014",
+      "name": "SIM - Hospedagem Pamplona Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Pamplona",
+      "rooms": 22,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-015",
+      "name": "SIM - Hospedagem Puente la Reina Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Puente la Reina",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-016",
+      "name": "SIM - Hospedagem Puente la Reina Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Puente la Reina",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-017",
+      "name": "SIM - Hospedagem Puente la Reina Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Puente la Reina",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-018",
+      "name": "SIM - Hospedagem Estella Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Estella",
+      "rooms": 10,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-019",
+      "name": "SIM - Hospedagem Estella Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Estella",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-020",
+      "name": "SIM - Hospedagem Estella Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Estella",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-021",
+      "name": "SIM - Hospedagem Los Arcos Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Los Arcos",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-022",
+      "name": "SIM - Hospedagem Los Arcos Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Los Arcos",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-023",
+      "name": "SIM - Hospedagem Logroño Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Logroño",
+      "rooms": 22,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-024",
+      "name": "SIM - Hospedagem Logroño Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Logroño",
+      "rooms": 22,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-025",
+      "name": "SIM - Hospedagem Logroño Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Logroño",
+      "rooms": 22,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-026",
+      "name": "SIM - Hospedagem Nájera Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Nájera",
+      "rooms": 10,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-027",
+      "name": "SIM - Hospedagem Nájera Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Nájera",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-028",
+      "name": "SIM - Hospedagem Nájera Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Nájera",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-029",
+      "name": "SIM - Hospedagem Santo Domingo de la Calzada Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Santo Domingo de la Calzada",
+      "rooms": 13,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-030",
+      "name": "SIM - Hospedagem Santo Domingo de la Calzada Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Santo Domingo de la Calzada",
+      "rooms": 14,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-031",
+      "name": "SIM - Hospedagem Santo Domingo de la Calzada Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Santo Domingo de la Calzada",
+      "rooms": 15,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-032",
+      "name": "SIM - Hospedagem Belorado Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Belorado",
+      "rooms": 8,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-033",
+      "name": "SIM - Hospedagem Belorado Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Belorado",
+      "rooms": 9,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-034",
+      "name": "SIM - Hospedagem Belorado Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Belorado",
+      "rooms": 10,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-035",
+      "name": "SIM - Hospedagem San Juan de Ortega Conforto",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "San Juan de Ortega",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-036",
+      "name": "SIM - Hospedagem San Juan de Ortega Economica",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "San Juan de Ortega",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-037",
+      "name": "SIM - Hospedagem Burgos Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Burgos",
+      "rooms": 22,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-038",
+      "name": "SIM - Hospedagem Burgos Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Burgos",
+      "rooms": 22,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-039",
+      "name": "SIM - Hospedagem Burgos Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Burgos",
+      "rooms": 22,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-040",
+      "name": "SIM - Hospedagem Hornillos del Camino Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Hornillos del Camino",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-041",
+      "name": "SIM - Hospedagem Hornillos del Camino Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Hornillos del Camino",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-042",
+      "name": "SIM - Hospedagem Castrojeriz Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Castrojeriz",
+      "rooms": 10,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-043",
+      "name": "SIM - Hospedagem Castrojeriz Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Castrojeriz",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-044",
+      "name": "SIM - Hospedagem Castrojeriz Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Castrojeriz",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-045",
+      "name": "SIM - Hospedagem Frómista Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Frómista",
+      "rooms": 13,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-046",
+      "name": "SIM - Hospedagem Frómista Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Frómista",
+      "rooms": 14,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-047",
+      "name": "SIM - Hospedagem Frómista Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Frómista",
+      "rooms": 15,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-048",
+      "name": "SIM - Hospedagem Carrión de los Condes Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Carrión de los Condes",
+      "rooms": 8,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-049",
+      "name": "SIM - Hospedagem Carrión de los Condes Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Carrión de los Condes",
+      "rooms": 9,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-050",
+      "name": "SIM - Hospedagem Carrión de los Condes Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Carrión de los Condes",
+      "rooms": 10,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-051",
+      "name": "SIM - Hospedagem Terradillos de los Templarios Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Terradillos de los Templarios",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-052",
+      "name": "SIM - Hospedagem Terradillos de los Templarios Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Terradillos de los Templarios",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-053",
+      "name": "SIM - Hospedagem Bercianos del Real Camino Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Bercianos del Real Camino",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-054",
+      "name": "SIM - Hospedagem Bercianos del Real Camino Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Bercianos del Real Camino",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-055",
+      "name": "SIM - Hospedagem Mansilla de las Mulas Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Mansilla de las Mulas",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-056",
+      "name": "SIM - Hospedagem Mansilla de las Mulas Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Mansilla de las Mulas",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-057",
+      "name": "SIM - Hospedagem Mansilla de las Mulas Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "Mansilla de las Mulas",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-058",
+      "name": "SIM - Hospedagem León Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "León",
+      "rooms": 22,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-059",
+      "name": "SIM - Hospedagem León Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "León",
+      "rooms": 22,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-060",
+      "name": "SIM - Hospedagem León Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001"
+      ],
+      "locality": "León",
+      "rooms": 22,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-061",
+      "name": "SIM - Hospedagem San Martín del Camino Conforto",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "San Martín del Camino",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-062",
+      "name": "SIM - Hospedagem San Martín del Camino Economica",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "San Martín del Camino",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-063",
+      "name": "SIM - Hospedagem Astorga Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Astorga",
+      "rooms": 22,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-064",
+      "name": "SIM - Hospedagem Astorga Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Astorga",
+      "rooms": 22,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-065",
+      "name": "SIM - Hospedagem Astorga Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Astorga",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-066",
+      "name": "SIM - Hospedagem Foncebadón Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Foncebadón",
+      "rooms": 10,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-067",
+      "name": "SIM - Hospedagem Foncebadón Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Foncebadón",
+      "rooms": 11,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-068",
+      "name": "SIM - Hospedagem Molinaseca Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Molinaseca",
+      "rooms": 12,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-069",
+      "name": "SIM - Hospedagem Molinaseca Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Molinaseca",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-070",
+      "name": "SIM - Hospedagem Molinaseca Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Molinaseca",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-071",
+      "name": "SIM - Hospedagem Cacabelos Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Cacabelos",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-072",
+      "name": "SIM - Hospedagem Cacabelos Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Cacabelos",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-073",
+      "name": "SIM - Hospedagem Cacabelos Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Cacabelos",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-074",
+      "name": "SIM - Hospedagem Vega de Valcarce Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Vega de Valcarce",
+      "rooms": 10,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-075",
+      "name": "SIM - Hospedagem Vega de Valcarce Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Vega de Valcarce",
+      "rooms": 11,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-076",
+      "name": "SIM - Hospedagem O Cebreiro Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "O Cebreiro",
+      "rooms": 12,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-077",
+      "name": "SIM - Hospedagem O Cebreiro Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "O Cebreiro",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-078",
+      "name": "SIM - Hospedagem O Cebreiro Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "O Cebreiro",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-079",
+      "name": "SIM - Hospedagem Triacastela Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Triacastela",
+      "rooms": 15,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-080",
+      "name": "SIM - Hospedagem Triacastela Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002"
+      ],
+      "locality": "Triacastela",
+      "rooms": 8,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-081",
+      "name": "SIM - Hospedagem Sarria Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Sarria",
+      "rooms": 9,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-082",
+      "name": "SIM - Hospedagem Sarria Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Sarria",
+      "rooms": 10,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-083",
+      "name": "SIM - Hospedagem Sarria Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Sarria",
+      "rooms": 11,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-084",
+      "name": "SIM - Hospedagem Portomarín Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Portomarín",
+      "rooms": 12,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-085",
+      "name": "SIM - Hospedagem Portomarín Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Portomarín",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-086",
+      "name": "SIM - Hospedagem Portomarín Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Portomarín",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-087",
+      "name": "SIM - Hospedagem Palas de Rei Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Palas de Rei",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-088",
+      "name": "SIM - Hospedagem Palas de Rei Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Palas de Rei",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-089",
+      "name": "SIM - Hospedagem Palas de Rei Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Palas de Rei",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-090",
+      "name": "SIM - Hospedagem Arzúa Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Arzúa",
+      "rooms": 10,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-091",
+      "name": "SIM - Hospedagem Arzúa Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Arzúa",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-092",
+      "name": "SIM - Hospedagem Arzúa Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "Arzúa",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-093",
+      "name": "SIM - Hospedagem O Pedrouzo Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "O Pedrouzo",
+      "rooms": 13,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-094",
+      "name": "SIM - Hospedagem O Pedrouzo Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "O Pedrouzo",
+      "rooms": 14,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-095",
+      "name": "SIM - Hospedagem O Pedrouzo Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003"
+      ],
+      "locality": "O Pedrouzo",
+      "rooms": 15,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-096",
+      "name": "SIM - Hospedagem Santiago de Compostela Premium",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003",
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Santiago de Compostela",
+      "rooms": 8,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-097",
+      "name": "SIM - Hospedagem Santiago de Compostela Conforto",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003",
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Santiago de Compostela",
+      "rooms": 9,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-098",
+      "name": "SIM - Hospedagem Santiago de Compostela Economica",
+      "routeId": "ROT-001",
+      "routeIds": [
+        "ROT-001",
+        "ROT-002",
+        "ROT-003",
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Santiago de Compostela",
+      "rooms": 10,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-099",
+      "name": "SIM - Hospedagem Lisboa Premium",
+      "routeId": "ROT-004",
+      "routeIds": [
+        "ROT-004"
+      ],
+      "locality": "Lisboa",
+      "rooms": 11,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-100",
+      "name": "SIM - Hospedagem Lisboa Conforto",
+      "routeId": "ROT-004",
+      "routeIds": [
+        "ROT-004"
+      ],
+      "locality": "Lisboa",
+      "rooms": 12,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-101",
+      "name": "SIM - Hospedagem Lisboa Economica",
+      "routeId": "ROT-004",
+      "routeIds": [
+        "ROT-004"
+      ],
+      "locality": "Lisboa",
+      "rooms": 13,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-102",
+      "name": "SIM - Hospedagem Santarém Premium",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "Santarém",
+      "rooms": 14,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-103",
+      "name": "SIM - Hospedagem Santarém Conforto",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "Santarém",
+      "rooms": 15,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-104",
+      "name": "SIM - Hospedagem Santarém Economica",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "Santarém",
+      "rooms": 8,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-105",
+      "name": "SIM - Hospedagem Tomar Premium",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "Tomar",
+      "rooms": 9,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-106",
+      "name": "SIM - Hospedagem Tomar Conforto",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "Tomar",
+      "rooms": 10,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-107",
+      "name": "SIM - Hospedagem Tomar Economica",
+      "routeId": null,
+      "routeIds": [],
+      "locality": "Tomar",
+      "rooms": 11,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-108",
+      "name": "SIM - Hospedagem Porto Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006"
+      ],
+      "locality": "Porto",
+      "rooms": 12,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-109",
+      "name": "SIM - Hospedagem Porto Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006"
+      ],
+      "locality": "Porto",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-110",
+      "name": "SIM - Hospedagem Porto Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006"
+      ],
+      "locality": "Porto",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-111",
+      "name": "SIM - Hospedagem São Pedro de Rates Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "São Pedro de Rates",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-112",
+      "name": "SIM - Hospedagem São Pedro de Rates Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "São Pedro de Rates",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-113",
+      "name": "SIM - Hospedagem São Pedro de Rates Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "São Pedro de Rates",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-114",
+      "name": "SIM - Hospedagem Barcelos Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Barcelos",
+      "rooms": 10,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-115",
+      "name": "SIM - Hospedagem Barcelos Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Barcelos",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-116",
+      "name": "SIM - Hospedagem Barcelos Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Barcelos",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-117",
+      "name": "SIM - Hospedagem Balugães Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Balugães",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-118",
+      "name": "SIM - Hospedagem Balugães Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Balugães",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-119",
+      "name": "SIM - Hospedagem Ponte de Lima Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Ponte de Lima",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-120",
+      "name": "SIM - Hospedagem Ponte de Lima Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Ponte de Lima",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-121",
+      "name": "SIM - Hospedagem Ponte de Lima Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Ponte de Lima",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-122",
+      "name": "SIM - Hospedagem Rubiães Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Rubiães",
+      "rooms": 10,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-123",
+      "name": "SIM - Hospedagem Rubiães Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005"
+      ],
+      "locality": "Rubiães",
+      "rooms": 11,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-124",
+      "name": "SIM - Hospedagem Valença do Minho Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "Valença do Minho",
+      "rooms": 12,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-125",
+      "name": "SIM - Hospedagem Valença do Minho Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "Valença do Minho",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-126",
+      "name": "SIM - Hospedagem Valença do Minho Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "Valença do Minho",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-127",
+      "name": "SIM - Hospedagem O Porriño Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "O Porriño",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-128",
+      "name": "SIM - Hospedagem O Porriño Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "O Porriño",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-129",
+      "name": "SIM - Hospedagem O Porriño Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "O Porriño",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-130",
+      "name": "SIM - Hospedagem Redondela Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Redondela",
+      "rooms": 10,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-131",
+      "name": "SIM - Hospedagem Redondela Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Redondela",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-132",
+      "name": "SIM - Hospedagem Redondela Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Redondela",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-133",
+      "name": "SIM - Hospedagem Pontevedra Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Pontevedra",
+      "rooms": 13,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-134",
+      "name": "SIM - Hospedagem Pontevedra Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Pontevedra",
+      "rooms": 14,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-135",
+      "name": "SIM - Hospedagem Pontevedra Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Pontevedra",
+      "rooms": 15,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-136",
+      "name": "SIM - Hospedagem Caldas de Reis Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Caldas de Reis",
+      "rooms": 8,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-137",
+      "name": "SIM - Hospedagem Caldas de Reis Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Caldas de Reis",
+      "rooms": 9,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-138",
+      "name": "SIM - Hospedagem Caldas de Reis Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-006",
+        "ROT-007"
+      ],
+      "locality": "Caldas de Reis",
+      "rooms": 10,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-139",
+      "name": "SIM - Hospedagem Padrón Premium",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "Padrón",
+      "rooms": 11,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-140",
+      "name": "SIM - Hospedagem Padrón Conforto",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "Padrón",
+      "rooms": 12,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-141",
+      "name": "SIM - Hospedagem Padrón Economica",
+      "routeId": "ROT-005",
+      "routeIds": [
+        "ROT-005",
+        "ROT-007"
+      ],
+      "locality": "Padrón",
+      "rooms": 13,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-142",
+      "name": "SIM - Hospedagem Vila do Conde Premium",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Vila do Conde",
+      "rooms": 14,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-143",
+      "name": "SIM - Hospedagem Vila do Conde Conforto",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Vila do Conde",
+      "rooms": 15,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-144",
+      "name": "SIM - Hospedagem Vila do Conde Economica",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Vila do Conde",
+      "rooms": 8,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-145",
+      "name": "SIM - Hospedagem Esposende Premium",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Esposende",
+      "rooms": 9,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-146",
+      "name": "SIM - Hospedagem Esposende Conforto",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Esposende",
+      "rooms": 10,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-147",
+      "name": "SIM - Hospedagem Esposende Economica",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Esposende",
+      "rooms": 11,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-148",
+      "name": "SIM - Hospedagem Viana do Castelo Premium",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Viana do Castelo",
+      "rooms": 12,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-149",
+      "name": "SIM - Hospedagem Viana do Castelo Conforto",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Viana do Castelo",
+      "rooms": 13,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-150",
+      "name": "SIM - Hospedagem Viana do Castelo Economica",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Viana do Castelo",
+      "rooms": 14,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-151",
+      "name": "SIM - Hospedagem Caminha Premium",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Caminha",
+      "rooms": 15,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-152",
+      "name": "SIM - Hospedagem Caminha Conforto",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Caminha",
+      "rooms": 8,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-153",
+      "name": "SIM - Hospedagem Caminha Economica",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Caminha",
+      "rooms": 9,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-154",
+      "name": "SIM - Hospedagem A Guarda Premium",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "A Guarda",
+      "rooms": 10,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-155",
+      "name": "SIM - Hospedagem A Guarda Conforto",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "A Guarda",
+      "rooms": 11,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-156",
+      "name": "SIM - Hospedagem A Guarda Economica",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "A Guarda",
+      "rooms": 12,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-157",
+      "name": "SIM - Hospedagem Oia Premium",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Oia",
+      "rooms": 13,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-158",
+      "name": "SIM - Hospedagem Oia Conforto",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Oia",
+      "rooms": 14,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-159",
+      "name": "SIM - Hospedagem Oia Economica",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Oia",
+      "rooms": 15,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-160",
+      "name": "SIM - Hospedagem Baiona Premium",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Baiona",
+      "rooms": 8,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-161",
+      "name": "SIM - Hospedagem Baiona Conforto",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Baiona",
+      "rooms": 9,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-162",
+      "name": "SIM - Hospedagem Baiona Economica",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Baiona",
+      "rooms": 10,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-163",
+      "name": "SIM - Hospedagem Vigo Premium",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Vigo",
+      "rooms": 11,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-164",
+      "name": "SIM - Hospedagem Vigo Conforto",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Vigo",
+      "rooms": 12,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-165",
+      "name": "SIM - Hospedagem Vigo Economica",
+      "routeId": "ROT-006",
+      "routeIds": [
+        "ROT-006"
+      ],
+      "locality": "Vigo",
+      "rooms": 13,
+      "category": "Alternativa"
+    },
+    {
+      "id": "PAR-166",
+      "name": "SIM - Hospedagem Tui Premium",
+      "routeId": "ROT-007",
+      "routeIds": [
+        "ROT-007"
+      ],
+      "locality": "Tui",
+      "rooms": 14,
+      "category": "Premium"
+    },
+    {
+      "id": "PAR-167",
+      "name": "SIM - Hospedagem Tui Conforto",
+      "routeId": "ROT-007",
+      "routeIds": [
+        "ROT-007"
+      ],
+      "locality": "Tui",
+      "rooms": 15,
+      "category": "Conforto"
+    },
+    {
+      "id": "PAR-168",
+      "name": "SIM - Hospedagem Tui Economica",
+      "routeId": "ROT-007",
+      "routeIds": [
+        "ROT-007"
+      ],
+      "locality": "Tui",
+      "rooms": 8,
+      "category": "Alternativa"
+    }
+  ],
+  "allocations": [
+    {
+      "id": "HSP-0001",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-05-01",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0002",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-004",
+      "locality": "Saint-Jean-Pied-de-Port",
+      "date": "2027-05-02",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0003",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-007",
+      "locality": "Roncesvalles",
+      "date": "2027-05-03",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0004",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-010",
+      "locality": "Zubiri",
+      "date": "2027-05-04",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0005",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-012",
+      "locality": "Pamplona",
+      "date": "2027-05-05",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0006",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-015",
+      "locality": "Puente la Reina",
+      "date": "2027-05-06",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0007",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-018",
+      "locality": "Estella",
+      "date": "2027-05-07",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0008",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-021",
+      "locality": "Los Arcos",
+      "date": "2027-05-08",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0009",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-023",
+      "locality": "Logroño",
+      "date": "2027-05-09",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0010",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-026",
+      "locality": "Nájera",
+      "date": "2027-05-10",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0011",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-029",
+      "locality": "Santo Domingo de la Calzada",
+      "date": "2027-05-11",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0012",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-032",
+      "locality": "Belorado",
+      "date": "2027-05-12",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0013",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-037",
+      "locality": "Burgos",
+      "date": "2027-05-13",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0014",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-037",
+      "locality": "Burgos",
+      "date": "2027-05-14",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0015",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-040",
+      "locality": "Hornillos del Camino",
+      "date": "2027-05-15",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0016",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-042",
+      "locality": "Castrojeriz",
+      "date": "2027-05-16",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0017",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-045",
+      "locality": "Frómista",
+      "date": "2027-05-17",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0018",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-048",
+      "locality": "Carrión de los Condes",
+      "date": "2027-05-18",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0019",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-051",
+      "locality": "Terradillos de los Templarios",
+      "date": "2027-05-19",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0020",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-053",
+      "locality": "Bercianos del Real Camino",
+      "date": "2027-05-20",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0021",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-055",
+      "locality": "Mansilla de las Mulas",
+      "date": "2027-05-21",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0022",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-058",
+      "locality": "León",
+      "date": "2027-05-22",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0023",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-058",
+      "locality": "León",
+      "date": "2027-05-23",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0024",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-063",
+      "locality": "Astorga",
+      "date": "2027-05-24",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0025",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-066",
+      "locality": "Foncebadón",
+      "date": "2027-05-25",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0026",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-068",
+      "locality": "Molinaseca",
+      "date": "2027-05-26",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0027",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-071",
+      "locality": "Cacabelos",
+      "date": "2027-05-27",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0028",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-074",
+      "locality": "Vega de Valcarce",
+      "date": "2027-05-28",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0029",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-076",
+      "locality": "O Cebreiro",
+      "date": "2027-05-29",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0030",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-079",
+      "locality": "Triacastela",
+      "date": "2027-05-30",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0031",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-081",
+      "locality": "Sarria",
+      "date": "2027-05-31",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0032",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-084",
+      "locality": "Portomarín",
+      "date": "2027-06-01",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0033",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-087",
+      "locality": "Palas de Rei",
+      "date": "2027-06-02",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0034",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-090",
+      "locality": "Arzúa",
+      "date": "2027-06-03",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0035",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-093",
+      "locality": "O Pedrouzo",
+      "date": "2027-06-04",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0036",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-05",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0037",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-06",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0038",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-07",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0039",
+      "departureId": "SAI-001",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-06-08",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0040",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-002",
+      "locality": "Madrid",
+      "date": "2027-05-03",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0041",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-064",
+      "locality": "Astorga",
+      "date": "2027-05-04",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0042",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-066",
+      "locality": "Foncebadón",
+      "date": "2027-05-05",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0043",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-069",
+      "locality": "Molinaseca",
+      "date": "2027-05-06",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0044",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-072",
+      "locality": "Cacabelos",
+      "date": "2027-05-07",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0045",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-074",
+      "locality": "Vega de Valcarce",
+      "date": "2027-05-08",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0046",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-077",
+      "locality": "O Cebreiro",
+      "date": "2027-05-09",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0047",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-079",
+      "locality": "Triacastela",
+      "date": "2027-05-10",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0048",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-082",
+      "locality": "Sarria",
+      "date": "2027-05-11",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0049",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-085",
+      "locality": "Portomarín",
+      "date": "2027-05-12",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0050",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-088",
+      "locality": "Palas de Rei",
+      "date": "2027-05-13",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0051",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-091",
+      "locality": "Arzúa",
+      "date": "2027-05-14",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0052",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-094",
+      "locality": "O Pedrouzo",
+      "date": "2027-05-15",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0053",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-16",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0054",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-17",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0055",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-18",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0056",
+      "departureId": "SAI-002",
+      "partnerId": "PAR-002",
+      "locality": "Madrid",
+      "date": "2027-05-19",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0057",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-05-05",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0058",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-081",
+      "locality": "Sarria",
+      "date": "2027-05-06",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0059",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-084",
+      "locality": "Portomarín",
+      "date": "2027-05-07",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0060",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-087",
+      "locality": "Palas de Rei",
+      "date": "2027-05-08",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0061",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-090",
+      "locality": "Arzúa",
+      "date": "2027-05-09",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0062",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-093",
+      "locality": "O Pedrouzo",
+      "date": "2027-05-10",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0063",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-11",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0064",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-12",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0065",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-13",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0066",
+      "departureId": "SAI-003",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-05-14",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0067",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-05-07",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0068",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-05-08",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0069",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-112",
+      "locality": "São Pedro de Rates",
+      "date": "2027-05-09",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0070",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-115",
+      "locality": "Barcelos",
+      "date": "2027-05-10",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0071",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-117",
+      "locality": "Balugães",
+      "date": "2027-05-11",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0072",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-120",
+      "locality": "Ponte de Lima",
+      "date": "2027-05-12",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0073",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-122",
+      "locality": "Rubiães",
+      "date": "2027-05-13",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0074",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-125",
+      "locality": "Valença do Minho",
+      "date": "2027-05-14",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0075",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-128",
+      "locality": "O Porriño",
+      "date": "2027-05-15",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0076",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-131",
+      "locality": "Redondela",
+      "date": "2027-05-16",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0077",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-134",
+      "locality": "Pontevedra",
+      "date": "2027-05-17",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0078",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-137",
+      "locality": "Caldas de Reis",
+      "date": "2027-05-18",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0079",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-140",
+      "locality": "Padrón",
+      "date": "2027-05-19",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0080",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-20",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0081",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-21",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0082",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-22",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0083",
+      "departureId": "SAI-004",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-05-23",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0084",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-05-09",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0085",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-05-10",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0086",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-142",
+      "locality": "Vila do Conde",
+      "date": "2027-05-11",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0087",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-145",
+      "locality": "Esposende",
+      "date": "2027-05-12",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0088",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-148",
+      "locality": "Viana do Castelo",
+      "date": "2027-05-13",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0089",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-151",
+      "locality": "Caminha",
+      "date": "2027-05-14",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0090",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-154",
+      "locality": "A Guarda",
+      "date": "2027-05-15",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0091",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-157",
+      "locality": "Oia",
+      "date": "2027-05-16",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0092",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-160",
+      "locality": "Baiona",
+      "date": "2027-05-17",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0093",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-163",
+      "locality": "Vigo",
+      "date": "2027-05-18",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0094",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-130",
+      "locality": "Redondela",
+      "date": "2027-05-19",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0095",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-133",
+      "locality": "Pontevedra",
+      "date": "2027-05-20",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0096",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-136",
+      "locality": "Caldas de Reis",
+      "date": "2027-05-21",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0097",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-22",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0098",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-23",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0099",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-24",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0100",
+      "departureId": "SAI-005",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-05-25",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0101",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-125",
+      "locality": "Valença do Minho",
+      "date": "2027-05-11",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0102",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-167",
+      "locality": "Tui",
+      "date": "2027-05-12",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0103",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-128",
+      "locality": "O Porriño",
+      "date": "2027-05-13",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0104",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-131",
+      "locality": "Redondela",
+      "date": "2027-05-14",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0105",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-134",
+      "locality": "Pontevedra",
+      "date": "2027-05-15",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0106",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-137",
+      "locality": "Caldas de Reis",
+      "date": "2027-05-16",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0107",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-140",
+      "locality": "Padrón",
+      "date": "2027-05-17",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0108",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-18",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0109",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-19",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0110",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-20",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0111",
+      "departureId": "SAI-006",
+      "partnerId": "PAR-167",
+      "locality": "Tui",
+      "date": "2027-05-21",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0112",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-05-13",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0113",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-004",
+      "locality": "Saint-Jean-Pied-de-Port",
+      "date": "2027-05-14",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0114",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-007",
+      "locality": "Roncesvalles",
+      "date": "2027-05-15",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0115",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-010",
+      "locality": "Zubiri",
+      "date": "2027-05-16",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0116",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-012",
+      "locality": "Pamplona",
+      "date": "2027-05-17",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0117",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-015",
+      "locality": "Puente la Reina",
+      "date": "2027-05-18",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0118",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-018",
+      "locality": "Estella",
+      "date": "2027-05-19",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0119",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-021",
+      "locality": "Los Arcos",
+      "date": "2027-05-20",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0120",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-023",
+      "locality": "Logroño",
+      "date": "2027-05-21",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0121",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-026",
+      "locality": "Nájera",
+      "date": "2027-05-22",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0122",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-029",
+      "locality": "Santo Domingo de la Calzada",
+      "date": "2027-05-23",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0123",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-032",
+      "locality": "Belorado",
+      "date": "2027-05-24",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0124",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-037",
+      "locality": "Burgos",
+      "date": "2027-05-25",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0125",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-037",
+      "locality": "Burgos",
+      "date": "2027-05-26",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0126",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-040",
+      "locality": "Hornillos del Camino",
+      "date": "2027-05-27",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0127",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-042",
+      "locality": "Castrojeriz",
+      "date": "2027-05-28",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0128",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-045",
+      "locality": "Frómista",
+      "date": "2027-05-29",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0129",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-048",
+      "locality": "Carrión de los Condes",
+      "date": "2027-05-30",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0130",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-051",
+      "locality": "Terradillos de los Templarios",
+      "date": "2027-05-31",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0131",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-053",
+      "locality": "Bercianos del Real Camino",
+      "date": "2027-06-01",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0132",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-055",
+      "locality": "Mansilla de las Mulas",
+      "date": "2027-06-02",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0133",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-058",
+      "locality": "León",
+      "date": "2027-06-03",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0134",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-058",
+      "locality": "León",
+      "date": "2027-06-04",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0135",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-063",
+      "locality": "Astorga",
+      "date": "2027-06-05",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0136",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-066",
+      "locality": "Foncebadón",
+      "date": "2027-06-06",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0137",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-068",
+      "locality": "Molinaseca",
+      "date": "2027-06-07",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0138",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-071",
+      "locality": "Cacabelos",
+      "date": "2027-06-08",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0139",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-074",
+      "locality": "Vega de Valcarce",
+      "date": "2027-06-09",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0140",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-076",
+      "locality": "O Cebreiro",
+      "date": "2027-06-10",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0141",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-079",
+      "locality": "Triacastela",
+      "date": "2027-06-11",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0142",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-081",
+      "locality": "Sarria",
+      "date": "2027-06-12",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0143",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-084",
+      "locality": "Portomarín",
+      "date": "2027-06-13",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0144",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-087",
+      "locality": "Palas de Rei",
+      "date": "2027-06-14",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0145",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-090",
+      "locality": "Arzúa",
+      "date": "2027-06-15",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0146",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-093",
+      "locality": "O Pedrouzo",
+      "date": "2027-06-16",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0147",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-17",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0148",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-18",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0149",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-19",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0150",
+      "departureId": "SAI-007",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-06-20",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0151",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-002",
+      "locality": "Madrid",
+      "date": "2027-05-15",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0152",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-064",
+      "locality": "Astorga",
+      "date": "2027-05-16",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0153",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-066",
+      "locality": "Foncebadón",
+      "date": "2027-05-17",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0154",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-069",
+      "locality": "Molinaseca",
+      "date": "2027-05-18",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0155",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-072",
+      "locality": "Cacabelos",
+      "date": "2027-05-19",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0156",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-074",
+      "locality": "Vega de Valcarce",
+      "date": "2027-05-20",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0157",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-077",
+      "locality": "O Cebreiro",
+      "date": "2027-05-21",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0158",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-079",
+      "locality": "Triacastela",
+      "date": "2027-05-22",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0159",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-082",
+      "locality": "Sarria",
+      "date": "2027-05-23",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0160",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-085",
+      "locality": "Portomarín",
+      "date": "2027-05-24",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0161",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-088",
+      "locality": "Palas de Rei",
+      "date": "2027-05-25",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0162",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-091",
+      "locality": "Arzúa",
+      "date": "2027-05-26",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0163",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-094",
+      "locality": "O Pedrouzo",
+      "date": "2027-05-27",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0164",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-28",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0165",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-29",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0166",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-30",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0167",
+      "departureId": "SAI-008",
+      "partnerId": "PAR-002",
+      "locality": "Madrid",
+      "date": "2027-05-31",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0168",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-05-17",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0169",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-081",
+      "locality": "Sarria",
+      "date": "2027-05-18",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0170",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-084",
+      "locality": "Portomarín",
+      "date": "2027-05-19",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0171",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-087",
+      "locality": "Palas de Rei",
+      "date": "2027-05-20",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0172",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-090",
+      "locality": "Arzúa",
+      "date": "2027-05-21",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0173",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-093",
+      "locality": "O Pedrouzo",
+      "date": "2027-05-22",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0174",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-23",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0175",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-24",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0176",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-25",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0177",
+      "departureId": "SAI-009",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-05-26",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0178",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-05-19",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0179",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-05-20",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0180",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-112",
+      "locality": "São Pedro de Rates",
+      "date": "2027-05-21",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0181",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-115",
+      "locality": "Barcelos",
+      "date": "2027-05-22",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0182",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-117",
+      "locality": "Balugães",
+      "date": "2027-05-23",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0183",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-120",
+      "locality": "Ponte de Lima",
+      "date": "2027-05-24",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0184",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-122",
+      "locality": "Rubiães",
+      "date": "2027-05-25",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0185",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-125",
+      "locality": "Valença do Minho",
+      "date": "2027-05-26",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0186",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-128",
+      "locality": "O Porriño",
+      "date": "2027-05-27",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0187",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-131",
+      "locality": "Redondela",
+      "date": "2027-05-28",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0188",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-134",
+      "locality": "Pontevedra",
+      "date": "2027-05-29",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0189",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-137",
+      "locality": "Caldas de Reis",
+      "date": "2027-05-30",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0190",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-140",
+      "locality": "Padrón",
+      "date": "2027-05-31",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0191",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-01",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0192",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-02",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0193",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-03",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0194",
+      "departureId": "SAI-010",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-06-04",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0195",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-05-21",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0196",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-05-22",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0197",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-142",
+      "locality": "Vila do Conde",
+      "date": "2027-05-23",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0198",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-145",
+      "locality": "Esposende",
+      "date": "2027-05-24",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0199",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-148",
+      "locality": "Viana do Castelo",
+      "date": "2027-05-25",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0200",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-151",
+      "locality": "Caminha",
+      "date": "2027-05-26",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0201",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-154",
+      "locality": "A Guarda",
+      "date": "2027-05-27",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0202",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-157",
+      "locality": "Oia",
+      "date": "2027-05-28",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0203",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-160",
+      "locality": "Baiona",
+      "date": "2027-05-29",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0204",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-163",
+      "locality": "Vigo",
+      "date": "2027-05-30",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0205",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-130",
+      "locality": "Redondela",
+      "date": "2027-05-31",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0206",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-133",
+      "locality": "Pontevedra",
+      "date": "2027-06-01",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0207",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-136",
+      "locality": "Caldas de Reis",
+      "date": "2027-06-02",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0208",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-03",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0209",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-04",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0210",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-05",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0211",
+      "departureId": "SAI-011",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-06-06",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0212",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-125",
+      "locality": "Valença do Minho",
+      "date": "2027-05-23",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0213",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-167",
+      "locality": "Tui",
+      "date": "2027-05-24",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0214",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-128",
+      "locality": "O Porriño",
+      "date": "2027-05-25",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0215",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-131",
+      "locality": "Redondela",
+      "date": "2027-05-26",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0216",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-134",
+      "locality": "Pontevedra",
+      "date": "2027-05-27",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0217",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-137",
+      "locality": "Caldas de Reis",
+      "date": "2027-05-28",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0218",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-140",
+      "locality": "Padrón",
+      "date": "2027-05-29",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0219",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-30",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0220",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-05-31",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0221",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-06-01",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0222",
+      "departureId": "SAI-012",
+      "partnerId": "PAR-167",
+      "locality": "Tui",
+      "date": "2027-06-02",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0223",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-10-25",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0224",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-004",
+      "locality": "Saint-Jean-Pied-de-Port",
+      "date": "2027-10-26",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0225",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-007",
+      "locality": "Roncesvalles",
+      "date": "2027-10-27",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0226",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-010",
+      "locality": "Zubiri",
+      "date": "2027-10-28",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0227",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-012",
+      "locality": "Pamplona",
+      "date": "2027-10-29",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0228",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-015",
+      "locality": "Puente la Reina",
+      "date": "2027-10-30",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0229",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-018",
+      "locality": "Estella",
+      "date": "2027-10-31",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0230",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-021",
+      "locality": "Los Arcos",
+      "date": "2027-11-01",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0231",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-023",
+      "locality": "Logroño",
+      "date": "2027-11-02",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0232",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-026",
+      "locality": "Nájera",
+      "date": "2027-11-03",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0233",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-029",
+      "locality": "Santo Domingo de la Calzada",
+      "date": "2027-11-04",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0234",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-032",
+      "locality": "Belorado",
+      "date": "2027-11-05",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0235",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-037",
+      "locality": "Burgos",
+      "date": "2027-11-06",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0236",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-037",
+      "locality": "Burgos",
+      "date": "2027-11-07",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0237",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-040",
+      "locality": "Hornillos del Camino",
+      "date": "2027-11-08",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0238",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-042",
+      "locality": "Castrojeriz",
+      "date": "2027-11-09",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0239",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-045",
+      "locality": "Frómista",
+      "date": "2027-11-10",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0240",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-048",
+      "locality": "Carrión de los Condes",
+      "date": "2027-11-11",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0241",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-051",
+      "locality": "Terradillos de los Templarios",
+      "date": "2027-11-12",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0242",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-053",
+      "locality": "Bercianos del Real Camino",
+      "date": "2027-11-13",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0243",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-055",
+      "locality": "Mansilla de las Mulas",
+      "date": "2027-11-14",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0244",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-058",
+      "locality": "León",
+      "date": "2027-11-15",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0245",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-058",
+      "locality": "León",
+      "date": "2027-11-16",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0246",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-063",
+      "locality": "Astorga",
+      "date": "2027-11-17",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0247",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-066",
+      "locality": "Foncebadón",
+      "date": "2027-11-18",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0248",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-068",
+      "locality": "Molinaseca",
+      "date": "2027-11-19",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0249",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-071",
+      "locality": "Cacabelos",
+      "date": "2027-11-20",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0250",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-074",
+      "locality": "Vega de Valcarce",
+      "date": "2027-11-21",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0251",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-076",
+      "locality": "O Cebreiro",
+      "date": "2027-11-22",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0252",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-079",
+      "locality": "Triacastela",
+      "date": "2027-11-23",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0253",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-081",
+      "locality": "Sarria",
+      "date": "2027-11-24",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0254",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-084",
+      "locality": "Portomarín",
+      "date": "2027-11-25",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0255",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-087",
+      "locality": "Palas de Rei",
+      "date": "2027-11-26",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0256",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-090",
+      "locality": "Arzúa",
+      "date": "2027-11-27",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0257",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-093",
+      "locality": "O Pedrouzo",
+      "date": "2027-11-28",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0258",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-11-29",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0259",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-11-30",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0260",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-12-01",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0261",
+      "departureId": "SAI-013",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-12-02",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 1,
+      "confirmed": false
+    },
+    {
+      "id": "HSP-0262",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-09-01",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0263",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-081",
+      "locality": "Sarria",
+      "date": "2027-09-02",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0264",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-084",
+      "locality": "Portomarín",
+      "date": "2027-09-03",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0265",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-087",
+      "locality": "Palas de Rei",
+      "date": "2027-09-04",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0266",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-090",
+      "locality": "Arzúa",
+      "date": "2027-09-05",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0267",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-093",
+      "locality": "O Pedrouzo",
+      "date": "2027-09-06",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0268",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-07",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0269",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-08",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0270",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-09",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0271",
+      "departureId": "SAI-015",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-09-10",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0272",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-125",
+      "locality": "Valença do Minho",
+      "date": "2027-09-07",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0273",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-167",
+      "locality": "Tui",
+      "date": "2027-09-08",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0274",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-128",
+      "locality": "O Porriño",
+      "date": "2027-09-09",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0275",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-131",
+      "locality": "Redondela",
+      "date": "2027-09-10",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0276",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-134",
+      "locality": "Pontevedra",
+      "date": "2027-09-11",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0277",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-137",
+      "locality": "Caldas de Reis",
+      "date": "2027-09-12",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0278",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-140",
+      "locality": "Padrón",
+      "date": "2027-09-13",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0279",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-14",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0280",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-15",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0281",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-16",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0282",
+      "departureId": "SAI-016",
+      "partnerId": "PAR-167",
+      "locality": "Tui",
+      "date": "2027-09-17",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0283",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-09-13",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0284",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-063",
+      "locality": "Astorga",
+      "date": "2027-09-14",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0285",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-066",
+      "locality": "Foncebadón",
+      "date": "2027-09-15",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0286",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-068",
+      "locality": "Molinaseca",
+      "date": "2027-09-16",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0287",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-071",
+      "locality": "Cacabelos",
+      "date": "2027-09-17",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0288",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-074",
+      "locality": "Vega de Valcarce",
+      "date": "2027-09-18",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0289",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-076",
+      "locality": "O Cebreiro",
+      "date": "2027-09-19",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0290",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-079",
+      "locality": "Triacastela",
+      "date": "2027-09-20",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0291",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-081",
+      "locality": "Sarria",
+      "date": "2027-09-21",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0292",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-084",
+      "locality": "Portomarín",
+      "date": "2027-09-22",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0293",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-087",
+      "locality": "Palas de Rei",
+      "date": "2027-09-23",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0294",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-090",
+      "locality": "Arzúa",
+      "date": "2027-09-24",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0295",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-093",
+      "locality": "O Pedrouzo",
+      "date": "2027-09-25",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0296",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-26",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0297",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-27",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0298",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-09-28",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0299",
+      "departureId": "SAI-017",
+      "partnerId": "PAR-001",
+      "locality": "Madrid",
+      "date": "2027-09-29",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0300",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-09-19",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0301",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-09-20",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0302",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-112",
+      "locality": "São Pedro de Rates",
+      "date": "2027-09-21",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0303",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-115",
+      "locality": "Barcelos",
+      "date": "2027-09-22",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0304",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-117",
+      "locality": "Balugães",
+      "date": "2027-09-23",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0305",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-120",
+      "locality": "Ponte de Lima",
+      "date": "2027-09-24",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0306",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-122",
+      "locality": "Rubiães",
+      "date": "2027-09-25",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0307",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-125",
+      "locality": "Valença do Minho",
+      "date": "2027-09-26",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0308",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-128",
+      "locality": "O Porriño",
+      "date": "2027-09-27",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0309",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-131",
+      "locality": "Redondela",
+      "date": "2027-09-28",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0310",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-134",
+      "locality": "Pontevedra",
+      "date": "2027-09-29",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0311",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-137",
+      "locality": "Caldas de Reis",
+      "date": "2027-09-30",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0312",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-140",
+      "locality": "Padrón",
+      "date": "2027-10-01",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0313",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-02",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0314",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-03",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0315",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-04",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0316",
+      "departureId": "SAI-018",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-10-05",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 2,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0317",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-09-25",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0318",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-09-26",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0319",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-111",
+      "locality": "São Pedro de Rates",
+      "date": "2027-09-27",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0320",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-114",
+      "locality": "Barcelos",
+      "date": "2027-09-28",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0321",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-117",
+      "locality": "Balugães",
+      "date": "2027-09-29",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0322",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-119",
+      "locality": "Ponte de Lima",
+      "date": "2027-09-30",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0323",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-122",
+      "locality": "Rubiães",
+      "date": "2027-10-01",
+      "category": "Premium",
+      "hotelCategory": "Conforto",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0324",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-124",
+      "locality": "Valença do Minho",
+      "date": "2027-10-02",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0325",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-127",
+      "locality": "O Porriño",
+      "date": "2027-10-03",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0326",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-130",
+      "locality": "Redondela",
+      "date": "2027-10-04",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0327",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-133",
+      "locality": "Pontevedra",
+      "date": "2027-10-05",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0328",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-136",
+      "locality": "Caldas de Reis",
+      "date": "2027-10-06",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0329",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-139",
+      "locality": "Padrón",
+      "date": "2027-10-07",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0330",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-08",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0331",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-09",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0332",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-096",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-10",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0333",
+      "departureId": "SAI-019",
+      "partnerId": "PAR-108",
+      "locality": "Porto",
+      "date": "2027-10-11",
+      "category": "Premium",
+      "hotelCategory": "Premium",
+      "capacity": 5,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0334",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-10-01",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0335",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-10-02",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0336",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-143",
+      "locality": "Vila do Conde",
+      "date": "2027-10-03",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0337",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-146",
+      "locality": "Esposende",
+      "date": "2027-10-04",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0338",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-149",
+      "locality": "Viana do Castelo",
+      "date": "2027-10-05",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0339",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-152",
+      "locality": "Caminha",
+      "date": "2027-10-06",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0340",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-155",
+      "locality": "A Guarda",
+      "date": "2027-10-07",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0341",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-158",
+      "locality": "Oia",
+      "date": "2027-10-08",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0342",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-161",
+      "locality": "Baiona",
+      "date": "2027-10-09",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0343",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-164",
+      "locality": "Vigo",
+      "date": "2027-10-10",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0344",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-131",
+      "locality": "Redondela",
+      "date": "2027-10-11",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0345",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-134",
+      "locality": "Pontevedra",
+      "date": "2027-10-12",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0346",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-137",
+      "locality": "Caldas de Reis",
+      "date": "2027-10-13",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0347",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-14",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0348",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-15",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0349",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-097",
+      "locality": "Santiago de Compostela",
+      "date": "2027-10-16",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    },
+    {
+      "id": "HSP-0350",
+      "departureId": "SAI-020",
+      "partnerId": "PAR-109",
+      "locality": "Porto",
+      "date": "2027-10-17",
+      "category": "Conforto",
+      "hotelCategory": "Conforto",
+      "capacity": 10,
+      "confirmed": true
+    }
+  ],
+  "costs": [
+    {
+      "id": "CST-0001",
+      "departureId": "SAI-001",
+      "category": "pacote operacional",
+      "date": "2027-04-01",
+      "budget": 2960,
+      "amount": 2960,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0002",
+      "departureId": "SAI-002",
+      "category": "pacote operacional",
+      "date": "2027-04-03",
+      "budget": 976,
+      "amount": 976,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0003",
+      "departureId": "SAI-003",
+      "category": "pacote operacional",
+      "date": "2027-04-05",
+      "budget": 792,
+      "amount": 792,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0004",
+      "departureId": "SAI-004",
+      "category": "pacote operacional",
+      "date": "2027-04-07",
+      "budget": 912,
+      "amount": 912,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0005",
+      "departureId": "SAI-005",
+      "category": "pacote operacional",
+      "date": "2027-04-09",
+      "budget": 1300,
+      "amount": 1300,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0006",
+      "departureId": "SAI-006",
+      "category": "pacote operacional",
+      "date": "2027-04-11",
+      "budget": 632,
+      "amount": 632,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0007",
+      "departureId": "SAI-007",
+      "category": "pacote operacional",
+      "date": "2027-04-13",
+      "budget": 2960,
+      "amount": 2960,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0008",
+      "departureId": "SAI-008",
+      "category": "pacote operacional",
+      "date": "2027-04-15",
+      "budget": 976,
+      "amount": 976,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0009",
+      "departureId": "SAI-009",
+      "category": "pacote operacional",
+      "date": "2027-04-17",
+      "budget": 792,
+      "amount": 792,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0010",
+      "departureId": "SAI-010",
+      "category": "pacote operacional",
+      "date": "2027-04-19",
+      "budget": 912,
+      "amount": 912,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0011",
+      "departureId": "SAI-011",
+      "category": "pacote operacional",
+      "date": "2027-04-21",
+      "budget": 1300,
+      "amount": 1300,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0012",
+      "departureId": "SAI-012",
+      "category": "pacote operacional",
+      "date": "2027-04-23",
+      "budget": 632,
+      "amount": 632,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0013",
+      "departureId": "SAI-013",
+      "category": "pacote operacional",
+      "date": "2027-09-25",
+      "budget": 2960,
+      "amount": 2960,
+      "status": "estimated"
+    },
+    {
+      "id": "CST-0014",
+      "departureId": "SAI-014",
+      "category": "pacote operacional",
+      "date": "2027-09-28",
+      "budget": 0,
+      "amount": 0,
+      "status": "estimated"
+    },
+    {
+      "id": "CST-0015",
+      "departureId": "SAI-015",
+      "category": "pacote operacional",
+      "date": "2027-08-02",
+      "budget": 1160,
+      "amount": 1160,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0016",
+      "departureId": "SAI-016",
+      "category": "pacote operacional",
+      "date": "2027-08-08",
+      "budget": 912,
+      "amount": 912,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0017",
+      "departureId": "SAI-017",
+      "category": "pacote operacional",
+      "date": "2027-08-14",
+      "budget": 1912,
+      "amount": 1912,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0018",
+      "departureId": "SAI-018",
+      "category": "pacote operacional",
+      "date": "2027-08-20",
+      "budget": 1312,
+      "amount": 1312,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0019",
+      "departureId": "SAI-019",
+      "category": "pacote operacional",
+      "date": "2027-08-26",
+      "budget": 4852,
+      "amount": 4852,
+      "status": "realized"
+    },
+    {
+      "id": "CST-0020",
+      "departureId": "SAI-020",
+      "category": "pacote operacional",
+      "date": "2027-09-01",
+      "budget": 6920,
+      "amount": 6920,
+      "status": "realized"
+    }
+  ],
+  "payments": [
+    {
+      "id": "PAG-001",
+      "bookingId": "RES-001",
+      "date": "2026-12-13",
+      "amount": 740
+    },
+    {
+      "id": "PAG-002",
+      "bookingId": "RES-001",
+      "date": "2026-12-23",
+      "amount": 6660
+    },
+    {
+      "id": "PAG-003",
+      "bookingId": "RES-002",
+      "date": "2026-12-15",
+      "amount": 244
+    },
+    {
+      "id": "PAG-004",
+      "bookingId": "RES-002",
+      "date": "2026-12-25",
+      "amount": 2196
+    },
+    {
+      "id": "PAG-005",
+      "bookingId": "RES-003",
+      "date": "2026-12-17",
+      "amount": 1980
+    },
+    {
+      "id": "PAG-006",
+      "bookingId": "RES-004",
+      "date": "2026-12-19",
+      "amount": 2280
+    },
+    {
+      "id": "PAG-007",
+      "bookingId": "RES-005",
+      "date": "2026-12-21",
+      "amount": 3250
+    },
+    {
+      "id": "PAG-008",
+      "bookingId": "RES-006",
+      "date": "2026-12-23",
+      "amount": 1580
+    },
+    {
+      "id": "PAG-009",
+      "bookingId": "RES-007",
+      "date": "2026-12-25",
+      "amount": 7400
+    },
+    {
+      "id": "PAG-010",
+      "bookingId": "RES-008",
+      "date": "2026-12-27",
+      "amount": 2440
+    },
+    {
+      "id": "PAG-011",
+      "bookingId": "RES-009",
+      "date": "2026-12-29",
+      "amount": 1980
+    },
+    {
+      "id": "PAG-012",
+      "bookingId": "RES-010",
+      "date": "2026-12-31",
+      "amount": 2280
+    },
+    {
+      "id": "PAG-013",
+      "bookingId": "RES-011",
+      "date": "2027-01-02",
+      "amount": 3250
+    },
+    {
+      "id": "PAG-014",
+      "bookingId": "RES-012",
+      "date": "2027-01-04",
+      "amount": 1580
+    },
+    {
+      "id": "PAG-015",
+      "bookingId": "RES-015",
+      "date": "2027-04-15",
+      "amount": 2900
+    },
+    {
+      "id": "PAG-016",
+      "bookingId": "RES-016",
+      "date": "2027-04-21",
+      "amount": 2280
+    },
+    {
+      "id": "PAG-017",
+      "bookingId": "RES-017",
+      "date": "2027-04-27",
+      "amount": 4780
+    },
+    {
+      "id": "PAG-018",
+      "bookingId": "RES-018",
+      "date": "2027-05-03",
+      "amount": 3280
+    },
+    {
+      "id": "PAG-019",
+      "bookingId": "RES-019",
+      "date": "2027-05-09",
+      "amount": 12130
+    },
+    {
+      "id": "PAG-020",
+      "bookingId": "RES-020",
+      "date": "2027-05-15",
+      "amount": 17300
+    }
+  ],
+  "feedback": [
+    {
+      "id": "NPS-001",
+      "bookingId": "RES-001",
+      "customerId": "CLI-001",
+      "date": "2027-06-11",
+      "nps": 8,
+      "service": 9,
+      "accommodation": 8,
+      "logistics": 9,
+      "comment": ""
+    },
+    {
+      "id": "NPS-002",
+      "bookingId": "RES-002",
+      "customerId": "CLI-002",
+      "date": "2027-05-22",
+      "nps": 9,
+      "service": 10,
+      "accommodation": 9,
+      "logistics": 10,
+      "comment": "Boa organização; sugerimos melhorar as orientações de chegada."
+    },
+    {
+      "id": "NPS-003",
+      "bookingId": "RES-003",
+      "customerId": "CLI-003",
+      "date": "2027-05-17",
+      "nps": 10,
+      "service": 8,
+      "accommodation": 10,
+      "logistics": 8,
+      "comment": "Suporte em português ajudou na organização."
+    },
+    {
+      "id": "NPS-004",
+      "bookingId": "RES-004",
+      "customerId": "CLI-004",
+      "date": "2027-05-26",
+      "nps": 7,
+      "service": 9,
+      "accommodation": 7,
+      "logistics": 9,
+      "comment": ""
+    },
+    {
+      "id": "NPS-005",
+      "bookingId": "RES-005",
+      "customerId": "CLI-005",
+      "date": "2027-05-28",
+      "nps": 8,
+      "service": 10,
+      "accommodation": 8,
+      "logistics": 10,
+      "comment": "Boa organização; sugerimos melhorar as orientações de chegada."
+    },
+    {
+      "id": "NPS-006",
+      "bookingId": "RES-006",
+      "customerId": "CLI-006",
+      "date": "2027-05-24",
+      "nps": 9,
+      "service": 8,
+      "accommodation": 9,
+      "logistics": 8,
+      "comment": "Suporte em português ajudou na organização."
+    },
+    {
+      "id": "NPS-007",
+      "bookingId": "RES-007",
+      "customerId": "CLI-007",
+      "date": "2027-06-23",
+      "nps": 10,
+      "service": 9,
+      "accommodation": 10,
+      "logistics": 9,
+      "comment": ""
+    },
+    {
+      "id": "NPS-008",
+      "bookingId": "RES-008",
+      "customerId": "CLI-008",
+      "date": "2027-06-03",
+      "nps": 7,
+      "service": 10,
+      "accommodation": 7,
+      "logistics": 10,
+      "comment": "Boa organização; sugerimos melhorar as orientações de chegada."
+    },
+    {
+      "id": "NPS-009",
+      "bookingId": "RES-009",
+      "customerId": "CLI-009",
+      "date": "2027-05-29",
+      "nps": 8,
+      "service": 8,
+      "accommodation": 8,
+      "logistics": 8,
+      "comment": "Suporte em português ajudou na organização."
+    },
+    {
+      "id": "NPS-010",
+      "bookingId": "RES-010",
+      "customerId": "CLI-010",
+      "date": "2027-06-07",
+      "nps": 9,
+      "service": 9,
+      "accommodation": 9,
+      "logistics": 9,
+      "comment": ""
+    },
+    {
+      "id": "NPS-011",
+      "bookingId": "RES-011",
+      "customerId": "CLI-011",
+      "date": "2027-06-09",
+      "nps": 10,
+      "service": 10,
+      "accommodation": 10,
+      "logistics": 10,
+      "comment": "Boa organização; sugerimos melhorar as orientações de chegada."
+    },
+    {
+      "id": "NPS-012",
+      "bookingId": "RES-012",
+      "customerId": "CLI-012",
+      "date": "2027-06-05",
+      "nps": 7,
+      "service": 8,
+      "accommodation": 7,
+      "logistics": 8,
+      "comment": "Suporte em português ajudou na organização."
+    },
+    {
+      "id": "NPS-013",
+      "bookingId": "RES-015",
+      "customerId": "CLI-015",
+      "date": "2027-09-13",
+      "nps": 8,
+      "service": 9,
+      "accommodation": 8,
+      "logistics": 9,
+      "comment": ""
+    },
+    {
+      "id": "NPS-014",
+      "bookingId": "RES-015",
+      "customerId": "CLI-016",
+      "date": "2027-09-13",
+      "nps": 9,
+      "service": 10,
+      "accommodation": 9,
+      "logistics": 10,
+      "comment": "Boa organização; sugerimos melhorar as orientações de chegada."
+    },
+    {
+      "id": "NPS-015",
+      "bookingId": "RES-016",
+      "customerId": "CLI-017",
+      "date": "2027-09-20",
+      "nps": 10,
+      "service": 8,
+      "accommodation": 10,
+      "logistics": 8,
+      "comment": "Suporte em português ajudou na organização."
+    },
+    {
+      "id": "NPS-016",
+      "bookingId": "RES-016",
+      "customerId": "CLI-018",
+      "date": "2027-09-20",
+      "nps": 7,
+      "service": 9,
+      "accommodation": 7,
+      "logistics": 9,
+      "comment": ""
+    },
+    {
+      "id": "NPS-017",
+      "bookingId": "RES-017",
+      "customerId": "CLI-019",
+      "date": "2027-10-02",
+      "nps": 8,
+      "service": 10,
+      "accommodation": 8,
+      "logistics": 10,
+      "comment": "Boa organização; sugerimos melhorar as orientações de chegada."
+    },
+    {
+      "id": "NPS-018",
+      "bookingId": "RES-018",
+      "customerId": "CLI-001",
+      "date": "2027-10-08",
+      "nps": 9,
+      "service": 8,
+      "accommodation": 9,
+      "logistics": 8,
+      "comment": "Suporte em português ajudou na organização."
+    },
+    {
+      "id": "NPS-019",
+      "bookingId": "RES-019",
+      "customerId": "CLI-003",
+      "date": "2027-10-14",
+      "nps": 10,
+      "service": 9,
+      "accommodation": 10,
+      "logistics": 9,
+      "comment": ""
+    },
+    {
+      "id": "NPS-020",
+      "bookingId": "RES-020",
+      "customerId": "CLI-008",
+      "date": "2027-10-20",
+      "nps": 7,
+      "service": 10,
+      "accommodation": 7,
+      "logistics": 10,
+      "comment": "Boa organização; sugerimos melhorar as orientações de chegada."
+    }
+  ]
+}
