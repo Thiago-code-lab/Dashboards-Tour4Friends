@@ -68,7 +68,7 @@ function normalizedOperations(data: Dataset, filters: Filters) {
       const confirmed = grouped.get(departure.id)!;
       const travelers = confirmed.reduce((sum, booking) => sum + booking.travelerIds.length, 0);
       const revenue = confirmed.reduce((sum, booking) => sum + booking.totalAmount, 0);
-      return { departure, route, travelers, revenue, travelerDays: travelers * route.days };
+      return { departure, route, travelers, revenue, travelerDays: travelers * (route.days ?? 0) };
     });
 }
 
@@ -77,7 +77,7 @@ function costAnomalies(data: Dataset, filters: Filters): StatisticalAnomaly[] {
     normalizedOperations(data, filters).map((row) => [row.departure.id, row]),
   );
   const rows = data.costs
-    .filter((cost) => cost.status === 'realized' && departures.has(cost.departureId))
+    .filter((cost) => cost.status === 'realized' && (departures.get(cost.departureId)?.travelerDays ?? 0) > 0)
     .map((cost) => {
       const row = departures.get(cost.departureId)!;
       return {
@@ -103,7 +103,7 @@ function costAnomalies(data: Dataset, filters: Filters): StatisticalAnomaly[] {
         date: row.cost.date,
         observed: row.value,
         reference: deviation.reference,
-        unit: 'BRL/viajante-dia',
+        unit: `${data.metadata.currency}/viajante-dia`,
         method: `${deviation.method}, comparação retrospectiva`,
         sample: deviation.sample,
         intensity: deviation.score,

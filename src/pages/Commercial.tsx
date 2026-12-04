@@ -348,7 +348,7 @@ export default function Commercial() {
       <PageHeading
         eyebrow="CATÁLOGO DOCUMENTAL · EUR"
         title="Catálogo e orçamento"
-        description="Referência comercial de 2027 e orçamento preliminar independentes dos indicadores históricos em BRL. Os filtros dos dashboards não se aplicam a este módulo."
+        description="Referência comercial de 2027 e orçamento preliminar. Os filtros e a base selecionada nos dashboards não alteram este catálogo documental."
       />
       <div className="notice">
         Fonte: {commercialSource.document} · referência 2027 · registro 14/11/2026.{' '}

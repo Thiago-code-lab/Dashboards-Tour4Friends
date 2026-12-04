@@ -9,7 +9,14 @@ import {
   type ReactNode,
 } from 'react';
 import { z } from 'zod';
-import { ApiDataRepository, repository } from '../services/data';
+import { ApiDataRepository, StaticDataRepository } from '../services/data';
+import {
+  initialDemoSource,
+  preferencesKey,
+  sourceFilters,
+  type DemoSource,
+} from '../lib/data-source';
+import { moneyFormatters } from '../lib/format';
 import { api, ApiError } from '../services/api';
 import { authenticate, endSession } from '../services/auth';
 import { analyze, DEFAULT_FILTERS, DEFAULT_THRESHOLDS } from '../lib/analytics/metrics';
@@ -44,18 +51,19 @@ const defaultState = {
   thresholds: DEFAULT_THRESHOLDS,
   statuses: {} as Record<string, AlertStatus>,
 };
-function readPreferences(): typeof defaultState {
+function readPreferences(source: DemoSource): typeof defaultState {
+  const defaults = { ...defaultState, filters: sourceFilters(source) };
   try {
-    const raw = localStorage.getItem('t4f-preferences-v1');
-    if (!raw) return defaultState;
+    const raw = localStorage.getItem(preferencesKey(source));
+    if (!raw) return defaults;
     const parsed = storedSchema.safeParse(JSON.parse(raw));
     return parsed.success &&
       parsed.data.filters.start <= parsed.data.filters.end &&
       parsed.data.thresholds.attention < parsed.data.thresholds.critical
       ? parsed.data
-      : defaultState;
+      : defaults;
   } catch {
-    return defaultState; /* Invalid preferences revert to the documented demo defaults. */
+    return defaults; /* Invalid preferences revert to the selected source defaults. */
   }
 }
 const connectedRepository = new ApiDataRepository(api);
@@ -69,7 +77,8 @@ function initialMode(): 'demo' | 'api' {
   return import.meta.env.VITE_DATA_MODE === 'api' ? 'api' : 'demo';
 }
 function useAppState() {
-  const [preferences, setPreferences] = useState(readPreferences);
+  const [demoSource, setDemoSource] = useState(initialDemoSource);
+  const [preferences, setPreferences] = useState(() => readPreferences(demoSource));
   const [mode, setMode] = useState<'demo' | 'api'>(initialMode);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [data, setData] = useState<Dataset | null>(null);
@@ -86,7 +95,9 @@ function useAppState() {
       if (mode === 'api' && !user) return;
       try {
         const [next, alertState] = await Promise.all([
-          mode === 'demo' ? repository.load(signal) : connectedRepository.load(signal),
+          mode === 'demo'
+            ? new StaticDataRepository(demoSource).load(signal)
+            : connectedRepository.load(signal),
           mode === 'api' ? api.get<AlertResponse>('/alerts', signal) : Promise.resolve(null),
         ]);
         if (current !== generation.current) return;
@@ -100,7 +111,7 @@ function useAppState() {
         throw err;
       }
     },
-    [mode, user],
+    [mode, user, demoSource],
   );
   useEffect(() => {
     try {
@@ -146,14 +157,22 @@ function useAppState() {
   }, [mode, user, saving, refresh]);
   useEffect(() => {
     try {
-      localStorage.setItem('t4f-preferences-v1', JSON.stringify(preferences));
+      localStorage.setItem(
+        preferencesKey(mode === 'api' ? 'historical' : demoSource),
+        JSON.stringify(preferences),
+      );
+      localStorage.setItem('t4f-demo-source', demoSource);
       setStorageError('');
     } catch {
       setStorageError(
         'Armazenamento do navegador indisponível. As preferências permanecem somente nesta sessão.',
       );
     }
-  }, [preferences]);
+  }, [preferences, demoSource, mode]);
+  const formats = useMemo(
+    () => moneyFormatters(data?.metadata.currency ?? 'BRL'),
+    [data?.metadata.currency],
+  );
   const thresholds = mode === 'api' ? DEFAULT_THRESHOLDS : preferences.thresholds;
   const statuses =
     mode === 'api'
@@ -216,6 +235,17 @@ function useAppState() {
     ).catch(() => {});
   };
   return {
+    ...formats,
+    demoSource,
+    defaultFilters: sourceFilters(mode === 'api' ? 'historical' : demoSource),
+    chooseDemoSource: (source: DemoSource) => {
+      if (mode !== 'demo' || source === demoSource) return;
+      setData(null);
+      setDemoSource(source);
+      setPreferences(readPreferences(source));
+      setImported(false);
+      setNotice('');
+    },
     data,
     view,
     mode,
@@ -244,6 +274,7 @@ function useAppState() {
     },
     login: async (email: string, password: string) => {
       const next = await authenticate(email, password);
+      setPreferences(readPreferences('historical'));
       setUser(next);
       setMode('api');
       setNotice('');
@@ -274,9 +305,11 @@ function useAppState() {
       api.setSession(null);
       setUser(null);
       setMode('demo');
+      setPreferences(readPreferences(demoSource));
       setNotice('Modo demonstração ativado explicitamente.');
     },
     chooseApi: () => {
+      setPreferences(readPreferences('historical'));
       setMode('api');
       setNotice('');
     },

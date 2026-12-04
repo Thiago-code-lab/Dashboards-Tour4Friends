@@ -26,7 +26,7 @@ export function buildInsights(
   if (first && view.totalRevenue > 0)
     insights.push({
       title: 'Concentração de receita',
-      text: `${first.shortName} reúne ${percent((first.revenue / view.totalRevenue) * 100)} da receita contratada (${money(first.revenue)}). Acompanhe a diversificação do portfólio.`,
+      text: `${first.shortName} reúne ${percent((first.revenue / view.totalRevenue) * 100)} da receita contratada (${money(first.revenue, view.currency)}). Acompanhe a diversificação do portfólio.`,
       tone: 'blue',
     });
   else

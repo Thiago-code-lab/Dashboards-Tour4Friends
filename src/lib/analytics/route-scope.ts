@@ -10,7 +10,7 @@ export const historicalWays: Readonly<Record<string, string>> = {
 
 export function matchesRoute(route: Route, filters: Filters): boolean {
   return (
-    (!filters.way || filters.way === 'all' || historicalWays[route.id] === filters.way) &&
+    (!filters.way || filters.way === 'all' || (route.way ?? historicalWays[route.id]) === filters.way) &&
     (filters.route === 'all' || filters.route === route.id) &&
     (filters.modality === 'all' || filters.modality === route.modality)
   );

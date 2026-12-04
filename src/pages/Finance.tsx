@@ -3,13 +3,13 @@ import { useAnalysis } from '../app/context';
 import { PageHeading, GlobalFilters } from '../components/layout';
 import { DataTable, Kpi, Panel, Progress } from '../components/ui';
 import { FinancialChart, SimpleBarChart } from '../components/charts';
-import { compactMoney, divide, money, monthLabel, number, percent, sum } from '../lib/format';
+import { divide, monthLabel, number, percent, sum } from '../lib/format';
 import { margin } from '../lib/analytics/metrics';
 import { exportCsv } from '../lib/csv';
 import { Management } from '../components/management';
 
 export default function Finance() {
-  const { view, filters } = useAnalysis();
+  const { view, filters, money, compactMoney } = useAnalysis();
   const costTypes = [...new Set(view.costs.map((c) => c.category))].map((category) => ({
     category,
     amount: sum(

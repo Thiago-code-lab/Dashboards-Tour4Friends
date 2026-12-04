@@ -54,7 +54,11 @@ export default function Methodology() {
       </div>
       <Panel
         title="Uma base demonstrativa, de ponta a ponta"
-        subtitle="Fonte: gerador sintético · nenhum registro operacional foi importado"
+        subtitle={
+          data.metadata.profile === 'relational_2027'
+            ? 'Fonte: 17 tabelas CSV da base relacional 2027 · registros fictícios'
+            : 'Fonte: gerador sintético · nenhum registro operacional foi importado'
+        }
       >
         <div className="metadata-grid">
           <div>
@@ -90,11 +94,20 @@ export default function Methodology() {
             ))}
         </div>
         <p className="panel-note">
-          Geração reproduzível em Python, apenas biblioteca padrão. Nomes de roteiros são referência
-          histórica de catálogo; etapas e valores são ilustrativos. Nenhum preço, data de saída ou
-          parceiro representa uma oferta atual.
+          {data.metadata.profile === 'relational_2027'
+            ? 'Snapshot reproduzível das tabelas CSV fornecidas, com tarifas documentais em EUR e movimentos fictícios. Lisboa permanece incompleta. O site lê esse snapshot; não está conectado ao MySQL.'
+            : 'Geração reproduzível em Python, apenas biblioteca padrão. Nomes de roteiros são referência histórica de catálogo; etapas e valores são ilustrativos. Nenhum preço, data de saída ou parceiro representa uma oferta atual.'}
         </p>
       </Panel>
+      {data.metadata.notes && (
+        <Panel title="Fontes e limites da base selecionada">
+          <ul className="list-disc space-y-3 pl-5">
+            {data.metadata.notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </Panel>
+      )}
       <div className="two-column">
         <Panel title="Definições que mantêm a análise consistente">
           <dl className="definition-list">
@@ -217,10 +230,10 @@ export default function Methodology() {
         </p>
         <p className="panel-prose">
           Filtros são aplicados por data da viagem; leads usam a data de contato. Previsões usam
-          apenas meses completos dentro do filtro e até outubro de 2026. Custos por categoria são
-          estimados por rateio da receita da mesma saída. Preferências e estados dos alertas ficam
-          no navegador na demonstração; revisões de alertas são persistidas com responsável e data
-          no laboratório.
+          apenas meses completos dentro do filtro e até {dateLabel(data.metadata.historyEnd)}.
+          Custos por categoria são estimados por rateio da receita da mesma saída. Preferências e
+          estados dos alertas ficam no navegador na demonstração; revisões de alertas são
+          persistidas com responsável e data no laboratório.
         </p>
       </Panel>
       <div className="two-column">

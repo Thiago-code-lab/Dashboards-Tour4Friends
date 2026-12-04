@@ -2155,8 +2155,9 @@ th.text-right button {
     grid-column: span 2;
     padding: 0;
   }
-  .scope-caption > span:last-child {
-    display: none;
+  .scope-caption {
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -300,7 +300,7 @@ describe('Estatística robusta e interpretação', () => {
       departureId: departure.id,
       date: '2025-01-01',
       status: 'realized',
-      amount: (index + 1) * firstRoute.days * (index === 8 ? 100 : 10 + (index % 3)),
+      amount: (index + 1) * firstRoute.days! * (index === 8 ? 100 : 10 + (index % 3)),
     }));
     const findings = detectAnomalies(altered, DEFAULT_FILTERS, []);
     expect(

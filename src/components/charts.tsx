@@ -13,7 +13,8 @@ import {
   Legend,
 } from 'recharts';
 import type { ForecastResult } from '../lib/forecasting/models';
-import { compactMoney, monthLabel, number } from '../lib/format';
+import { monthLabel, number } from '../lib/format';
+import { useApp } from '../app/context';
 import { Empty } from './ui';
 import { ChartData } from './chart-data';
 
@@ -175,6 +176,7 @@ export function FinancialChart({
 }: {
   rows: { month: string; revenue: number; cost: number }[];
 }) {
+  const { compactMoney } = useApp();
   if (!rows.length) return <Empty />;
   const chartRows = rows.slice(-12).map((row) => ({
     ...row,

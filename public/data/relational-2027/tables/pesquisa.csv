@@ -1,0 +1,21 @@
+﻿codigo_resposta;codigo_reserva;codigo_cliente;data_resposta;nota_geral_0_10;nota_atendimento_0_10;nota_hospedagem_0_10;nota_logistica_0_10;comentario
+NPS-001;RES-001;CLI-001;2027-06-11;8;9;8;9;
+NPS-002;RES-002;CLI-002;2027-05-22;9;10;9;10;"Boa organização; sugerimos melhorar as orientações de chegada."
+NPS-003;RES-003;CLI-003;2027-05-17;10;8;10;8;Suporte em português ajudou na organização.
+NPS-004;RES-004;CLI-004;2027-05-26;7;9;7;9;
+NPS-005;RES-005;CLI-005;2027-05-28;8;10;8;10;"Boa organização; sugerimos melhorar as orientações de chegada."
+NPS-006;RES-006;CLI-006;2027-05-24;9;8;9;8;Suporte em português ajudou na organização.
+NPS-007;RES-007;CLI-007;2027-06-23;10;9;10;9;
+NPS-008;RES-008;CLI-008;2027-06-03;7;10;7;10;"Boa organização; sugerimos melhorar as orientações de chegada."
+NPS-009;RES-009;CLI-009;2027-05-29;8;8;8;8;Suporte em português ajudou na organização.
+NPS-010;RES-010;CLI-010;2027-06-07;9;9;9;9;
+NPS-011;RES-011;CLI-011;2027-06-09;10;10;10;10;"Boa organização; sugerimos melhorar as orientações de chegada."
+NPS-012;RES-012;CLI-012;2027-06-05;7;8;7;8;Suporte em português ajudou na organização.
+NPS-013;RES-015;CLI-015;2027-09-13;8;9;8;9;
+NPS-014;RES-015;CLI-016;2027-09-13;9;10;9;10;"Boa organização; sugerimos melhorar as orientações de chegada."
+NPS-015;RES-016;CLI-017;2027-09-20;10;8;10;8;Suporte em português ajudou na organização.
+NPS-016;RES-016;CLI-018;2027-09-20;7;9;7;9;
+NPS-017;RES-017;CLI-019;2027-10-02;8;10;8;10;"Boa organização; sugerimos melhorar as orientações de chegada."
+NPS-018;RES-018;CLI-001;2027-10-08;9;8;9;8;Suporte em português ajudou na organização.
+NPS-019;RES-019;CLI-003;2027-10-14;10;9;10;9;
+NPS-020;RES-020;CLI-008;2027-10-20;7;10;7;10;"Boa organização; sugerimos melhorar as orientações de chegada."

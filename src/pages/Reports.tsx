@@ -7,10 +7,10 @@ import { useForecast } from '../hooks/useForecast';
 import { useIntelligence } from '../hooks/useIntelligence';
 import { MEMBERS, PROJECT_URL } from '../lib/project';
 import { capacityPlan } from '../lib/forecasting/capacity';
-import { compactMoney, dateLabel, monthLabel, number } from '../lib/format';
+import { dateLabel, monthLabel, number } from '../lib/format';
 
 export default function Reports() {
-  const { data, view, filters, insights, activeAlerts, mode } = useAnalysis();
+  const { data, view, filters, insights, activeAlerts, mode, compactMoney } = useAnalysis();
   const forecast = useForecast(6);
   const analysis = useIntelligence(forecast);
   const plan = capacityPlan(data, filters, forecast.predictions);
@@ -83,6 +83,12 @@ export default function Reports() {
               : data.routes.find((r) => r.id === filters.route)?.name}
             . Modalidade: {filters.modality === 'all' ? 'todas' : filters.modality}. Categoria:{' '}
             {filters.category === 'all' ? 'todas' : filters.category}.
+          </p>
+          <p>
+            Moeda: {data.metadata.currency}.{' '}
+            {data.metadata.profile === 'relational_2027'
+              ? 'Base relacional fictícia de 2027, com 20 reservas. Lisboa sem dados completos; previsão indisponível por histórico insuficiente. O roteiro SJPP é uma adaptação simulada.'
+              : 'Histórico demonstrativo sintético.'}
           </p>
           <div className="kpi-grid">
             <Kpi

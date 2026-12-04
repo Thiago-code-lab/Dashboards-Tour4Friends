@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "data:relational": "tsx scripts/build-relational-dataset.ts",
     "p2:data": "tsx scripts/p2-evidence.ts",
     "p2:captures": "node scripts/capture-p2.mjs",
     "p2:report": "python scripts/build-p2-report.py",

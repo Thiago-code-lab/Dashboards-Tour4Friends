@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Database, LogOut, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useApp } from '../app/context';
 import { AdminConsole } from './admin-console';
+import { DataSourceControl } from './data-source';
 const roleLabels = {
   admin: 'Administrador',
   manager: 'Gestor',
@@ -66,6 +67,7 @@ export function ConnectionBar() {
           )}
         </div>
       </div>
+      <DataSourceControl />
       {notice && (
         <div className="notice" role="status">
           {saving ? 'Salvando… ' : ''}
