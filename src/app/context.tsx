@@ -78,8 +78,10 @@ function initialMode(): 'demo' | 'api' {
 }
 function useAppState() {
   const [demoSource, setDemoSource] = useState(initialDemoSource);
-  const [preferences, setPreferences] = useState(() => readPreferences(demoSource));
   const [mode, setMode] = useState<'demo' | 'api'>(initialMode);
+  const [preferences, setPreferences] = useState(() =>
+    readPreferences(mode === 'api' ? 'historical' : demoSource),
+  );
   const [user, setUser] = useState<SessionUser | null>(null);
   const [data, setData] = useState<Dataset | null>(null);
   const [error, setError] = useState('');
