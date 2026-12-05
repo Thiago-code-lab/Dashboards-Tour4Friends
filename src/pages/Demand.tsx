@@ -20,6 +20,9 @@ export default function Demand() {
   const analysis = useIntelligence(forecast);
   const selectedMetrics = forecast.metrics.find((model) => model.modelId === forecast.selectedId);
   const total = sum(forecast.predictions, (point) => point.predicted * (1 + scenario / 100));
+  const historicalTravelers = sum(forecast.history, (point) => point.travelers);
+  const indicativeTotal = forecast.sample > 0 ? historicalTravelers / forecast.sample * horizon : null;
+  const displayedDemand = forecast.selected ? total : indicativeTotal;
   return (
     <div className="demand-page">
       <PageHeading
@@ -31,17 +34,19 @@ export default function Demand() {
       <div className="kpi-grid">
         <Kpi
           label="Viajantes no histórico"
-          value={number(sum(forecast.history, (point) => point.travelers))}
+          value={number(historicalTravelers)}
           detail={`${forecast.sample} meses completos`}
           icon={ChartNoAxesCombined}
           help="Somente meses completos no corte histórico; meses sem movimento são zero. Reservas futuras não entram no treinamento."
         />
         <Kpi
-          label="Demanda projetada"
-          value={forecast.selected ? number(Math.round(total)) : '—'}
-          detail={forecast.selected ? `Viajantes · próximos ${horizon} meses` : 'Aguardando mais histórico'}
+          label={forecast.selected ? 'Demanda projetada' : 'Estimativa de demanda'}
+          value={displayedDemand === null ? '—' : number(Math.round(displayedDemand))}
+          detail={forecast.selected ? `Viajantes · próximos ${horizon} meses` :
+            indicativeTotal === null ? 'Sem histórico para estimar' : `Indicativa · próximos ${horizon} meses`}
           icon={TrendingUp}
-          help="Valores esperados fracionários são preservados nos cálculos. Uma previsão não representa reserva confirmada."
+          help={forecast.selected ? 'Valores esperados fracionários são preservados nos cálculos. Uma previsão não representa reserva confirmada.' :
+            'Referência indicativa: média mensal dos meses completos filtrados, incluindo zeros, multiplicada pelo horizonte. Não possui validação estatística e não altera a previsão nem o planejamento de capacidade.'}
         />
         <Kpi
           label={selectedMetrics ? 'MAE do modelo' : 'Reservas confirmadas'}
