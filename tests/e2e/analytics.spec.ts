@@ -33,6 +33,7 @@ test('simulação preserva a base e permite consultar capacidade por data e etap
   await expect(page.getByLabel('Variação do cenário')).toHaveValue('10');
   await page.getByLabel('Vagas extras por saída', { exact: true }).selectOption('5');
   await page.getByLabel('Alteração de capacidade contratada', { exact: true }).selectOption('-30');
+  await page.getByText('Consultar hospedagens por etapa e exportar dados', { exact: true }).click();
   await page
     .getByRole('checkbox', { name: 'Mostrar somente insuficiências', exact: true })
     .uncheck();

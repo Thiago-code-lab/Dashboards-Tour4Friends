@@ -13,7 +13,7 @@ import { CapacitySimulator } from '../components/capacity-simulator';
 import { DemandBreakdown } from '../components/demand-breakdown';
 
 export default function Demand() {
-  const { filters } = useAnalysis();
+  const { filters, view } = useAnalysis();
   const [horizon, setHorizon] = useState(6);
   const [scenario, setScenario] = useState(0);
   const forecast = useForecast(horizon);
@@ -21,11 +21,11 @@ export default function Demand() {
   const selectedMetrics = forecast.metrics.find((model) => model.modelId === forecast.selectedId);
   const total = sum(forecast.predictions, (point) => point.predicted * (1 + scenario / 100));
   return (
-    <>
+    <div className="demand-page">
       <PageHeading
         eyebrow="PLANEJAR COM ANTECEDÊNCIA"
         title="Demanda e previsões"
-        description="Validação temporal, incerteza exploratória e planejamento com dados reproduzíveis."
+        description="Entenda a procura, acompanhe as reservas e prepare as próximas saídas."
       />
       <GlobalFilters />
       <div className="kpi-grid">
@@ -39,24 +39,24 @@ export default function Demand() {
         <Kpi
           label="Demanda projetada"
           value={forecast.selected ? number(Math.round(total)) : '—'}
-          detail={`Viajantes · próximos ${horizon} meses`}
+          detail={forecast.selected ? `Viajantes · próximos ${horizon} meses` : 'Aguardando mais histórico'}
           icon={TrendingUp}
           help="Valores esperados fracionários são preservados nos cálculos. Uma previsão não representa reserva confirmada."
         />
         <Kpi
-          label="MAE do modelo"
-          value={number(selectedMetrics?.mae)}
-          detail="Teste final · viajantes / mês"
+          label={selectedMetrics ? 'MAE do modelo' : 'Reservas confirmadas'}
+          value={number(selectedMetrics?.mae ?? view.confirmed.length)}
+          detail={selectedMetrics ? 'Teste final · viajantes / mês' : 'No período selecionado'}
           icon={Target}
-          help="Erro absoluto nos seis meses finais, excluídos da seleção por rolling-origin. Ausente quando a separação não é viável."
+          help={selectedMetrics ? 'Erro absoluto nos seis meses finais, excluídos da seleção por rolling-origin.' : 'Reservas confirmadas que atendem a todos os filtros. Não representa demanda projetada.'}
         />
         <Kpi
-          label="Meses projetados"
-          value={number(forecast.predictions.length)}
+          label={forecast.selected ? 'Meses projetados' : 'Histórico disponível'}
+          value={number(forecast.selected ? forecast.predictions.length : forecast.sample)}
           detail={
             forecast.predictions[0]
               ? `A partir de ${monthLabel(forecast.predictions[0].month)}`
-              : 'Sem histórico suficiente'
+              : 'Meses completos para análise'
           }
           icon={CalendarRange}
           help="Projeção após o último mês completo filtrado. Acima de seis meses não há faixa de erros estimada."
@@ -65,6 +65,7 @@ export default function Demand() {
       <DemandBreakdown />
       <Panel
         title="A próxima jornada começa nos dados"
+        className="demand-timeline-panel"
         subtitle={forecast.predictions.length
           ? 'Histórico azul · previsão cinza · faixa exploratória suave'
           : 'Histórico observado · projeção indisponível neste recorte'}
@@ -90,6 +91,7 @@ export default function Demand() {
           {forecast.sample} meses completos disponíveis. A previsão exige pelo menos 6 meses e
           3 meses com viajantes. Os gráficos descritivos e as saídas cadastradas continuam disponíveis.
         </p>}
+        <details className="demand-data-details"><summary>Entender a previsão e seus limites</summary>
         <p className="panel-note">
           {forecast.uncertainty.kind === 'exploratory' && scenario === 0
             ? forecast.uncertainty.description
@@ -118,6 +120,7 @@ export default function Demand() {
             ))}
           </ul>
         </details>}
+        </details>
         <p className="snapshot-id" data-testid="analytics-fingerprint">
           Versão analítica {forecast.metadata.model_version} · snapshot{' '}
           {forecast.metadata.fingerprint}
@@ -126,6 +129,6 @@ export default function Demand() {
       <ForecastValidation forecast={forecast} />
       <CapacitySimulator forecast={forecast} scenario={scenario} setScenario={setScenario} />
       <AnalyticsLab analysis={analysis} />
-    </>
+    </div>
   );
 }
