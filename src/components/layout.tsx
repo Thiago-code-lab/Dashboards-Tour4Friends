@@ -152,7 +152,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <div className="sidebar-status">
-            <i /> {mode === 'api' ? 'Modo laboratório' : 'Base relacional 2027 · EUR'}{' '}
+            <i /> {mode === 'api' ? 'Modo laboratório' : 'Base relacional · EUR'}{' '}
             <CircleHelp size={13} />
           </div>
         </div>

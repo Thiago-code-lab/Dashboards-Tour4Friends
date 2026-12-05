@@ -56,6 +56,7 @@ export function HotelDirectory() {
       title="Diretório completo de hotéis por localidade"
       subtitle={`${rows.length} parceiros no recorte (${allPartners.filter((row) => row.occupied).length} com reservas no período)`}
     >
+      <p>Sem uso no recorte não confirma disponibilidade comercial. O pico de quartos soma todos os roteiros na mesma hospedagem e data; consulte o hotel para confirmar vagas.</p>
       <div className="hotel-query-grid">
         <label>
           Cidade
@@ -99,7 +100,7 @@ export function HotelDirectory() {
           >
             <option value="all">Todos</option>
             <option value="used">Com reservas no período</option>
-            <option value="available">Disponível sem uso</option>
+            <option value="available">Sem uso T4F no recorte</option>
           </select>
         </label>
       </div>
@@ -161,11 +162,11 @@ export function HotelDirectory() {
             label: 'Noites / Vagas contratadas',
             value: (row) => row.committed,
             render: (row) =>
-              row.occupied ? `${row.nights} noites · ${row.committed}/${row.contracted} vagas` : 'Disponível sem uso',
+              row.occupied ? `${row.nights} noites · ${row.committed}/${row.contracted} vagas` : 'Sem uso T4F no recorte',
           },
           {
             key: 'occupancy',
-            label: 'Ocupação (%)',
+            label: 'Pico de quartos T4F (%)',
             align: 'right',
             value: (row) => row.occupancy,
             render: (row) => (row.occupancy != null ? percent(row.occupancy) : '—'),

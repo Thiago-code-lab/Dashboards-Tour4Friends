@@ -5,7 +5,7 @@ import { validateDataset } from '../src/lib/validation/dataset';
 import { forecastDataset } from '../src/lib/forecasting/dataset';
 import { seasonalAnalysis, cancellationAnalysis } from '../src/lib/analytics/statistics';
 import { capacityPlan } from '../src/lib/forecasting/capacity';
-const data = validateDataset(JSON.parse(readFileSync('public/data/relational-2027.json', 'utf8')));
+const data = validateDataset(JSON.parse(readFileSync('public/data/operacional-2027.json', 'utf8')));
 const filters = { ...DEFAULT_FILTERS, start: '2027-01-01', end: '2027-12-31' };
 const view = analyze(data, filters);
 const forecast = forecastDataset(data, filters);
@@ -16,7 +16,7 @@ writeFileSync(
     {
       metadata: data.metadata,
       datasetSha256: createHash('sha256')
-        .update(readFileSync('public/data/relational-2027.json'))
+        .update(readFileSync('public/data/operacional-2027.json'))
         .digest('hex'),
       filters,
       counts: Object.fromEntries(

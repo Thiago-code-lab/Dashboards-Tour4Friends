@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const routes = [
   ['', 'Visão geral'],
@@ -157,7 +157,7 @@ test('roteiros extensos e ações de hospedagem cabem em telas estreitas', async
     await expect(page.locator('h1')).toBeVisible();
     if (route === 'roteiros') {
       await page.getByLabel('Detalhar roteiro', { exact: true }).selectOption('ROT-001');
-      await expect(page.locator('.route-stages li')).toHaveCount(34);
+      await expect(page.locator('.route-stages li')).toHaveCount(40);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
       true,

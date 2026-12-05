@@ -22,8 +22,15 @@ for (const reference of references) {
   if (relative(dist, file).startsWith('..')) throw new Error('Asset fora do pacote estático.');
   readFileSync(file);
 }
-const source = readFileSync('public/data/relational-2027.json');
-const published = readFileSync(resolve(dist, 'data/relational-2027.json'));
+for (const name of ['operacional-2027', 'historica-2026']) {
+  for (const suffix of ['.json', '.tables.json']) {
+    const filename = `data/${name}${suffix}`;
+    if (!readFileSync(resolve('public', filename)).equals(readFileSync(resolve(dist, filename))))
+      throw new Error(`Fonte publicada divergente: ${filename}`);
+  }
+}
+const source = readFileSync('public/data/operacional-2027.json');
+const published = readFileSync(resolve(dist, 'data/operacional-2027.json'));
 if (!source.equals(published)) throw new Error('O snapshot de dist difere do JSON versionado.');
 const dataset = validateDataset(JSON.parse(published.toString('utf8')));
 const assets = readdirSync(resolve(dist, 'assets'), { withFileTypes: true })

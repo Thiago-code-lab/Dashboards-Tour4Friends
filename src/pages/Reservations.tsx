@@ -110,11 +110,22 @@ export default function Reservations() {
         onChange={(e) => void importFile(e.target.files?.[0])}
       />
       <GlobalFilters />
-      <div className="module-toolbar" role="tablist" aria-label="Visões de reservas e clientes">
+      <div className="module-toolbar" role="tablist" aria-label="Visões de reservas e clientes"
+        onKeyDown={(event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const next = event.key === 'Home' ? 'reservations' : event.key === 'End' ? 'customers' :
+            subTab === 'reservations' ? 'customers' : 'reservations';
+          setSubTab(next);
+          document.getElementById(`reservations-tab-${next}`)?.focus();
+        }}>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             role="tab"
+            id="reservations-tab-reservations"
+            aria-controls="reservations-panel"
+            tabIndex={subTab === 'reservations' ? 0 : -1}
             aria-selected={subTab === 'reservations'}
             className={`button small ${subTab === 'reservations' ? 'primary' : ''}`}
             onClick={() => setSubTab('reservations')}
@@ -124,6 +135,9 @@ export default function Reservations() {
           <button
             type="button"
             role="tab"
+            id="reservations-tab-customers"
+            aria-controls="reservations-panel"
+            tabIndex={subTab === 'customers' ? 0 : -1}
             aria-selected={subTab === 'customers'}
             className={`button small ${subTab === 'customers' ? 'primary' : ''}`}
             onClick={() => setSubTab('customers')}
@@ -132,6 +146,7 @@ export default function Reservations() {
           </button>
         </div>
       </div>
+      <div id="reservations-panel" role="tabpanel" aria-labelledby={`reservations-tab-${subTab}`}>
       {subTab === 'customers' ? (
         <CustomerCrossAnalysis />
       ) : (
@@ -399,6 +414,7 @@ export default function Reservations() {
       </Panel>
         </>
       )}
+      </div>
     </>
   );
 }

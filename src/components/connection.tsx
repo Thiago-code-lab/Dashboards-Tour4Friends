@@ -3,8 +3,9 @@ import { Database, ShieldCheck } from 'lucide-react';
 import { useApp } from '../app/context';
 import { SourcePicker } from './source-picker';
 export function ConnectionBar() {
-  const { data, source } = useApp();
-  const year = source === 'historica-2026' ? '2026' : '2027';
+  const { data } = useApp();
+  const year = data?.metadata.datasetId?.includes('2026') ? '2026' : data?.metadata.referenceDate.slice(0, 4) ?? '';
+  const missingLisbonStages = !data?.routeNights?.some((night) => night.routeId === 'ROT-004');
   return (
     <div className="connection-area no-print">
       <div className="connection-bar demo">
@@ -18,8 +19,8 @@ export function ConnectionBar() {
           Capacidade contratada é medida por saída, data e cidade; quartos cadastrados não equivalem a leitos disponíveis.
           Previsões dependem da quantidade de meses completos e podem ficar indisponíveis por histórico insuficiente.</p>
         <p>“Fechou” nos contatos registra o contrato comercial; uma reserva pode continuar pendente ou ser cancelada.
-          As vendas contam apenas reservas confirmadas. Lisboa tem duração e etapas operacionais pendentes.</p>
-        <a className="text-link" href={`${import.meta.env.BASE_URL}data/${data?.metadata.datasetId ?? 'operacional-2027'}.json`} download>Baixar base dos painéis (JSON)</a>
+          As vendas contam apenas reservas confirmadas. {missingLisbonStages && 'Lisboa tem duração e etapas operacionais pendentes.'}</p>
+        {!data?.metadata.datasetId?.startsWith('importada-') && <a className="text-link" href={`${import.meta.env.BASE_URL}data/${data?.metadata.datasetId ?? 'operacional-2027'}.json`} download>Baixar base dos painéis (JSON)</a>}
       </details>
     </div>
   );

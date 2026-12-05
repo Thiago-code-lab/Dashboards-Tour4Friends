@@ -105,7 +105,7 @@ export function buildRelationalDataset(input: unknown): Dataset {
       sourceFilename: bundle.filename, sourceSha256: bundle.sha256, sourceViews: bundle.views,
       importedTables: Object.fromEntries(tableNames.map((name) => [name,t[name].length])) },
     cities: t.cidade.map((row) => ({ id: row.codigo_cidade, name: row.nome, country: row.pais })),
-    customers: t.cliente.map((row) => ({ id: row.codigo_cliente, label: row.nome, city: row.cidade,
+    customers: t.cliente.map((row) => ({ id: row.codigo_cliente, label: row.nome, city: row.cidade.replace(/\s*[-/]\s*[A-Z]{2}$/, '').trim(),
       state: /[-/]\s*([A-Z]{2})$/.exec(row.cidade)?.[1], age: numeric(row.idade), sex: z.enum(['F','M']).parse(row.sexo) })),
     routes: t.roteiro.map((row) => ({ id: row.codigo_roteiro, name: row.nome_completo, shortName: row.nome_curto,
       modality: ({ 'a pé': 'A pé', bicicleta: 'Bicicleta', cultural: 'Cultural' } as const)[z.enum(['a pé','bicicleta','cultural']).parse(row.tipo)],

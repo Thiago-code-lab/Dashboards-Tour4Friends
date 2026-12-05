@@ -1,6 +1,6 @@
 # T4F Performance
 
-Dashboard da Tour4Friends para o Projeto Integrador V da Fatec Ipiranga. React, TypeScript, Vite e Tailwind; demonstração estática baseada nos CSVs relacionais de 2027 em EUR. Dados demonstrativos, sem disponibilidade comercial em tempo real.
+Dashboard da Tour4Friends para o Projeto Integrador V da Fatec Ipiranga. React, TypeScript, Vite e Tailwind; demonstração estática com as 17 tabelas do SQL operacional 2027 e do XLSX histórico 2026, em EUR. Dados demonstrativos, sem disponibilidade comercial em tempo real.
 
 ## Navegação atual
 
@@ -15,7 +15,7 @@ O **Gerador de orçamento** aparece separado dos cinco painéis.
 | Hospedagem | Consulta de data, viajantes, quartos e categoria; plano por noite, capacidade estrutural e lista de hotéis para contactar. |
 | Gerador de orçamento | Busca de cliente, preenchimento pela reserva ou lead cadastrado, tarifas da base, custos manuais e PDF preliminar. |
 
-As antigas páginas de Operações, Experiência, Financeiro, Relatório e Metodologia foram retiradas. Seus endereços apresentam página não encontrada. Não há sino, seletor de cenário/data, NPS, satisfação ou painel de anomalias na interface. Receita e custo permanecem na tabela de Roteiros e nos fluxos comerciais conforme a solicitação específica do roteiro.
+As antigas páginas de Operações, Experiência, Financeiro, Relatório e Metodologia foram retiradas. Seus endereços apresentam página não encontrada. Não há sino, seletor de cenário/data ou painel de anomalias. As avaliações pós-viagem aparecem na subaba Clientes & Perfil, conforme o roteiro atualizado. Receita e custo permanecem na tabela de Roteiros e nos fluxos comerciais conforme a solicitação específica do roteiro.
 
 ## Executar
 
@@ -40,12 +40,16 @@ O Playwright utiliza o build de produção em desktop e celular; Chrome local ou
 ## Fontes e atualização
 
 - `public/data/base-2027/`: CSVs relacionais de origem.
-- `public/data/relational-2027.json`: snapshot validado consumido pelos painéis.
+- `public/data/operacional-2027.json`: fonte padrão (20 clientes, 168 hotéis físicos, 62 cidades).
+- `public/data/historica-2026.json`: fonte histórica (40 clientes, 160 hotéis físicos).
+- `public/data/*.tables.json`: as 17 tabelas de cada fonte, com validação de PK/FK.
+- `public/data/relational-2027.json`: fixture anterior para regressão.
 - `public/data/capacidade_hoteleira_caminhos_santiago.xlsx`: notas de capacidade de cinco caminhos.
 - `src/lib/hospitality/capacity-source.json`: planilha estruturada com referência de aba e linha.
 
 ```bash
-python scripts/import-relational-2027.py
+pip install -r scripts/requirements-data.txt
+python scripts/importar_bases_t4f.py --sql /caminho/tour4friends_completo_mysql.sql --xlsx /caminho/banco_dados_3fn_v5_tour4friends.xlsx
 python scripts/import-hotel-capacity.py
 ```
 
@@ -111,3 +115,34 @@ Relatórios de entregas anteriores são históricos e não comprovam a validaç�
 - Pablo Roberto da Silva Costa
 - Thiago Cardoso Davi
 - William Nunes Vilany
+
+
+## Ajustes PI V (4)
+
+O seletor troca as fontes sem misturar IDs. A importação XLSX valida as 17 abas, chaves e datas antes de substituir os dados em memória; arquivo inválido conserva a fonte anterior. Preferências são separadas por base. Os filtros de roteiro, modalidade, categoria, período, cidade, faixa etária, sexo e UF operam em interseção.
+
+A cópia `data/banco_dados_3fn_v5_tour4friends_corrigido.xlsx` corrige o Francês SJPP para 42 dias e 34 etapas de caminhada, conciliando as 41 noites já cadastradas sem alterar datas ou IDs. O arquivo original permanece intacto; a auditoria está no `.correcoes.json` correspondente.
+
+A visão geral inclui perfil e preferências; Reservas inclui Clientes & Perfil, pagamentos apenas dos titulares e avaliações; o mapa lista viajantes por cidade; Hospedagens inclui todos os 168 parceiros, inclusive os 10 sem vínculo com roteiro e os sem utilização. Ocupação em quartos soma todos os roteiros da mesma hospedagem/data; ausência de uso não confirma disponibilidade comercial.
+
+### Pesquisa de hotéis reais: entrega parcial
+
+Os arquivos `data/alojamentos_reais_*` têm 356 estabelecimentos com fonte oficial individual ou registro oficial identificável. Não contêm nomes inventados para completar cotas. A planilha e `data/alojamentos_reais_cobertura.json` mostram **41 de 62 cidades abaixo da meta**. Ainda faltam a pesquisa de cidades sem cobertura, vários sites/contatos, confirmação de banheiro/café da manhã e distância ao traçado. Quartos estimados por vagas/2 são identificados; não são capacidade confirmada.
+
+Os snapshots em `data/sources/` permitem reproduzir XLSX, CSV UTF-8 com BOM e SQL sem rede:
+
+```bash
+python scripts/gerar_base_alojamentos_reais.py
+```
+
+Para atualizar os registros oficiais espanhóis e portugueses:
+
+```bash
+python scripts/fontes_alojamentos.py
+python scripts/coletar_alojamentos_rnet.py
+python scripts/gerar_base_alojamentos_reais.py
+```
+
+Fontes: [REAT Galicia](https://aei.turismo.gal/es/directorio-alojamientos), [Castilla y León](https://datosabiertos.jcyl.es/web/jcyl/risp/es/turismo/alojamientos_hoteleros/1284211831639.csv) e [RNET Portugal](https://rnt.turismodeportugal.pt/RNT/Pesquisa_ET.aspx). Os emails do REAT não são coletados porque a fonte proíbe seu uso comercial. A categoria operacional por estrelas não comprova serviços adicionais.
+
+O SQL é aditivo e idempotente, mantém as FKs ativas e usa códigos a partir de PAR-1001. Não apaga parceiros nem remapeia hospedagens históricas para hotéis reais sem correspondência validada. A pesquisa permanece separada dos dados simulados dos painéis. A substituição integral dos SIM continua pendente dessa validação.

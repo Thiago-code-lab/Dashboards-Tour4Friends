@@ -46,7 +46,9 @@ export function CustomerCrossAnalysis() {
         (b) => departureMap.get(b.departureId)?.routeId === stat.id,
       );
       const scores = bookings.flatMap((b) =>
-        (feedbackByBooking.get(b.id) ?? []).map((f) => f.accommodation),
+        (feedbackByBooking.get(b.id) ?? [])
+          .filter((f) => !f.customerId || scope.travelerIds(b).includes(f.customerId))
+          .map((f) => f.accommodation),
       );
       return {
         id: stat.id,
@@ -57,7 +59,7 @@ export function CustomerCrossAnalysis() {
         reviews: scores.length,
       };
     });
-  }, [data.feedback, departureMap, view.confirmed, view.routeStats]);
+  }, [data.feedback, departureMap, view.confirmed, view.routeStats, scope]);
 
   // Cruzamento 3: Origem dos Clientes (UF/Cidade) × Roteiro Preferido
   const originByRoute = useMemo(() => {

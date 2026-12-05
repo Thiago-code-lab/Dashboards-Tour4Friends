@@ -29,7 +29,10 @@ function buildScope(data: Dataset, filters: Filters) {
   const hasDemographics = [filters.ageBand,filters.sex,filters.state].some((value) => value && value !== 'all');
   const travelerIds = (booking: Booking): string[] => hasDemographics ? booking.travelerIds.filter((id) => eligibleCustomers.has(id)) : booking.travelerIds;
   const activeDepartureIds = new Set(bookings.filter((booking) => booking.status !== 'cancelled').map((booking) => booking.departureId));
-  const restrictDepartures = filters.category !== 'all' || hasDemographics || !!locality;
+  const restrictDepartures =
+    (Boolean(data.metadata.datasetId) && filters.category !== 'all') ||
+    hasDemographics ||
+    Boolean(locality);
   return { bookings, travelerIds, eligibleCustomers,
     departures: restrictDepartures ? departures.filter((departure) => activeDepartureIds.has(departure.id)) : departures,
     restrictDepartures, locality, hasDemographics };

@@ -51,20 +51,20 @@ test('menu móvel não mantém links ocultos no teclado e devolve o foco', async
   await expect(page.locator('aside')).toHaveAttribute('inert', '');
 });
 test('base vazia e histórico curto têm estados claros sem NaN', async ({ page }) => {
-  const source = JSON.parse(readFileSync('public/data/relational-2027.json', 'utf8')) as Record<
+  const source = JSON.parse(readFileSync('public/data/operacional-2027.json', 'utf8')) as Record<
     string,
     unknown
   >;
   const empty = Object.fromEntries(
     Object.entries(source).map(([key, value]) => [key, Array.isArray(value) ? [] : value]),
   );
-  await page.route('**/data/relational-2027.json', (route) => route.fulfill({ json: empty }));
+  await page.route('**/data/operacional-2027.json', (route) => route.fulfill({ json: empty }));
   await page.goto('#/reservas');
   await expect(page.getByText('Sem dados para exibir').first()).toBeVisible();
   await page.goto('#/demanda');
   await expect(page.getByText('Sem estimativa', { exact: true })).toBeVisible();
   expect(await page.locator('main').innerText()).not.toMatch(/NaN|Infinity/);
-  await page.unroute('**/data/relational-2027.json');
+  await page.unroute('**/data/operacional-2027.json');
   await page.reload();
   await page.getByLabel('Data inicial', { exact: true }).fill('2027-09-01');
   await page.getByRole('button', { name: 'Aplicar', exact: true }).click();
