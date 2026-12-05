@@ -30,7 +30,7 @@ describe('catálogo documental separado da base histórica', () => {
     expect(commercialRoutes.find((route) => route.id === 'porto-central')?.variant).toBe('Central');
     expect(commercialRoutes.find((route) => route.id === 'porto-costa')?.variant).toBe('Costa');
     expect(commercialRoutes.every((route) => route.operationalSource === null)).toBe(true);
-    expect(accommodationReferences).toEqual([]);
+    expect(accommodationReferences).toHaveLength(180);
   });
   it.each([
     ['sarria', 1980, 1450, 1530, 1100],

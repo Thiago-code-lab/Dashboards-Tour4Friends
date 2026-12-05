@@ -35,7 +35,7 @@ O artefato comum `release-candidate-static` guarda `dist/` e seu manifesto por 1
 ## Depois da publicação autorizada
 
 1. Confirmar sucesso do job `deploy` e URL registrada no ambiente.
-2. Conferir HTTP 200 do HTML, assets e JSON. Navegar nos dez módulos e recarregar `/#/demanda` sem 404.
+2. Conferir HTTP 200 do HTML, assets e JSON. Navegar nos cinco painéis e no Gerador de orçamento e recarregar `/#/demanda` sem 404.
 3. Confirmar fonte demo e ausência de chamadas obrigatórias à API; limpar preferências de apresentação ao conferir o cenário padrão.
 4. Exercitar filtro, CSV, cenário e impressão; conferir console e celular.
 5. Registrar SHA, execução da CI, horário e evidências do deployment efetivamente observado. Build local e workflow versionado não comprovam publicação.

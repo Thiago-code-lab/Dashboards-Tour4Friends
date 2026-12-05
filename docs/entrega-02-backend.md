@@ -1,3 +1,5 @@
+> Registro histórico de versão anterior. A navegação e validação atuais estão em [ajustes PI V](ajustes-pi-v.md) e no [README](../README.md).
+
 # Entrega 02 · backend, PostgreSQL e integração persistente
 
 ## Objetivo e escopo

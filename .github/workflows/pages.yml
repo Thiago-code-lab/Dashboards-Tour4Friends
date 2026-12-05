@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, feature/backend-postgresql-v1, feature/advanced-analytics-v1, feature/catalogo-orcamento-2027]
+    branches: [main, feature/backend-postgresql-v1, feature/advanced-analytics-v1, feature/catalogo-orcamento-2027, feature/roteiros-documentais-02]
   workflow_dispatch:
 permissions:
   contents: read
@@ -98,7 +98,7 @@ jobs:
         run: npm run test:e2e
         env:
           CI: true
-      - name: Six-resolution audit of ten modules
+      - name: Six-resolution audit of five dashboards and quote generator
         run: |
           node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4175 --strictPort > /tmp/t4f-preview.log 2>&1 &
           T4F_PREVIEW_PID=$!

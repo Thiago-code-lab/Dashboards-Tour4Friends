@@ -39,13 +39,13 @@ const storedSchema = z.object({
   statuses: z.record(z.string(), z.enum(['open', 'reviewed', 'resolved'])),
 });
 const defaultState = {
-  filters: DEFAULT_FILTERS,
+  filters: { ...DEFAULT_FILTERS, start: '2027-01-01', end: '2027-12-31' },
   thresholds: DEFAULT_THRESHOLDS,
   statuses: {} as Record<string, AlertStatus>,
 };
 function readPreferences(): typeof defaultState {
   try {
-    const raw = localStorage.getItem('t4f-preferences-v1');
+    const raw = localStorage.getItem('t4f-preferences-2027-v1');
     if (!raw) return defaultState;
     const parsed = storedSchema.safeParse(JSON.parse(raw));
     return parsed.success &&
@@ -59,12 +59,6 @@ function readPreferences(): typeof defaultState {
 }
 const connectedRepository = new ApiDataRepository(api);
 function initialMode(): 'demo' | 'api' {
-  try {
-    const stored = sessionStorage.getItem('t4f-data-mode');
-    if (stored === 'demo' || stored === 'api') return stored;
-  } catch {
-    /* Session storage is optional; the configured source remains explicit. */
-  }
   return import.meta.env.VITE_DATA_MODE === 'api' ? 'api' : 'demo';
 }
 function useAppState() {
@@ -145,7 +139,7 @@ function useAppState() {
   }, [mode, user, saving, refresh]);
   useEffect(() => {
     try {
-      localStorage.setItem('t4f-preferences-v1', JSON.stringify(preferences));
+      localStorage.setItem('t4f-preferences-2027-v1', JSON.stringify(preferences));
       setStorageError('');
     } catch {
       setStorageError(
@@ -170,10 +164,7 @@ function useAppState() {
     () => alerts.filter((a) => statuses[a.id] !== 'resolved'),
     [alerts, statuses],
   );
-  const insights = useMemo(
-    () => (view ? buildInsights(view, activeAlerts) : []),
-    [view, activeAlerts],
-  );
+  const insights = useMemo(() => (view ? buildInsights(view) : []), [view]);
   const canManage = mode === 'api' && (user?.role === 'admin' || user?.role === 'manager');
   async function persist(operation: () => Promise<unknown>): Promise<void> {
     setSaving(true);

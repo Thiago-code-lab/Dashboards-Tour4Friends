@@ -363,7 +363,7 @@ export default function Reservations() {
             : 'O arquivo é enviado somente à API configurada, após autenticação administrativa. Validação e confirmação são etapas separadas.'}
         </p>
         <p className="panel-note">
-          Separador ; · viajantes separados por | · datas ISO · booleanos true/false · valor em BRL
+          Separador ; · viajantes separados por | · datas ISO · booleanos true/false · valor em EUR
           com ponto decimal. A exportação da tabela é analítica; o botão acima gera o formato exato
           para reimportação.
         </p>

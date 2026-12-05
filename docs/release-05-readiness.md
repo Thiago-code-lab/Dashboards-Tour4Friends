@@ -1,3 +1,5 @@
+> Registro histórico de versão anterior. A navegação e validação atuais estão em [ajustes PI V](ajustes-pi-v.md) e no [README](../README.md).
+
 # Release 05 · preparação e homologação
 
 Fase A executada em **07/11/2026, America/Sao_Paulo**. Integração e publicação continuam sem autorização. Não houve merge nos PRs, alteração da `main`, transição de rascunho ou deployment da candidata. Os únicos merges ocorreram no clone local descartável, sem remotos, descrito abaixo.

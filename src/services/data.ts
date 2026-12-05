@@ -7,7 +7,7 @@ export interface DataRepository {
 }
 export class StaticDataRepository implements DataRepository {
   async load(signal?: AbortSignal): Promise<Dataset> {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/demo.json`, { signal });
+    const response = await fetch(`${import.meta.env.BASE_URL}data/relational-2027.json`, { signal });
     if (!response.ok) throw new Error(`Não foi possível carregar a base (${response.status}).`);
     return validateDataset(await response.json());
   }
@@ -18,7 +18,10 @@ export class ApiDataRepository implements DataRepository {
   async load(signal?: AbortSignal): Promise<Dataset> {
     const payload = await this.client.get<unknown>('/dataset', signal);
     try {
-      return validateDataset(payload);
+      const data = validateDataset(payload);
+      if (data.metadata.currency !== 'EUR' || data.metadata.source_type !== 'relational_demo')
+        throw new Error('A API deve fornecer a base relacional 2027 em EUR.');
+      return data;
     } catch {
       throw new Error(
         'A resposta da API não segue o contrato da base ou possui vínculos inconsistentes. Corrija os registros e tente carregar novamente.',

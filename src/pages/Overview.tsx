@@ -1,31 +1,27 @@
 import {
   ArrowRight,
-  BadgeCheck,
   BedDouble,
   CircleAlert,
-  FileDown,
   Lightbulb,
-  Smile,
   Ticket,
   Users,
-  Wallet,
+  Route as RouteIcon,
+  Download,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAnalysis } from '../app/context';
 import { PageHeading, GlobalFilters } from '../components/layout';
 import { Badge, Empty, Kpi, Panel, Progress } from '../components/ui';
-import { DemandChart, FinancialChart } from '../components/charts';
-import { compactMoney, dateLabel, money, number, percent } from '../lib/format';
+import { DemandChart } from '../components/charts';
+import { dateLabel, number, percent } from '../lib/format';
+import { exportCsv } from '../lib/csv';
 import { useForecast } from '../hooks/useForecast';
-import { useIntelligence } from '../hooks/useIntelligence';
-import { IntelligencePanel } from '../components/intelligence-panel';
-import { PresentationGuide } from '../components/presentation-guide';
+import { RouteMap } from '../components/route-map';
 
 export default function Overview() {
-  const { view, activeAlerts, insights, filters } = useAnalysis();
+  const { view, insights, filters } = useAnalysis();
   const forecast = useForecast();
-  const analysis = useIntelligence(forecast);
-  const critical = activeAlerts.filter((a) => a.severity === 'critical');
+  const limited = view.allocations.filter((slot) => slot.shortage > 0 || slot.occupancy > 85);
   const maxTravelers = Math.max(1, ...view.routeStats.map((r) => r.travelers));
   return (
     <>
@@ -33,19 +29,14 @@ export default function Overview() {
         eyebrow="INTELIGÊNCIA PARA CADA JORNADA"
         title="Visão geral"
         description="Os principais movimentos do negócio. Um caminho mais claro para decidir."
-        action={
-          <Link className="button" to="/relatorios">
-            <FileDown size={16} /> Gerar relatório
-          </Link>
-        }
       />
       <GlobalFilters />
-      <PresentationGuide />
+      <RouteMap />
       <div className="scope-caption">
         <span>
           <i /> {dateLabel(filters.start)} a {dateLabel(filters.end)}
         </span>
-        <span>Visão consolidada · BRL</span>
+        <span>Visão consolidada · EUR</span>
       </div>
       <div className="kpi-grid">
         <Kpi
@@ -63,33 +54,49 @@ export default function Overview() {
           help="Participações em viagens concluídas até a data de referência. A mesma pessoa em duas viagens conta como duas participações."
         />
         <Kpi
-          label="Receita realizada"
-          value={compactMoney(view.realizedRevenue)}
-          detail={`${compactMoney(view.contractedFuture)} em viagens futuras`}
-          icon={Wallet}
-          help="Valor total das reservas confirmadas com viagem concluída; receita gerencial simulada, não um demonstrativo contábil. Canceladas são excluídas."
+          label="Saídas organizadas"
+          value={number(view.departures.length)}
+          detail={`${view.routes.length} roteiros no recorte`}
+          icon={RouteIcon}
+          help="Saídas com início no período e que atendem aos filtros selecionados."
         />
         <Kpi
-          label="NPS dos viajantes"
-          value={number(view.nps)}
-          detail={`${view.feedback.length} respostas na amostra`}
-          icon={Smile}
+          label="Ocupação contratada"
+          value={percent(view.occupancy)}
+          detail="Vagas-noite comprometidas / contratadas"
+          icon={BedDouble}
           tone="green"
-          help="Percentual de promotores (9–10) menos detratores (0–6). Notas 7–8 são neutras. Escala de −100 a 100."
+          help="Vagas-noite comprometidas divididas pela capacidade contratada nas mesmas datas, etapas e categorias."
         />
       </div>
       <div className="quick-metrics">
-        <span>
-          <BadgeCheck size={16} /> Ticket médio{' '}
-          <strong>{view.ticket == null ? '—' : money(view.ticket)}</strong>
-        </span>
-        <span>
-          <BedDouble size={16} /> Ocupação contratada <strong>{percent(view.occupancy)}</strong>
-        </span>
-        <Link to="/operacoes" className={critical.length ? 'risk-text' : ''}>
-          <CircleAlert size={16} /> Alertas críticos <strong>{critical.length}</strong>
+        <Link to="/hospedagens" className={limited.length ? 'risk-text' : ''}>
+          <CircleAlert size={16} />{' '}
+          {limited.length
+            ? 'Capacidade limitada no recorte. Consulte as hospedagens antes de confirmar novas reservas.'
+            : 'Capacidade contratada sem excedentes ou ocupação acima de 85% no recorte.'}
           <ArrowRight size={14} />
         </Link>
+        <button
+          className="button small"
+          onClick={() =>
+            exportCsv('t4f-visao-geral.csv', [
+              {
+                inicio: filters.start,
+                fim: filters.end,
+                roteiro: filters.route,
+                modalidade: filters.modality,
+                categoria: filters.category,
+                reservas_confirmadas: view.confirmed.length,
+                viajantes_atendidos: view.servedTravelers,
+                saidas: view.departures.length,
+                ocupacao_percentual: view.occupancy,
+              },
+            ])
+          }
+        >
+          <Download size={16} /> Exportar indicadores
+        </button>
       </div>
       <div className="overview-primary">
         <Panel
@@ -134,23 +141,7 @@ export default function Overview() {
           </div>
         </Panel>
       </div>
-      <IntelligencePanel
-        forecast={forecast}
-        analysis={analysis}
-        operationalCritical={critical.length}
-      />
       <div className="overview-secondary">
-        <Panel
-          title="Receita e custos"
-          subtitle="Por mês da viagem · histórico"
-          action={
-            <Link className="text-link" to="/financeiro">
-              Ver financeiro <ArrowRight size={13} />
-            </Link>
-          }
-        >
-          <FinancialChart rows={view.monthly} />
-        </Panel>
         <Panel
           title="Roteiros em destaque"
           subtitle="Viajantes com reserva confirmada"
@@ -182,38 +173,6 @@ export default function Overview() {
           </div>
         </Panel>
       </div>
-      <Panel
-        title="No radar da operação"
-        subtitle="Pontos que merecem atenção nas próximas saídas"
-        action={
-          <Link className="text-link" to="/operacoes">
-            Todos os alertas <ArrowRight size={13} />
-          </Link>
-        }
-      >
-        {activeAlerts.length ? (
-          <div className="alert-preview">
-            {activeAlerts.slice(0, 3).map((a) => (
-              <Link key={a.id} to="/operacoes">
-                <span className="alert-icon">
-                  <CircleAlert size={17} />
-                </span>
-                <div>
-                  <strong>{a.type}</strong>
-                  <p>{a.cause}</p>
-                </div>
-                <div className="alert-preview-meta">
-                  <Badge tone="orange">{a.severity === 'critical' ? 'Crítico' : 'Atenção'}</Badge>
-                  <small>{dateLabel(a.date)}</small>
-                </div>
-                <ArrowRight size={14} />
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="empty-compact">Nenhum alerta aberto no período selecionado.</div>
-        )}
-      </Panel>
     </>
   );
 }

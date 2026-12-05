@@ -1,3 +1,5 @@
+> Registro histórico de versão anterior. A navegação e validação atuais estão em [ajustes PI V](ajustes-pi-v.md) e no [README](../README.md).
+
 # Entrega 03 · inteligência analítica e previsão v2
 
 ## Escopo entregue

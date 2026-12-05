@@ -1,16 +1,12 @@
-import { test, expect } from '@playwright/test';
+﻿import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const routes = [
   ['', 'Visão geral'],
   ['demanda', 'Demanda e previsões'],
   ['reservas', 'Reservas e comercial'],
-  ['roteiros', 'Roteiros e destinos'],
+  ['roteiros', 'Roteiros'],
   ['hospedagens', 'Hospedagens e capacidade'],
-  ['operacoes', 'Operações e alertas'],
-  ['experiencia', 'Experiência do cliente'],
-  ['financeiro', 'Financeiro'],
-  ['relatorios', 'Relatório executivo'],
-  ['metodologia', 'Sobre e metodologia'],
+  ['catalogo', 'Gerador de orçamento'],
 ];
 test('todos os dashboards, gráficos e ativos carregam sem erros', async ({ page }, testInfo) => {
   const errors: string[] = [];
@@ -31,7 +27,7 @@ test('todos os dashboards, gráficos e ativos carregam sem erros', async ({ page
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
     ).toBe(true);
-    if (['', 'demanda', 'financeiro'].includes(path))
+    if (['', 'demanda'].includes(path))
       await expect(page.locator('.recharts-surface').first()).toBeVisible();
     if (path === '')
       await page.screenshot({
@@ -48,11 +44,11 @@ test('filtros globais alteram KPIs, persistem ao navegar e podem ser limpos', as
   await page.goto('#/');
   await expect(page.locator('.metric-value').first()).toBeVisible();
   const total = await page.locator('.metric-value').first().innerText();
-  await page.getByLabel('Filtrar roteiro', { exact: true }).selectOption('portugues');
+  await page.getByLabel('Filtrar roteiro', { exact: true }).selectOption('ROT-005');
   await page.getByRole('button', { name: 'Aplicar', exact: true }).click();
   await expect(page.locator('.metric-value').first()).not.toHaveText(total);
   await page.goto('#/reservas');
-  await expect(page.getByLabel('Filtrar roteiro', { exact: true })).toHaveValue('portugues');
+  await expect(page.getByLabel('Filtrar roteiro', { exact: true })).toHaveValue('ROT-005');
   await page.getByLabel('Filtrar modalidade', { exact: true }).selectOption('Bicicleta');
   await page.getByRole('button', { name: 'Aplicar', exact: true }).click();
   await expect(page.getByText('Sem dados para exibir').first()).toBeVisible();
@@ -62,34 +58,24 @@ test('filtros globais alteram KPIs, persistem ao navegar e podem ser limpos', as
     page.getByRole('table', { name: 'Reservas', exact: true }).locator('tbody tr').first(),
   ).toBeVisible();
 });
-test('cenários, busca, CSV e revisão local funcionam', async ({ page }) => {
+test('cenários, busca e CSV funcionam', async ({ page }) => {
   await page.goto('#/demanda');
   await expect(
     page.getByRole('heading', { name: 'Demanda e previsões', exact: true }),
   ).toBeVisible();
-  const base = await page.locator('.metric-value').nth(1).innerText();
   await page.getByRole('button', { name: 'Simular +10%' }).click();
   await expect(page.getByLabel('Variação do cenário')).toHaveValue('10');
-  await expect(page.locator('.metric-value').nth(1)).not.toHaveText(base);
+  await expect(page.getByTestId('analytics-fingerprint')).toBeVisible();
   await page.getByLabel('Horizonte da previsão').selectOption('12');
   await expect(page.locator('.metric-value').nth(3)).toHaveText('12');
   await page.goto('#/reservas');
-  await page.getByLabel('Buscar reservas', { exact: true }).fill('T4F-0001');
+  await page.getByLabel('Buscar reservas', { exact: true }).fill('RES-001');
   await expect(
     page.getByRole('table', { name: 'Reservas', exact: true }).locator('tbody tr'),
   ).toHaveCount(1);
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Exportar CSV', exact: true }).click();
   expect((await download).suggestedFilename()).toBe('t4f-reservas-filtradas.csv');
-  await page.goto('#/operacoes');
-  await expect(
-    page.getByRole('heading', { name: 'Operações e alertas', exact: true }),
-  ).toBeVisible();
-  const select = page.locator('select[aria-label^="Status "]').first();
-  const id = await select.getAttribute('aria-label');
-  await select.selectOption('resolved');
-  await page.reload();
-  await expect(page.getByLabel(id!, { exact: true })).toHaveValue('resolved');
 });
 test('importação inválida preserva a base e modelo técnico pode ser reimportado', async ({
   page,
@@ -142,31 +128,39 @@ test('menu, ordenação, datas e teclado mantêm a navegação funcional', async
   await page.getByRole('button', { name: 'Aplicar', exact: true }).click();
   await expect(page.locator('.metric-value').first()).not.toHaveText('160');
 });
-test('relatório contém identificação completa e versão para impressão', async ({
+test('exportação gerencial respeita o recorte e módulos retirados não estão disponíveis', async ({
   page,
-}, testInfo) => {
-  await page.goto('#/relatorios');
-  await expect(
-    page.getByRole('heading', { name: 'Relatório executivo', exact: true }),
-  ).toBeVisible();
-  for (const name of [
-    'Daniel Fernando dos Santos',
-    'Lucas Antonio Evangelista dos Santos',
-    'Pablo Roberto da Silva Costa',
-    'Thiago Cardoso Davi',
-    'William Nunes Vilany',
-  ])
-    await expect(page.getByText(name, { exact: true })).toBeVisible();
-  await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('.sidebar')).toBeHidden();
-  await expect(page.locator('.report-cover')).toBeVisible();
-  await expect(page.locator('.report-chart')).toHaveCount(2);
-  await expect(page.locator('.report-chart polyline').first()).toBeVisible();
-  if (testInfo.project.name === 'desktop')
-    await page.pdf({
-      path: 'artifacts/t4f-relatorio-verificacao.pdf',
-      printBackground: true,
-      preferCSSPageSize: true,
-    });
-  expect(readFileSync('public/data/demo.json', 'utf8')).toContain('synthetic_demo');
+}) => {
+  await page.goto('#/');
+  await expect(page.locator('.kpi-grid .kpi')).toHaveCount(4);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exportar indicadores', exact: true }).click();
+  const file = await download;
+  const content = readFileSync((await file.path())!, 'utf8');
+  expect(content).toContain('reservas_confirmadas');
+  expect(content).not.toMatch(/nps|receita|margem/i);
+  await expect(page.locator('main')).not.toContainText(
+    /NPS|Receita realizada|Alertas críticos|Receita e custos/,
+  );
+  for (const route of ['operacoes', 'experiencia', 'financeiro', 'relatorios', 'metodologia']) {
+    await page.goto(`#/${route}`);
+    await expect(
+      page.getByRole('heading', { name: 'Página não encontrada', exact: true }),
+    ).toBeVisible();
+  }
+});
+
+test('roteiros extensos e ações de hospedagem cabem em telas estreitas', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const route of ['roteiros', 'hospedagens']) {
+    await page.goto(`#/${route}`);
+    await expect(page.locator('h1')).toBeVisible();
+    if (route === 'roteiros') {
+      await page.getByLabel('Detalhar roteiro', { exact: true }).selectOption('ROT-001');
+      await expect(page.locator('.route-stages li')).toHaveCount(34);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+  }
 });

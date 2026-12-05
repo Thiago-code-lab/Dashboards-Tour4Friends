@@ -6,7 +6,7 @@ const tracked = execFileSync(
   { encoding: 'utf8' },
 )
   .split('\0')
-  .filter(Boolean);
+  .filter((path) => Boolean(path) && existsSync(path));
 const forbiddenNames = tracked.filter(
   (path) => /(^|\/)\.env($|\.)/.test(path) && !path.endsWith('.env.example'),
 );

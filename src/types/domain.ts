@@ -18,17 +18,19 @@ export const bookingSchema = z.object({
   totalAmount: money,
   formComplete: z.boolean(),
   cancellationReason: z.string().nullable(),
+  occupancy: z.enum(['individual', 'duplo']).optional(),
+  roomCount: count.positive().optional(),
 });
 export const datasetSchema = z.object({
   metadata: z.object({
-    source_type: z.literal('synthetic_demo'),
+    source_type: z.enum(['synthetic_demo', 'relational_demo']),
     version: id,
     seed: z.number().int(),
     generatedAt: z.iso.datetime(),
     referenceDate: isoDate,
     historyStart: isoDate,
     historyEnd: isoDate,
-    currency: z.literal('BRL'),
+    currency: z.enum(['BRL', 'EUR']),
   }),
   routes: z.array(
     z.object({
@@ -37,12 +39,16 @@ export const datasetSchema = z.object({
       shortName: id,
       modality: z.enum(['A pé', 'Bicicleta', 'Cultural']),
       country: id,
-      days: count.positive(),
-      distanceKm: count,
-      stages: z.array(id).min(1),
+      days: count.positive().nullable(),
+      distanceKm: z.number().finite().nonnegative().nullable(),
+      stages: z.array(id),
     }),
   ),
   customers: z.array(z.object({ id, label: id })),
+  routeNights: z.array(z.object({ id, routeId: id, order: count.positive(), day: count.positive(),
+    nights: count.positive(), cityId: id, city: id, country: id, kind: id })).optional(),
+  prices: z.array(z.object({ routeId: id, category: categorySchema,
+    occupancy: z.enum(['individual', 'duplo']), unitCents: count })).optional(),
   departures: z.array(
     z.object({
       id,
@@ -64,9 +70,12 @@ export const datasetSchema = z.object({
       channel: id,
       stage: z.enum(['new', 'qualified', 'proposal', 'won', 'lost']),
       potentialValue: money,
+      customerId: id.optional(),
     }),
   ),
-  partners: z.array(z.object({ id, name: id, routeId: id, locality: id })),
+  partners: z.array(z.object({ id, name: id, routeId: id, locality: id,
+    sourceId: id.optional(), rooms: count.optional(), cityId: id.optional(), country: id.optional(),
+    hotelCategory: z.enum(['Premium', 'Conforto', 'Economica']).optional() })),
   allocations: z.array(
     z.object({
       id,
@@ -77,6 +86,7 @@ export const datasetSchema = z.object({
       category: categorySchema,
       capacity: count.positive(),
       confirmed: z.boolean(),
+      partnerCategory: z.string().optional(),
     }),
   ),
   costs: z.array(
@@ -88,6 +98,7 @@ export const datasetSchema = z.object({
       budget: money,
       amount: money,
       status: z.enum(['realized', 'estimated']),
+      incurredAt: isoDate.optional(),
     }),
   ),
   payments: z.array(z.object({ id, bookingId: id, date: isoDate, amount: money })),

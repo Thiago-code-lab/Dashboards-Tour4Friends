@@ -1,0 +1,452 @@
+[
+  {
+    "id": "ROT-001",
+    "referenceOnly": false,
+    "cities": [
+      {
+        "id": "CID-002",
+        "name": "Saint-Jean-Pied-de-Port"
+      },
+      {
+        "id": "CID-003",
+        "name": "Roncesvalles"
+      },
+      {
+        "id": "CID-004",
+        "name": "Zubiri"
+      },
+      {
+        "id": "CID-005",
+        "name": "Pamplona"
+      },
+      {
+        "id": "CID-006",
+        "name": "Puente la Reina"
+      },
+      {
+        "id": "CID-007",
+        "name": "Estella"
+      },
+      {
+        "id": "CID-008",
+        "name": "Los Arcos"
+      },
+      {
+        "id": "CID-009",
+        "name": "Logroño"
+      },
+      {
+        "id": "CID-010",
+        "name": "Nájera"
+      },
+      {
+        "id": "CID-011",
+        "name": "Santo Domingo de la Calzada"
+      },
+      {
+        "id": "CID-012",
+        "name": "Belorado"
+      },
+      {
+        "id": "CID-014",
+        "name": "Burgos"
+      },
+      {
+        "id": "CID-015",
+        "name": "Hornillos del Camino"
+      },
+      {
+        "id": "CID-016",
+        "name": "Castrojeriz"
+      },
+      {
+        "id": "CID-017",
+        "name": "Frómista"
+      },
+      {
+        "id": "CID-018",
+        "name": "Carrión de los Condes"
+      },
+      {
+        "id": "CID-019",
+        "name": "Terradillos de los Templarios"
+      },
+      {
+        "id": "CID-020",
+        "name": "Bercianos del Real Camino"
+      },
+      {
+        "id": "CID-021",
+        "name": "Mansilla de las Mulas"
+      },
+      {
+        "id": "CID-022",
+        "name": "León"
+      },
+      {
+        "id": "CID-024",
+        "name": "Astorga"
+      },
+      {
+        "id": "CID-025",
+        "name": "Foncebadón"
+      },
+      {
+        "id": "CID-026",
+        "name": "Molinaseca"
+      },
+      {
+        "id": "CID-027",
+        "name": "Cacabelos"
+      },
+      {
+        "id": "CID-028",
+        "name": "Vega de Valcarce"
+      },
+      {
+        "id": "CID-029",
+        "name": "O Cebreiro"
+      },
+      {
+        "id": "CID-030",
+        "name": "Triacastela"
+      },
+      {
+        "id": "CID-031",
+        "name": "Sarria"
+      },
+      {
+        "id": "CID-032",
+        "name": "Portomarín"
+      },
+      {
+        "id": "CID-033",
+        "name": "Palas de Rei"
+      },
+      {
+        "id": "CID-034",
+        "name": "Arzúa"
+      },
+      {
+        "id": "CID-035",
+        "name": "O Pedrouzo"
+      },
+      {
+        "id": "CID-036",
+        "name": "Santiago de Compostela"
+      }
+    ]
+  },
+  {
+    "id": "ROT-002",
+    "referenceOnly": false,
+    "cities": [
+      {
+        "id": "CID-024",
+        "name": "Astorga"
+      },
+      {
+        "id": "CID-025",
+        "name": "Foncebadón"
+      },
+      {
+        "id": "CID-026",
+        "name": "Molinaseca"
+      },
+      {
+        "id": "CID-027",
+        "name": "Cacabelos"
+      },
+      {
+        "id": "CID-028",
+        "name": "Vega de Valcarce"
+      },
+      {
+        "id": "CID-029",
+        "name": "O Cebreiro"
+      },
+      {
+        "id": "CID-030",
+        "name": "Triacastela"
+      },
+      {
+        "id": "CID-031",
+        "name": "Sarria"
+      },
+      {
+        "id": "CID-032",
+        "name": "Portomarín"
+      },
+      {
+        "id": "CID-033",
+        "name": "Palas de Rei"
+      },
+      {
+        "id": "CID-034",
+        "name": "Arzúa"
+      },
+      {
+        "id": "CID-035",
+        "name": "O Pedrouzo"
+      },
+      {
+        "id": "CID-036",
+        "name": "Santiago de Compostela"
+      }
+    ]
+  },
+  {
+    "id": "ROT-003",
+    "referenceOnly": false,
+    "cities": [
+      {
+        "id": "CID-031",
+        "name": "Sarria"
+      },
+      {
+        "id": "CID-032",
+        "name": "Portomarín"
+      },
+      {
+        "id": "CID-033",
+        "name": "Palas de Rei"
+      },
+      {
+        "id": "CID-034",
+        "name": "Arzúa"
+      },
+      {
+        "id": "CID-035",
+        "name": "O Pedrouzo"
+      },
+      {
+        "id": "CID-036",
+        "name": "Santiago de Compostela"
+      }
+    ]
+  },
+  {
+    "id": "ROT-004",
+    "referenceOnly": true,
+    "cities": [
+      {
+        "id": "CID-037",
+        "name": "Lisboa"
+      },
+      {
+        "id": "CID-038",
+        "name": "Santarém"
+      },
+      {
+        "id": "CID-039",
+        "name": "Tomar"
+      },
+      {
+        "id": "CID-040",
+        "name": "Coimbra"
+      },
+      {
+        "id": "CID-041",
+        "name": "Águeda"
+      },
+      {
+        "id": "CID-042",
+        "name": "Porto"
+      },
+      {
+        "id": "CID-044",
+        "name": "Barcelos"
+      },
+      {
+        "id": "CID-046",
+        "name": "Ponte de Lima"
+      },
+      {
+        "id": "CID-048",
+        "name": "Valença do Minho"
+      },
+      {
+        "id": "CID-062",
+        "name": "Tui"
+      },
+      {
+        "id": "CID-049",
+        "name": "O Porriño"
+      },
+      {
+        "id": "CID-050",
+        "name": "Redondela"
+      },
+      {
+        "id": "CID-051",
+        "name": "Pontevedra"
+      },
+      {
+        "id": "CID-052",
+        "name": "Caldas de Reis"
+      },
+      {
+        "id": "CID-053",
+        "name": "Padrón"
+      },
+      {
+        "id": "CID-036",
+        "name": "Santiago de Compostela"
+      }
+    ]
+  },
+  {
+    "id": "ROT-005",
+    "referenceOnly": false,
+    "cities": [
+      {
+        "id": "CID-042",
+        "name": "Porto"
+      },
+      {
+        "id": "CID-043",
+        "name": "São Pedro de Rates"
+      },
+      {
+        "id": "CID-044",
+        "name": "Barcelos"
+      },
+      {
+        "id": "CID-045",
+        "name": "Balugães"
+      },
+      {
+        "id": "CID-046",
+        "name": "Ponte de Lima"
+      },
+      {
+        "id": "CID-047",
+        "name": "Rubiães"
+      },
+      {
+        "id": "CID-048",
+        "name": "Valença do Minho"
+      },
+      {
+        "id": "CID-049",
+        "name": "O Porriño"
+      },
+      {
+        "id": "CID-050",
+        "name": "Redondela"
+      },
+      {
+        "id": "CID-051",
+        "name": "Pontevedra"
+      },
+      {
+        "id": "CID-052",
+        "name": "Caldas de Reis"
+      },
+      {
+        "id": "CID-053",
+        "name": "Padrón"
+      },
+      {
+        "id": "CID-036",
+        "name": "Santiago de Compostela"
+      }
+    ]
+  },
+  {
+    "id": "ROT-006",
+    "referenceOnly": false,
+    "cities": [
+      {
+        "id": "CID-042",
+        "name": "Porto"
+      },
+      {
+        "id": "CID-054",
+        "name": "Vila do Conde"
+      },
+      {
+        "id": "CID-055",
+        "name": "Esposende"
+      },
+      {
+        "id": "CID-056",
+        "name": "Viana do Castelo"
+      },
+      {
+        "id": "CID-057",
+        "name": "Caminha"
+      },
+      {
+        "id": "CID-058",
+        "name": "A Guarda"
+      },
+      {
+        "id": "CID-059",
+        "name": "Oia"
+      },
+      {
+        "id": "CID-060",
+        "name": "Baiona"
+      },
+      {
+        "id": "CID-061",
+        "name": "Vigo"
+      },
+      {
+        "id": "CID-050",
+        "name": "Redondela"
+      },
+      {
+        "id": "CID-051",
+        "name": "Pontevedra"
+      },
+      {
+        "id": "CID-052",
+        "name": "Caldas de Reis"
+      },
+      {
+        "id": "CID-036",
+        "name": "Santiago de Compostela"
+      }
+    ]
+  },
+  {
+    "id": "ROT-007",
+    "referenceOnly": false,
+    "cities": [
+      {
+        "id": "CID-048",
+        "name": "Valença do Minho"
+      },
+      {
+        "id": "CID-049",
+        "name": "O Porriño"
+      },
+      {
+        "id": "CID-050",
+        "name": "Redondela"
+      },
+      {
+        "id": "CID-051",
+        "name": "Pontevedra"
+      },
+      {
+        "id": "CID-052",
+        "name": "Caldas de Reis"
+      },
+      {
+        "id": "CID-053",
+        "name": "Padrón"
+      },
+      {
+        "id": "CID-036",
+        "name": "Santiago de Compostela"
+      },
+      {
+        "id": "CID-062",
+        "name": "Tui"
+      }
+    ]
+  }
+]

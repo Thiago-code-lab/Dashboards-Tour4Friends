@@ -7,7 +7,7 @@ test('catálogo e orçamento por categoria, ocupação, partida e custos manuais
 }, testInfo) => {
   await page.goto('#/catalogo');
   await expect(
-    page.getByRole('heading', { name: 'Catálogo e orçamento', exact: true }),
+    page.getByRole('heading', { name: 'Gerador de orçamento', exact: true }),
   ).toBeVisible();
   const exportButton = page.getByRole('button', { name: 'Exportar orçamento preliminar' });
   await expect(exportButton).toBeDisabled();

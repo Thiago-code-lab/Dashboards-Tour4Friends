@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
-export const commercialCategories = ['Econômico', 'Standard', 'Superior'] as const;
+export { commercialCategories, accommodationReferenceSchema } from './accommodation-schema';
+export type { AccommodationReference } from './accommodation-schema';
+export { accommodationReferences } from './reference-data';
 export const occupancies = ['individual', 'duplo'] as const;
 export const commercialSource = {
   document: 'Valores_Roteiros_Autoguiados_2027.pdf',
@@ -78,20 +80,6 @@ export const commercialRoutes: readonly CommercialRoute[] = [
     Standard: [1580, 1140],
   }),
 ];
-
-export const accommodationReferenceSchema = z.object({
-  id: z.string().trim().min(1).max(80),
-  routeId: z.enum(commercialRoutes.map((entry) => entry.id) as [string, ...string[]]),
-  city: z.string().trim().min(1).max(120),
-  stage: z.string().trim().min(1).max(120),
-  name: z.string().trim().min(1).max(160),
-  category: z.enum(commercialCategories),
-  sourceDocument: z.string().trim().min(1).max(200),
-  sourceReferenceDate: z.iso.date(),
-  status: z.literal('Sugestão de referência — não verificada'),
-});
-export type AccommodationReference = z.infer<typeof accommodationReferenceSchema>;
-export const accommodationReferences: readonly AccommodationReference[] = [];
 
 export function documentedPrice(
   routeId: string,

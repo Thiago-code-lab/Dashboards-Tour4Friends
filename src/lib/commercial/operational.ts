@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import { accommodationReferenceSchema, commercialRoutes, commercialSource } from './catalog';
+import { accommodationReferenceSchema, commercialRoutes } from './catalog';
+import { getCommercialItineraryReference } from './commercial-itineraries';
+export type { CommercialItineraryReference } from './commercial-itineraries';
 
 const text = z.string().trim().min(1).max(240);
 export const documentarySourceSchema = z.object({
@@ -119,22 +121,9 @@ export interface DocumentaryIssue {
   kind: 'divergence' | 'pending';
   message: string;
 }
-export interface CommercialItineraryReference {
-  source: string;
-  durationDays: number | null;
-  walkingStages: number | null;
-  distanceKm: number | null;
-}
-export const commercialItineraryReference: CommercialItineraryReference = {
-  source: commercialSource.document,
-  durationDays: null,
-  walkingStages: null,
-  distanceKm: null,
-};
-
 export function compareItineraries(
   route: OperationalItinerary,
-  commercial = commercialItineraryReference,
+  commercial = getCommercialItineraryReference(route.routeId),
 ): DocumentaryIssue[] {
   if (route.status === 'pending')
     return [{ kind: 'pending', message: 'Cadastro operacional pendente; totais não informados.' }];

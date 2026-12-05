@@ -1,0 +1,169 @@
+﻿codigo_parceiro;nome;codigo_cidade;numero_quartos;codigo_categoria
+PAR-001;SIM - Hospedagem Madrid Premium;CID-001;22;Premium
+PAR-002;SIM - Hospedagem Madrid Conforto;CID-001;22;Conforto
+PAR-003;SIM - Hospedagem Madrid Economica;CID-001;22;Economica
+PAR-004;SIM - Hospedagem Saint-Jean-Pied-de-Port Premium;CID-002;12;Premium
+PAR-005;SIM - Hospedagem Saint-Jean-Pied-de-Port Conforto;CID-002;13;Conforto
+PAR-006;SIM - Hospedagem Saint-Jean-Pied-de-Port Economica;CID-002;14;Economica
+PAR-007;SIM - Hospedagem Roncesvalles Premium;CID-003;15;Premium
+PAR-008;SIM - Hospedagem Roncesvalles Conforto;CID-003;8;Conforto
+PAR-009;SIM - Hospedagem Roncesvalles Economica;CID-003;9;Economica
+PAR-010;SIM - Hospedagem Zubiri Conforto;CID-004;10;Conforto
+PAR-011;SIM - Hospedagem Zubiri Economica;CID-004;11;Economica
+PAR-012;SIM - Hospedagem Pamplona Premium;CID-005;22;Premium
+PAR-013;SIM - Hospedagem Pamplona Conforto;CID-005;22;Conforto
+PAR-014;SIM - Hospedagem Pamplona Economica;CID-005;22;Economica
+PAR-015;SIM - Hospedagem Puente la Reina Premium;CID-006;15;Premium
+PAR-016;SIM - Hospedagem Puente la Reina Conforto;CID-006;8;Conforto
+PAR-017;SIM - Hospedagem Puente la Reina Economica;CID-006;9;Economica
+PAR-018;SIM - Hospedagem Estella Premium;CID-007;10;Premium
+PAR-019;SIM - Hospedagem Estella Conforto;CID-007;11;Conforto
+PAR-020;SIM - Hospedagem Estella Economica;CID-007;12;Economica
+PAR-021;SIM - Hospedagem Los Arcos Conforto;CID-008;13;Conforto
+PAR-022;SIM - Hospedagem Los Arcos Economica;CID-008;14;Economica
+PAR-023;SIM - Hospedagem Logroño Premium;CID-009;22;Premium
+PAR-024;SIM - Hospedagem Logroño Conforto;CID-009;22;Conforto
+PAR-025;SIM - Hospedagem Logroño Economica;CID-009;22;Economica
+PAR-026;SIM - Hospedagem Nájera Premium;CID-010;10;Premium
+PAR-027;SIM - Hospedagem Nájera Conforto;CID-010;11;Conforto
+PAR-028;SIM - Hospedagem Nájera Economica;CID-010;12;Economica
+PAR-029;SIM - Hospedagem Santo Domingo de la Calzada Premium;CID-011;13;Premium
+PAR-030;SIM - Hospedagem Santo Domingo de la Calzada Conforto;CID-011;14;Conforto
+PAR-031;SIM - Hospedagem Santo Domingo de la Calzada Economica;CID-011;15;Economica
+PAR-032;SIM - Hospedagem Belorado Premium;CID-012;8;Premium
+PAR-033;SIM - Hospedagem Belorado Conforto;CID-012;9;Conforto
+PAR-034;SIM - Hospedagem Belorado Economica;CID-012;10;Economica
+PAR-035;SIM - Hospedagem San Juan de Ortega Conforto;CID-013;11;Conforto
+PAR-036;SIM - Hospedagem San Juan de Ortega Economica;CID-013;12;Economica
+PAR-037;SIM - Hospedagem Burgos Premium;CID-014;22;Premium
+PAR-038;SIM - Hospedagem Burgos Conforto;CID-014;22;Conforto
+PAR-039;SIM - Hospedagem Burgos Economica;CID-014;22;Economica
+PAR-040;SIM - Hospedagem Hornillos del Camino Conforto;CID-015;8;Conforto
+PAR-041;SIM - Hospedagem Hornillos del Camino Economica;CID-015;9;Economica
+PAR-042;SIM - Hospedagem Castrojeriz Premium;CID-016;10;Premium
+PAR-043;SIM - Hospedagem Castrojeriz Conforto;CID-016;11;Conforto
+PAR-044;SIM - Hospedagem Castrojeriz Economica;CID-016;12;Economica
+PAR-045;SIM - Hospedagem Frómista Premium;CID-017;13;Premium
+PAR-046;SIM - Hospedagem Frómista Conforto;CID-017;14;Conforto
+PAR-047;SIM - Hospedagem Frómista Economica;CID-017;15;Economica
+PAR-048;SIM - Hospedagem Carrión de los Condes Premium;CID-018;8;Premium
+PAR-049;SIM - Hospedagem Carrión de los Condes Conforto;CID-018;9;Conforto
+PAR-050;SIM - Hospedagem Carrión de los Condes Economica;CID-018;10;Economica
+PAR-051;SIM - Hospedagem Terradillos de los Templarios Conforto;CID-019;11;Conforto
+PAR-052;SIM - Hospedagem Terradillos de los Templarios Economica;CID-019;12;Economica
+PAR-053;SIM - Hospedagem Bercianos del Real Camino Conforto;CID-020;13;Conforto
+PAR-054;SIM - Hospedagem Bercianos del Real Camino Economica;CID-020;14;Economica
+PAR-055;SIM - Hospedagem Mansilla de las Mulas Premium;CID-021;15;Premium
+PAR-056;SIM - Hospedagem Mansilla de las Mulas Conforto;CID-021;8;Conforto
+PAR-057;SIM - Hospedagem Mansilla de las Mulas Economica;CID-021;9;Economica
+PAR-058;SIM - Hospedagem León Premium;CID-022;22;Premium
+PAR-059;SIM - Hospedagem León Conforto;CID-022;22;Conforto
+PAR-060;SIM - Hospedagem León Economica;CID-022;22;Economica
+PAR-061;SIM - Hospedagem San Martín del Camino Conforto;CID-023;13;Conforto
+PAR-062;SIM - Hospedagem San Martín del Camino Economica;CID-023;14;Economica
+PAR-063;SIM - Hospedagem Astorga Premium;CID-024;22;Premium
+PAR-064;SIM - Hospedagem Astorga Conforto;CID-024;22;Conforto
+PAR-065;SIM - Hospedagem Astorga Economica;CID-024;9;Economica
+PAR-066;SIM - Hospedagem Foncebadón Conforto;CID-025;10;Conforto
+PAR-067;SIM - Hospedagem Foncebadón Economica;CID-025;11;Economica
+PAR-068;SIM - Hospedagem Molinaseca Premium;CID-026;12;Premium
+PAR-069;SIM - Hospedagem Molinaseca Conforto;CID-026;13;Conforto
+PAR-070;SIM - Hospedagem Molinaseca Economica;CID-026;14;Economica
+PAR-071;SIM - Hospedagem Cacabelos Premium;CID-027;15;Premium
+PAR-072;SIM - Hospedagem Cacabelos Conforto;CID-027;8;Conforto
+PAR-073;SIM - Hospedagem Cacabelos Economica;CID-027;9;Economica
+PAR-074;SIM - Hospedagem Vega de Valcarce Conforto;CID-028;10;Conforto
+PAR-075;SIM - Hospedagem Vega de Valcarce Economica;CID-028;11;Economica
+PAR-076;SIM - Hospedagem O Cebreiro Premium;CID-029;12;Premium
+PAR-077;SIM - Hospedagem O Cebreiro Conforto;CID-029;13;Conforto
+PAR-078;SIM - Hospedagem O Cebreiro Economica;CID-029;14;Economica
+PAR-079;SIM - Hospedagem Triacastela Conforto;CID-030;15;Conforto
+PAR-080;SIM - Hospedagem Triacastela Economica;CID-030;8;Economica
+PAR-081;SIM - Hospedagem Sarria Premium;CID-031;9;Premium
+PAR-082;SIM - Hospedagem Sarria Conforto;CID-031;10;Conforto
+PAR-083;SIM - Hospedagem Sarria Economica;CID-031;11;Economica
+PAR-084;SIM - Hospedagem Portomarín Premium;CID-032;12;Premium
+PAR-085;SIM - Hospedagem Portomarín Conforto;CID-032;13;Conforto
+PAR-086;SIM - Hospedagem Portomarín Economica;CID-032;14;Economica
+PAR-087;SIM - Hospedagem Palas de Rei Premium;CID-033;15;Premium
+PAR-088;SIM - Hospedagem Palas de Rei Conforto;CID-033;8;Conforto
+PAR-089;SIM - Hospedagem Palas de Rei Economica;CID-033;9;Economica
+PAR-090;SIM - Hospedagem Arzúa Premium;CID-034;10;Premium
+PAR-091;SIM - Hospedagem Arzúa Conforto;CID-034;11;Conforto
+PAR-092;SIM - Hospedagem Arzúa Economica;CID-034;12;Economica
+PAR-093;SIM - Hospedagem O Pedrouzo Premium;CID-035;13;Premium
+PAR-094;SIM - Hospedagem O Pedrouzo Conforto;CID-035;14;Conforto
+PAR-095;SIM - Hospedagem O Pedrouzo Economica;CID-035;15;Economica
+PAR-096;SIM - Hospedagem Santiago de Compostela Premium;CID-036;8;Premium
+PAR-097;SIM - Hospedagem Santiago de Compostela Conforto;CID-036;9;Conforto
+PAR-098;SIM - Hospedagem Santiago de Compostela Economica;CID-036;10;Economica
+PAR-099;SIM - Hospedagem Lisboa Premium;CID-037;11;Premium
+PAR-100;SIM - Hospedagem Lisboa Conforto;CID-037;12;Conforto
+PAR-101;SIM - Hospedagem Lisboa Economica;CID-037;13;Economica
+PAR-102;SIM - Hospedagem Santarém Premium;CID-038;14;Premium
+PAR-103;SIM - Hospedagem Santarém Conforto;CID-038;15;Conforto
+PAR-104;SIM - Hospedagem Santarém Economica;CID-038;8;Economica
+PAR-105;SIM - Hospedagem Tomar Premium;CID-039;9;Premium
+PAR-106;SIM - Hospedagem Tomar Conforto;CID-039;10;Conforto
+PAR-107;SIM - Hospedagem Tomar Economica;CID-039;11;Economica
+PAR-108;SIM - Hospedagem Porto Premium;CID-042;12;Premium
+PAR-109;SIM - Hospedagem Porto Conforto;CID-042;13;Conforto
+PAR-110;SIM - Hospedagem Porto Economica;CID-042;14;Economica
+PAR-111;SIM - Hospedagem São Pedro de Rates Premium;CID-043;15;Premium
+PAR-112;SIM - Hospedagem São Pedro de Rates Conforto;CID-043;8;Conforto
+PAR-113;SIM - Hospedagem São Pedro de Rates Economica;CID-043;9;Economica
+PAR-114;SIM - Hospedagem Barcelos Premium;CID-044;10;Premium
+PAR-115;SIM - Hospedagem Barcelos Conforto;CID-044;11;Conforto
+PAR-116;SIM - Hospedagem Barcelos Economica;CID-044;12;Economica
+PAR-117;SIM - Hospedagem Balugães Conforto;CID-045;13;Conforto
+PAR-118;SIM - Hospedagem Balugães Economica;CID-045;14;Economica
+PAR-119;SIM - Hospedagem Ponte de Lima Premium;CID-046;15;Premium
+PAR-120;SIM - Hospedagem Ponte de Lima Conforto;CID-046;8;Conforto
+PAR-121;SIM - Hospedagem Ponte de Lima Economica;CID-046;9;Economica
+PAR-122;SIM - Hospedagem Rubiães Conforto;CID-047;10;Conforto
+PAR-123;SIM - Hospedagem Rubiães Economica;CID-047;11;Economica
+PAR-124;SIM - Hospedagem Valença do Minho Premium;CID-048;12;Premium
+PAR-125;SIM - Hospedagem Valença do Minho Conforto;CID-048;13;Conforto
+PAR-126;SIM - Hospedagem Valença do Minho Economica;CID-048;14;Economica
+PAR-127;SIM - Hospedagem O Porriño Premium;CID-049;15;Premium
+PAR-128;SIM - Hospedagem O Porriño Conforto;CID-049;8;Conforto
+PAR-129;SIM - Hospedagem O Porriño Economica;CID-049;9;Economica
+PAR-130;SIM - Hospedagem Redondela Premium;CID-050;10;Premium
+PAR-131;SIM - Hospedagem Redondela Conforto;CID-050;11;Conforto
+PAR-132;SIM - Hospedagem Redondela Economica;CID-050;12;Economica
+PAR-133;SIM - Hospedagem Pontevedra Premium;CID-051;13;Premium
+PAR-134;SIM - Hospedagem Pontevedra Conforto;CID-051;14;Conforto
+PAR-135;SIM - Hospedagem Pontevedra Economica;CID-051;15;Economica
+PAR-136;SIM - Hospedagem Caldas de Reis Premium;CID-052;8;Premium
+PAR-137;SIM - Hospedagem Caldas de Reis Conforto;CID-052;9;Conforto
+PAR-138;SIM - Hospedagem Caldas de Reis Economica;CID-052;10;Economica
+PAR-139;SIM - Hospedagem Padrón Premium;CID-053;11;Premium
+PAR-140;SIM - Hospedagem Padrón Conforto;CID-053;12;Conforto
+PAR-141;SIM - Hospedagem Padrón Economica;CID-053;13;Economica
+PAR-142;SIM - Hospedagem Vila do Conde Premium;CID-054;14;Premium
+PAR-143;SIM - Hospedagem Vila do Conde Conforto;CID-054;15;Conforto
+PAR-144;SIM - Hospedagem Vila do Conde Economica;CID-054;8;Economica
+PAR-145;SIM - Hospedagem Esposende Premium;CID-055;9;Premium
+PAR-146;SIM - Hospedagem Esposende Conforto;CID-055;10;Conforto
+PAR-147;SIM - Hospedagem Esposende Economica;CID-055;11;Economica
+PAR-148;SIM - Hospedagem Viana do Castelo Premium;CID-056;12;Premium
+PAR-149;SIM - Hospedagem Viana do Castelo Conforto;CID-056;13;Conforto
+PAR-150;SIM - Hospedagem Viana do Castelo Economica;CID-056;14;Economica
+PAR-151;SIM - Hospedagem Caminha Premium;CID-057;15;Premium
+PAR-152;SIM - Hospedagem Caminha Conforto;CID-057;8;Conforto
+PAR-153;SIM - Hospedagem Caminha Economica;CID-057;9;Economica
+PAR-154;SIM - Hospedagem A Guarda Premium;CID-058;10;Premium
+PAR-155;SIM - Hospedagem A Guarda Conforto;CID-058;11;Conforto
+PAR-156;SIM - Hospedagem A Guarda Economica;CID-058;12;Economica
+PAR-157;SIM - Hospedagem Oia Premium;CID-059;13;Premium
+PAR-158;SIM - Hospedagem Oia Conforto;CID-059;14;Conforto
+PAR-159;SIM - Hospedagem Oia Economica;CID-059;15;Economica
+PAR-160;SIM - Hospedagem Baiona Premium;CID-060;8;Premium
+PAR-161;SIM - Hospedagem Baiona Conforto;CID-060;9;Conforto
+PAR-162;SIM - Hospedagem Baiona Economica;CID-060;10;Economica
+PAR-163;SIM - Hospedagem Vigo Premium;CID-061;11;Premium
+PAR-164;SIM - Hospedagem Vigo Conforto;CID-061;12;Conforto
+PAR-165;SIM - Hospedagem Vigo Economica;CID-061;13;Economica
+PAR-166;SIM - Hospedagem Tui Premium;CID-062;14;Premium
+PAR-167;SIM - Hospedagem Tui Conforto;CID-062;15;Conforto
+PAR-168;SIM - Hospedagem Tui Economica;CID-062;8;Economica

@@ -1,17 +1,17 @@
 const numbers = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
-const reais = new Intl.NumberFormat('pt-BR', {
+const euros = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
-  currency: 'BRL',
+  currency: 'EUR',
   maximumFractionDigits: 0,
 });
 export const number = (value: number | null | undefined): string =>
   value == null ? '—' : numbers.format(value);
-export const money = (value: number): string => reais.format(value);
+export const money = (value: number): string => euros.format(value);
 export const compactMoney = (value: number): string =>
   value >= 1_000_000
-    ? `R$ ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value / 1_000_000)} mi`
+    ? `€ ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value / 1_000_000)} mi`
     : value >= 1000
-      ? `R$ ${number(value / 1000)} mil`
+      ? `€ ${number(value / 1000)} mil`
       : money(value);
 export const percent = (value: number | null): string =>
   value == null ? '—' : `${number(value)}%`;

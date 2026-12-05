@@ -10,7 +10,6 @@ import { useIntelligence } from '../hooks/useIntelligence';
 import { ForecastValidation } from '../components/forecast-validation';
 import { AnalyticsLab } from '../components/analytics-lab';
 import { CapacitySimulator } from '../components/capacity-simulator';
-import { AnomalyPanel } from '../components/anomaly-panel';
 
 export default function Demand() {
   const { filters } = useAnalysis();
@@ -119,7 +118,6 @@ export default function Demand() {
       <ForecastValidation forecast={forecast} />
       <CapacitySimulator forecast={forecast} scenario={scenario} setScenario={setScenario} />
       <AnalyticsLab analysis={analysis} />
-      <AnomalyPanel anomalies={analysis.anomalies} />
     </>
   );
 }

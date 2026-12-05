@@ -9,17 +9,16 @@ export type Intelligence = ReturnType<typeof useIntelligence>;
 export function AnalyticsLab({ analysis }: { analysis: Intelligence }) {
   const [tab, setTab] = useState('seasonality');
   const [dimension, setDimension] = useState('Roteiro');
-  const { seasonality, cancellations, satisfaction } = analysis;
+  const { seasonality, cancellations } = analysis;
   return (
     <Panel
       title="Laboratório analítico"
-      subtitle="Três perguntas de negócio · evidências sintéticas, métodos e limites"
+      subtitle="Duas perguntas de negócio · evidências sintéticas, métodos e limites"
     >
       <div className="analysis-tabs" role="group" aria-label="Análises estatísticas">
         {[
           ['seasonality', 'Sazonalidade'],
           ['cancellation', 'Cancelamentos'],
-          ['satisfaction', 'Satisfação'],
         ].map(([id, label]) => (
           <button
             key={id}
@@ -143,83 +142,6 @@ export function AnalyticsLab({ analysis }: { analysis: Intelligence }) {
             onExport={(rows) => exportCsv('t4f-cancelamentos-estatistica.csv', rows)}
           />
           <p className="analysis-conclusion">{cancellations.conclusion}</p>
-        </div>
-      )}
-      {tab === 'satisfaction' && (
-        <div data-testid="satisfaction-analysis">
-          <h3>A experiência varia por roteiro ou hospedagem?</h3>
-          <p className="panel-prose">
-            {satisfaction.n} respostas históricas até o corte. NPS = promotores (9–10) menos
-            detratores (0–6), em %. Bootstrap exploratório de 500 reamostragens por cliente, quantis
-            10/90; mínimo de 12 respostas e 8 clientes. Ausência de faixa significa amostra
-            insuficiente.
-          </p>
-          <SimpleBarChart
-            rows={satisfaction.groups
-              .filter((row) => row.dimension === dimension)
-              .map((row) => ({ name: row.name, value: row.nps }))}
-            valueLabel="NPS"
-          />
-          <DataTable
-            rows={satisfaction.groups.filter((row) => row.dimension === dimension)}
-            rowKey={(row) => row.name}
-            label="Satisfação e dispersão por grupo"
-            columns={[
-              { key: 'name', label: dimension, value: (row) => row.name },
-              { key: 'n', label: 'Respostas', value: (row) => row.n },
-              {
-                key: 'nps',
-                label: 'NPS',
-                value: (row) => row.nps,
-                render: (row) => number(row.nps),
-              },
-              {
-                key: 'notes',
-                label: 'Nota média / DP',
-                value: (row) => `${number(row.scores.mean)} / ${number(row.scores.sd)}`,
-              },
-              {
-                key: 'service',
-                label: 'Atendimento',
-                value: (row) => row.service.mean,
-                render: (row) => number(row.service.mean),
-              },
-              {
-                key: 'accommodation',
-                label: 'Hospedagem',
-                value: (row) => row.accommodation.mean,
-                render: (row) => number(row.accommodation.mean),
-              },
-              {
-                key: 'logistics',
-                label: 'Logística',
-                value: (row) => row.logistics.mean,
-                render: (row) => number(row.logistics.mean),
-              },
-              {
-                key: 'bootstrap',
-                label: 'Faixa exploratória NPS',
-                value: (row) =>
-                  row.bootstrap
-                    ? `${number(row.bootstrap.lower)} a ${number(row.bootstrap.upper)} · ${row.bootstrap.clusters} clientes`
-                    : 'Amostra insuficiente',
-              },
-            ]}
-            onExport={(rows) => exportCsv('t4f-satisfacao-estatistica.csv', rows)}
-          />
-          <SimpleBarChart
-            rows={satisfaction.distribution.map((row) => ({
-              name: String(row.score),
-              value: row.count,
-            }))}
-            valueLabel="Respostas por nota NPS"
-          />
-          <p className="analysis-conclusion">{satisfaction.conclusion}</p>
-          <p className="panel-note">
-            Não há teste de superioridade, ajuste para perfil dos viajantes ou garantia de
-            representatividade. Distribuição por nota acima; notas dimensionais e dispersão são
-            exibidas na tabela.
-          </p>
         </div>
       )}
     </Panel>

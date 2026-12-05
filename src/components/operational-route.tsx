@@ -1,9 +1,13 @@
 import { DataTable, Empty, Panel } from './ui';
 import { commercialRoutes } from '../lib/commercial/catalog';
 import { operationalItineraries } from '../lib/commercial/operational-data';
+import { referenceItineraries } from '../lib/commercial/reference-data';
+import {
+  commercialMetricSource,
+  getCommercialItineraryReference,
+} from '../lib/commercial/commercial-itineraries';
 import {
   activityLabels,
-  commercialItineraryReference,
   compareItineraries,
   summarizeItinerary,
   type DocumentedItinerary,
@@ -62,12 +66,20 @@ function DaySequence({ route }: { route: DocumentedItinerary }) {
 
 function DocumentaryComparison({ route }: { route: DocumentedItinerary }) {
   const issues = compareItineraries(route);
+  const commercial = getCommercialItineraryReference(route.routeId);
   return (
     <div className="mt-4 space-y-3">
       <h3>Conferência documental</h3>
       <p>
-        Pacote comercial: {commercialItineraryReference.source}. A transcrição de preços do PR #4
-        não contém duração, etapas ou quilometragem; o PDF original não foi localizado.
+        Pacote comercial: {commercial.source}. {commercialMetricSource.provenance}.
+      </p>
+      <p className="my-3" data-testid="commercial-itinerary-totals">
+        {commercial.durationDays} dias de pacote · {commercial.walkingStages} etapas de caminhada ·{' '}
+        {commercial.distanceKm === null
+          ? 'Quilometragem não informada'
+          : `${km.format(commercial.distanceKm)} km`}
+        . Diferenças entre documentos são avisos para validação do grupo; os valores operacionais e
+        comerciais permanecem separados e o cálculo do orçamento é preservado.
       </p>
       <ul className="list-disc pl-5">
         {issues.map((issue) => (
@@ -94,7 +106,11 @@ export function OperationalRoutePanel({ routeId }: { routeId: string }) {
       <Panel title="Percurso operacional" subtitle={name}>
         <p>Cadastro pendente · duração, etapas e quilometragem não informadas.</p>
         <Empty
-          message={`Fonte pendente: ${route?.expectedSources.join('; ') ?? 'roteiro sem fonte documental vinculada'}. Nenhuma etapa foi criada para substituir a documentação ausente.`}
+          message={
+            referenceItineraries.some((entry) => entry.routeId === routeId)
+              ? 'Pacote operacional específico pendente. A transcrição da planilha está no percurso documental de referência abaixo e não foi convertida em dias de pacote.'
+              : `Fonte pendente: ${route?.expectedSources.join('; ') ?? 'roteiro sem fonte documental vinculada'}. Nenhuma etapa foi criada para substituir a documentação ausente.`
+          }
         />
       </Panel>
     );
