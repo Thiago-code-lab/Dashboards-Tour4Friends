@@ -1,20 +1,11 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
-test('acessibilidade automatizada nos dez módulos e dados dos gráficos', async ({ page }) => {
+test('acessibilidade automatizada nos cinco painéis e orçamento e dados dos gráficos', async ({
+  page,
+}) => {
   test.setTimeout(90000);
-  for (const path of [
-    '',
-    'demanda',
-    'reservas',
-    'roteiros',
-    'hospedagens',
-    'operacoes',
-    'experiencia',
-    'financeiro',
-    'relatorios',
-    'metodologia',
-  ]) {
+  for (const path of ['', 'demanda', 'reservas', 'roteiros', 'hospedagens', 'catalogo']) {
     await page.goto(`#/${path}`);
     await expect(page.locator('h1').first()).toBeVisible();
     await expect(page.getByLabel('Carregando dashboard', { exact: true })).toHaveCount(0);
@@ -60,22 +51,22 @@ test('menu móvel não mantém links ocultos no teclado e devolve o foco', async
   await expect(page.locator('aside')).toHaveAttribute('inert', '');
 });
 test('base vazia e histórico curto têm estados claros sem NaN', async ({ page }) => {
-  const source = JSON.parse(readFileSync('public/data/demo.json', 'utf8')) as Record<
+  const source = JSON.parse(readFileSync('public/data/relational-2027.json', 'utf8')) as Record<
     string,
     unknown
   >;
   const empty = Object.fromEntries(
     Object.entries(source).map(([key, value]) => [key, Array.isArray(value) ? [] : value]),
   );
-  await page.route('**/data/demo.json', (route) => route.fulfill({ json: empty }));
+  await page.route('**/data/relational-2027.json', (route) => route.fulfill({ json: empty }));
   await page.goto('#/reservas');
   await expect(page.getByText('Sem dados para exibir').first()).toBeVisible();
   await page.goto('#/demanda');
   await expect(page.getByText('Sem estimativa', { exact: true })).toBeVisible();
   expect(await page.locator('main').innerText()).not.toMatch(/NaN|Infinity/);
-  await page.unroute('**/data/demo.json');
+  await page.unroute('**/data/relational-2027.json');
   await page.reload();
-  await page.getByLabel('Data inicial', { exact: true }).fill('2026-05-01');
+  await page.getByLabel('Data inicial', { exact: true }).fill('2027-09-01');
   await page.getByRole('button', { name: 'Aplicar', exact: true }).click();
   await expect(page.getByTestId('final-evaluation')).toContainText('Histórico insuficiente');
 });
@@ -87,16 +78,14 @@ test('exportação estatística preserva dados estruturados e demonstração ind
     if (request.url().includes('/api/v1/')) apiRequests.push(request.url());
   });
   await page.goto('#/demanda');
-  await page.getByRole('button', { name: 'Satisfação', exact: true }).click();
-  const panel = page.getByTestId('satisfaction-analysis');
+  await page.getByRole('button', { name: 'Cancelamentos', exact: true }).click();
+  const panel = page.getByTestId('cancellation-analysis');
   const download = page.waitForEvent('download');
   await panel.getByRole('button', { name: 'Exportar CSV', exact: true }).click();
   const path = await (await download).path();
   const content = readFileSync(path!, 'utf8');
   expect(content).not.toContain('[object Object]');
-  expect(content).toContain('iterations');
+  expect(content).toContain('cancelled');
   await page.goto('#/');
-  await page.getByText('Explorar demonstração · percurso de 7 minutos', { exact: true }).click();
-  await expect(page.getByRole('navigation', { name: 'Percurso da demonstração' })).toBeVisible();
   expect(apiRequests).toEqual([]);
 });

@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useAnalysis } from '../app/context';
+import { customerQuote, relationalUnitPrice, commercialRouteByRelational, commercialCategoryByRelational } from '../lib/commercial/relational';
+import { downloadQuotePdf } from '../lib/commercial/quote-pdf';
 import { PageHeading } from '../components/layout';
-import { DataTable, Empty, Panel } from '../components/ui';
+import { DataTable, Panel } from '../components/ui';
 import { OperationalRoutePanel } from '../components/operational-route';
-import { RouteRiskMap } from '../components/route-risk-map';
-import { AccommodationTiers } from '../components/accommodation-tiers';
+import { ReferenceRoutePanel } from '../components/reference-route';
+import { AccommodationReferencesPanel } from '../components/accommodation-references';
 import { exportCsv } from '../lib/csv';
 import {
-  accommodationReferences,
   commercialCategories,
   commercialRoutes,
   commercialSource,
@@ -91,40 +93,33 @@ function CostEditor({
 }
 
 function Catalog() {
-  return (
-    <Panel
-      title="Catálogo comercial 2027"
-      subtitle="Caminhadas autoguiadas · valores por pessoa · EUR · maio, junho, setembro e outubro"
-    >
-      <DataTable
-        label="Preços comerciais 2027"
-        rows={[...commercialRoutes]}
-        rowKey={(entry) => entry.id}
-        columns={[
-          { key: 'way', label: 'Caminho', value: (entry) => entry.way },
-          { key: 'start', label: 'Partida autorizada', value: (entry) => entry.start },
-          { key: 'variant', label: 'Variante', value: (entry) => entry.variant ?? 'Não informada' },
-          ...(['Superior', 'Standard'] as const).flatMap((category) =>
-            ([0, 1] as const).map((index) => ({
-              key: `${category}-${index}`,
-              label: `${category} ${index === 0 ? 'individual' : 'duplo'}`,
-              value: (entry: (typeof commercialRoutes)[number]) =>
-                entry.rates?.[category][index] ?? -1,
-              render: (entry: (typeof commercialRoutes)[number]) =>
-                euro(entry.rates ? entry.rates[category][index] * 100 : null),
-            })),
-          ),
-        ]}
-      />
-      <p className="mt-4">
-        Econômico: Preço não informado em todos os roteiros. A linha comercial “Tui/Valença/Baiona”
-        é referência para Tui/Valença; Baiona não foi adicionada como partida autorizada.
-      </p>
-    </Panel>
-  );
+  const { data } = useAnalysis();
+  const rows = (data.prices ?? []).map((price) => ({ ...price,
+    name: data.routes.find((route) => route.id === price.routeId)?.shortName ?? price.routeId }));
+  return <Panel title="Tabela comercial da base relacional 2027" subtitle="Preços por pessoa · EUR · valores fornecidos na base">
+    <DataTable label="Preços comerciais 2027" rows={rows}
+      rowKey={(row) => `${row.routeId}-${row.category}-${row.occupancy}`}
+      columns={[
+        { key: 'route', label: 'Roteiro', value: (row) => row.name },
+        { key: 'category', label: 'Categoria', value: (row) => commercialCategoryByRelational[row.category] },
+        { key: 'occupancy', label: 'Ocupação', value: (row) => row.occupancy === 'duplo' ? 'Dupla' : 'Individual' },
+        { key: 'price', label: 'Por pessoa', value: (row) => row.unitCents, render: (row) => euro(row.unitCents) },
+      ]} />
+    <p>Alta temporada: maio, junho, setembro e outubro de 2027. Lisboa e Econômico não têm tarifas cadastradas.
+      Premium, Conforto e Alternativa correspondem a Superior, Standard e Econômico.</p>
+  </Panel>;
 }
 
 function QuoteForm() {
+  const { data } = useAnalysis();
+  const [clientQuery, setClientQuery] = useState('');
+  const [customerId, setCustomerId] = useState('');
+  const [pdfError, setPdfError] = useState('');
+  const [exporting, setExporting] = useState(false);
+  const clientOptions = useMemo(() => new Map(data.customers.map((customer) =>
+    [`${customer.label} · ${customer.id}`, customer])), [data.customers]);
+  const clientsByName = useMemo(() => Map.groupBy(data.customers,
+    (customer) => customer.label.trim().toLocaleLowerCase('pt-BR')), [data.customers]);
   const [way, setWay] = useState('Francês');
   const [selection, setSelection] = useState<QuoteSelection>({
     routeId: 'sarria',
@@ -135,7 +130,32 @@ function QuoteForm() {
   });
   const [costs, setCosts] = useState<ManualLodgingCost[]>([]);
   const [complete, setComplete] = useState(false);
-  const quote = calculateQuote(selection, costs, complete);
+  const quote = calculateQuote(selection, costs, complete, relationalUnitPrice(data, selection));
+  const selectClient = (value: string) => {
+    setClientQuery(value); setPdfError('');
+    const matches = clientsByName.get(value.trim().toLocaleLowerCase('pt-BR'));
+    const customer = clientOptions.get(value) ?? (matches?.length === 1 ? matches[0] : undefined);
+    setCustomerId(customer?.id ?? '');
+    if (!customer) return;
+    const preference = customerQuote(data, customer.id);
+    setSelection({ ...selection, ...preference });
+    const route = commercialRoutes.find((item) => item.id === preference.routeId);
+    if (route) setWay(route.way);
+    setCosts([]); setComplete(false);
+  };
+  const exportPdf = async () => {
+    const customer = data.customers.find((item) => item.id === customerId);
+    if (!customer || quote.unitSaleCents === null || quote.totalSaleCents === null) return;
+    setExporting(true); setPdfError('');
+    try {
+      const relationalId = Object.entries(commercialRouteByRelational).find(([, id]) => id === selection.routeId)?.[0];
+      await downloadQuotePdf({ customer: customer.label, selection,
+        days: data.routes.find((item) => item.id === relationalId)?.days ?? null,
+        unitCents: quote.unitSaleCents, totalCents: quote.totalSaleCents });
+    } catch (error) {
+      setPdfError(error instanceof Error ? error.message : 'Não foi possível gerar o PDF. Tente novamente.');
+    } finally { setExporting(false); }
+  };
   const change = (patch: Partial<QuoteSelection>) => {
     setSelection({ ...selection, ...patch });
     setComplete(false);
@@ -150,6 +170,16 @@ function QuoteForm() {
       title="Orçamento demonstrativo"
       subtitle="Preliminar, sem reserva ou compromisso comercial. Valores por pessoa; informe a quantidade total de pessoas."
     >
+      <label className="mb-4 grid gap-2">
+        Nome do Cliente
+        <input aria-label="Nome do Cliente" list="quote-clients" maxLength={180}
+          autoComplete="off" value={clientQuery} onChange={(event) => selectClient(event.target.value)}
+          placeholder="Busque e selecione um cliente cadastrado" />
+        <datalist id="quote-clients">{[...clientOptions.keys()].map((value) => <option key={value} value={value} />)}</datalist>
+      </label>
+      {clientQuery && !customerId && <p role="status">Selecione um cliente da lista para importar os dados cadastrados.</p>}
+      {customerId && <p className="notice" role="status">Dados preenchidos pela reserva mais recente ou pelo contato comercial do cliente.
+        Respostas do formulário de preferências não estão disponíveis nesta base. Confira os campos antes de exportar.</p>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <label>
           Caminho
@@ -249,8 +279,16 @@ function QuoteForm() {
         Conferi e informei todos os custos de hospedagem desta viagem.
       </label>
       <QuoteSummary selection={selection} costs={costs} quote={quote} />
-      <div className="mt-6">
+      <div className="my-4 space-y-2">
+        <button className="button primary" disabled={exporting || !customerId || quote.totalSaleCents === null}
+          onClick={() => void exportPdf()}>{exporting ? 'Gerando PDF…' : 'Exportar Orçamento em PDF'}</button>
+        <p>PDF preliminar. Modelo visual da empresa pendente de fornecimento.</p>
+        {pdfError && <p role="alert">{pdfError}</p>}
+      </div>
+      <div className="mt-6 space-y-6">
         <OperationalRoutePanel routeId={selection.routeId} />
+        <ReferenceRoutePanel routeId={selection.routeId} />
+        <AccommodationReferencesPanel key={selection.routeId} routeId={selection.routeId} />
       </div>
     </Panel>
   );
@@ -347,39 +385,16 @@ export default function Commercial() {
     <>
       <PageHeading
         eyebrow="CATÁLOGO DOCUMENTAL · EUR"
-        title="Catálogo e orçamento"
-        description="Referência comercial de 2027 e orçamento preliminar. Os filtros e a base selecionada nos dashboards não alteram este catálogo documental."
+        title="Gerador de orçamento"
+        description="Busque um cliente e prepare uma proposta com os dados e preços da base relacional 2027 em EUR. Os filtros dos painéis não alteram o orçamento."
       />
       <div className="notice">
-        Fonte: {commercialSource.document} · referência 2027 · registro 14/11/2026.{' '}
-        {commercialSource.provenance}. Nenhuma disponibilidade ou parceria comercial verificada.
+        Clientes, preferências cadastradas e tarifas: base relacional 2027 em EUR.
+        Os percursos documentais abaixo complementam a consulta. Disponibilidade sujeita à confirmação.
       </div>
-      <Catalog />
       <QuoteForm />
-      <RouteRiskMap />
-      <AccommodationTiers />
-      <Panel
-        title="Hospedagens de referência"
-        subtitle="Estrutura por cidade, etapa e categoria comercial: Econômico, Standard e Superior."
-      >
-        {accommodationReferences.length === 0 && (
-          <Empty message="Importação pendente: planilhas de etapas dos Caminhos Francês e Português não disponíveis. Nenhuma hospedagem foi inventada. Futuras importações terão o status Sugestão de referência — não verificada." />
-        )}
-      </Panel>
-      <Panel title="Fontes e decisões pendentes">
-        <p>
-          Documento acadêmico principal: Projeto_Integrador_5_-_2026_2 1.docx, versão 2.2, ainda não
-          disponível para conferência. T4F.txt, basic promt.txt, as duas planilhas de etapas e o PDF
-          comercial original também estão pendentes. Quatro PDFs operacionais foram conferidos nesta
-          implementação.
-        </p>
-        <p className="mt-3">
-          Dias, distâncias e etapas operacionais de Astorga, Sarria, Porto Central e Porto Costa
-          estão disponíveis acima, conforme o ponto de partida selecionado no orçamento. SJPP,
-          Lisboa e Tui/Valença continuam com cadastro pendente. A comparação com o pacote comercial
-          aguarda o PDF de 2027; nenhuma equivalência foi forçada.
-        </p>
-      </Panel>
+      <Catalog />
+
     </>
   );
 }

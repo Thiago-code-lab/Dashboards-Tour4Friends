@@ -10,11 +10,10 @@ import {
   XAxis,
   YAxis,
   BarChart,
-  Legend,
+  LabelList,
 } from 'recharts';
 import type { ForecastResult } from '../lib/forecasting/models';
 import { monthLabel, number } from '../lib/format';
-import { useApp } from '../app/context';
 import { Empty } from './ui';
 import { ChartData } from './chart-data';
 
@@ -75,7 +74,7 @@ export function DemandChart({
         aria-label="Gráfico de demanda mensal observada em azul e prevista em cinza tracejado"
       >
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={points} margin={{ top: 22, right: 14, left: -20, bottom: 0 }}>
+          <ComposedChart data={points} margin={{ top: 22, right: 48, left: -20, bottom: 0 }}>
             <defs>
               <linearGradient id="demand-fill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#8FA6DE" stopOpacity={0.24} />
@@ -130,18 +129,34 @@ export function DemandChart({
               dataKey="observed"
               stroke="#708fce"
               strokeWidth={2.5}
-              dot={false}
+              dot={{ r: 3 }}
               activeDot={{ r: 4 }}
               isAnimationActive={false}
-            />
+            >
+              <LabelList
+                dataKey={(point: { month: string }) =>
+                  point.month === boundary?.month ? 'Observado' : ''
+                }
+                position="top"
+                fontSize={12}
+              />
+            </Line>
             <Line
               dataKey="predicted"
               stroke="#4A4A4A"
               strokeWidth={2.2}
               strokeDasharray="5 5"
-              dot={false}
+              dot={{ r: 4, strokeWidth: 2, fill: '#fff' }}
               isAnimationActive={false}
-            />
+            >
+              <LabelList
+                dataKey={(point: { month: string }) =>
+                  point.month === points.at(-1)?.month ? 'Previsão' : ''
+                }
+                position="top"
+                fontSize={12}
+              />
+            </Line>
             {boundary && forecast.predictions.length > 0 && (
               <ReferenceLine
                 x={boundary.month}
@@ -166,86 +181,6 @@ export function DemandChart({
           point.observed === undefined ? null : number(point.observed),
           point.predicted === undefined ? null : number(point.predicted),
           point.band ? point.band.map(number).join(' a ') : null,
-        ])}
-      />
-    </>
-  );
-}
-export function FinancialChart({
-  rows,
-}: {
-  rows: { month: string; revenue: number; cost: number }[];
-}) {
-  const { compactMoney } = useApp();
-  if (!rows.length) return <Empty />;
-  const chartRows = rows.slice(-12).map((row) => ({
-    ...row,
-    contribution: row.revenue - row.cost,
-  }));
-  return (
-    <>
-      <div
-        className="chart"
-        role="img"
-        aria-label="Receita, custos e contribuição gerencial por mês"
-      >
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartRows} margin={{ top: 10, right: 8, left: -8, bottom: 0 }}>
-            <CartesianGrid stroke={grid} vertical={false} />
-            <XAxis
-              dataKey="month"
-              tickFormatter={monthLabel}
-              tick={{ fontSize: 10, fill: '#7d8796' }}
-              axisLine={false}
-              tickLine={false}
-            />
-            <YAxis
-              tickFormatter={(v) => `${v / 1000}k`}
-              tick={{ fontSize: 10, fill: '#7d8796' }}
-              axisLine={false}
-              tickLine={false}
-            />
-            <Tooltip
-              contentStyle={tooltipStyle}
-              labelFormatter={(v) => monthLabel(String(v))}
-              formatter={(value) => compactMoney(Number(value))}
-            />
-            <Legend iconType="circle" iconSize={7} wrapperStyle={{ fontSize: 11 }} />
-            <Bar
-              dataKey="revenue"
-              name="Receita contratada"
-              fill="#8FA6DE"
-              radius={[3, 3, 0, 0]}
-              maxBarSize={14}
-              isAnimationActive={false}
-            />
-            <Bar
-              dataKey="cost"
-              name="Custos"
-              fill="#b6c6b6"
-              radius={[3, 3, 0, 0]}
-              maxBarSize={14}
-              isAnimationActive={false}
-            />
-            <Bar
-              dataKey="contribution"
-              name="Contribuição gerencial"
-              fill="#E8B45D"
-              radius={[3, 3, 0, 0]}
-              maxBarSize={14}
-              isAnimationActive={false}
-            />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-      <ChartData
-        title="Receita, custos e contribuição gerencial"
-        columns={['Mês', 'Receita contratada', 'Custo', 'Contribuição gerencial']}
-        rows={chartRows.map((row) => [
-          monthLabel(row.month),
-          compactMoney(row.revenue),
-          compactMoney(row.cost),
-          compactMoney(row.contribution),
         ])}
       />
     </>
@@ -290,7 +225,14 @@ export function SimpleBarChart({
               radius={[4, 4, 0, 0]}
               maxBarSize={38}
               isAnimationActive={false}
-            />
+            >
+              <LabelList
+                dataKey="value"
+                position="top"
+                formatter={(value) => format(Number(value))}
+                fontSize={12}
+              />
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>

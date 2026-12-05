@@ -45,9 +45,15 @@ export function importBookingsCsv(text: string, current: Dataset): Dataset {
   if (!parsed.data.length || parsed.data.length > 500)
     throw new Error('Importe entre 1 e 500 reservas por arquivo.');
   const fields = Object.keys(bookingSchema.shape);
+  const requiredFields = fields.filter(
+    (field) => !bookingSchema.shape[field as keyof typeof bookingSchema.shape].isOptional(),
+  );
   const headers = parsed.meta.fields ?? [];
-  if (headers.length !== fields.length || fields.some((f) => !headers.includes(f)))
-    throw new Error(`Colunas obrigatórias: ${fields.join(';')}`);
+  if (
+    headers.some((field) => !fields.includes(field)) ||
+    requiredFields.some((field) => !headers.includes(field))
+  )
+    throw new Error(`Colunas obrigatórias: ${requiredFields.join(';')}`);
   const seen = new Set<string>();
   const rows = parsed.data.map((row, i) => {
     if (!['true', 'false'].includes(row.formComplete) || !/^\d+(\.\d{1,2})?$/.test(row.totalAmount))
@@ -59,6 +65,8 @@ export function importBookingsCsv(text: string, current: Dataset): Dataset {
       formComplete: row.formComplete === 'true',
       confirmedAt: row.confirmedAt || null,
       cancellationReason: row.cancellationReason || null,
+      occupancy: row.occupancy || undefined,
+      roomCount: row.roomCount ? Number(row.roomCount) : undefined,
     });
     if (!result.success)
       throw new Error(

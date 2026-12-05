@@ -1,56 +1,56 @@
+import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Compass, MapPin, Route as RouteIcon, Users, Wallet } from 'lucide-react';
 import {
   CartesianGrid,
-  Legend,
+  LabelList,
   Line,
   LineChart,
+  Symbols,
   ResponsiveContainer,
-  Scatter,
-  ScatterChart,
   Tooltip,
   XAxis,
   YAxis,
-  ZAxis,
 } from 'recharts';
 import { useAnalysis } from '../app/context';
 import { PageHeading, GlobalFilters } from '../components/layout';
 import { Badge, DataTable, Empty, Kpi, Panel } from '../components/ui';
-import { monthLabel, number, percent, sum } from '../lib/format';
+import { moneyFormatters, monthLabel, number } from '../lib/format';
 import { exportCsv } from '../lib/csv';
+import { RouteMap } from '../components/route-map';
 import { Management } from '../components/management';
+import { ChartData } from '../components/chart-data';
 
 const routeColors = ['#708fce', '#7F9A80', '#556e92', '#a4b9d0', '#576d60', '#b5bdd0'];
 export default function Routes() {
-  const { view, money, compactMoney } = useAnalysis();
+  const { view, data } = useAnalysis();
+  const { money, compactMoney } = moneyFormatters(data.metadata.currency);
   const [params, setParams] = useSearchParams();
   const selected =
     view.routeStats.find((r) => r.id === params.get('roteiro')) ?? view.routeStats[0];
-  const timeline = view.monthly.slice(-12).map((m) =>
-    Object.assign(
-      { month: m.month },
-      Object.fromEntries(
-        view.routeStats.map((r) => [
-          r.id,
-          sum(
-            view.bookingRows.filter(
-              (b) =>
-                b.routeId === r.id && b.status === 'confirmed' && b.travelDate.startsWith(m.month),
-            ),
-            (b) => b.travelers,
-          ),
-        ]),
+  const timeline = useMemo(() => {
+    const demand = new Map<string, number>();
+    for (const booking of view.bookingRows) {
+      if (booking.status !== 'confirmed') continue;
+      const key = `${booking.routeId}:${booking.travelDate.slice(0, 7)}`;
+      demand.set(key, (demand.get(key) ?? 0) + booking.travelers);
+    }
+    return view.monthly.slice(-12).map(({ month }) => ({
+      month,
+      ...Object.fromEntries(
+        view.routeStats.map((route) => [route.id, demand.get(`${route.id}:${month}`) ?? 0]),
       ),
-    ),
-  );
+    }));
+  }, [view]);
   return (
     <>
       <PageHeading
         eyebrow="UM PORTFÓLIO, DIFERENTES CAMINHOS"
-        title="Roteiros e destinos"
-        description="Compare demanda, rentabilidade e experiência para planejar as próximas saídas."
+        title="Roteiros"
+        description="Compare demanda, saídas e capacidade para planejar as próximas viagens."
       />
       <GlobalFilters />
+      <RouteMap />
       <Management resource="departures" />
       <div className="kpi-grid">
         <Kpi
@@ -110,115 +110,76 @@ export default function Routes() {
               render: (r) => money(r.revenue),
             },
             { key: 'cost', label: 'Custo', value: (r) => r.cost, render: (r) => money(r.cost) },
-            {
-              key: 'margin',
-              label: 'Margem',
-              value: (r) => r.margin,
-              render: (r) => percent(r.margin),
-            },
-            {
-              key: 'occupancy',
-              label: 'Ocupação',
-              value: (r) => r.occupancy,
-              render: (r) => percent(r.occupancy),
-            },
-            {
-              key: 'nps',
-              label: 'NPS (n)',
-              value: (r) => r.nps,
-              render: (r) => `${number(r.nps)} (${r.responses})`,
-            },
           ]}
           onExport={(rows) => exportCsv('t4f-roteiros.csv', rows)}
         />
       </Panel>
-      <div className="two-column">
+      <div>
         <Panel
           title="Demanda por roteiro ao longo do tempo"
           subtitle="Viajantes confirmados · últimos 12 meses históricos"
         >
           <div className="chart">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={timeline} margin={{ top: 15, left: -20, right: 10 }}>
+              <LineChart data={timeline} margin={{ top: 25, left: -20, right: 135 }}>
                 <CartesianGrid stroke="#e9edf2" vertical={false} />
                 <XAxis
                   dataKey="month"
                   tickFormatter={monthLabel}
-                  tick={{ fontSize: 10 }}
+                  tick={{ fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 10 }}
+                  tick={{ fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip labelFormatter={(v) => monthLabel(String(v))} />
-                <Legend wrapperStyle={{ fontSize: 10 }} iconType="plainline" />
                 {view.routeStats.map((r, i) => (
                   <Line
                     key={r.id}
                     dataKey={r.id}
                     name={r.shortName}
                     stroke={routeColors[i % 6]}
-                    dot={false}
+                    strokeDasharray={['', '10 5', '2 5', '12 4 2 4', '6 4', '2 4', '14 7'][i % 7]}
+                    dot={({ cx, cy }) => (
+                      <Symbols
+                        key={`${r.id}-${cx}`}
+                        cx={cx}
+                        cy={cy}
+                        type={(['circle', 'square', 'triangle', 'diamond'] as const)[i % 4]}
+                        size={32}
+                        fill={routeColors[i % 6]}
+                        stroke="#fff"
+                      />
+                    )}
                     strokeWidth={2}
                     isAnimationActive={false}
-                  />
+                  >
+                    <LabelList
+                      dataKey={(point: { month: string }) =>
+                        point.month === timeline.at(-1)?.month ? r.shortName : ''
+                      }
+                      position="right"
+                      fontSize={12}
+                    />
+                  </Line>
                 ))}
               </LineChart>
             </ResponsiveContainer>
           </div>
-        </Panel>
-        <Panel
-          title="Volume e rentabilidade"
-          subtitle="Cada ponto é um roteiro · tamanho proporcional à receita contratada"
-        >
-          <div className="chart">
-            <ResponsiveContainer width="100%" height="100%">
-              <ScatterChart margin={{ top: 18, right: 25, bottom: 20, left: 0 }}>
-                <CartesianGrid stroke="#e9edf2" />
-                <XAxis
-                  type="number"
-                  dataKey="travelers"
-                  name="Viajantes"
-                  tick={{ fontSize: 11 }}
-                  label={{
-                    value: 'Viajantes confirmados',
-                    position: 'insideBottom',
-                    offset: -12,
-                    fontSize: 11,
-                  }}
-                />
-                <YAxis
-                  type="number"
-                  dataKey="margin"
-                  name="Margem (%)"
-                  tickFormatter={(v) => `${number(v)}%`}
-                  tick={{ fontSize: 11 }}
-                />
-                <ZAxis type="number" dataKey="revenue" range={[80, 500]} name="Receita" />
-                <Tooltip
-                  content={({ active, payload }) =>
-                    active && payload?.[0] ? (
-                      <div className="custom-tooltip">
-                        <strong>{payload[0].payload.shortName}</strong>
-                        <p>{payload[0].payload.travelers} viajantes</p>
-                        <p>Margem: {percent(payload[0].payload.margin)}</p>
-                        <p>{money(payload[0].payload.revenue)}</p>
-                      </div>
-                    ) : null
-                  }
-                />
-                <Scatter
-                  data={view.routeStats.filter((r) => r.margin !== null)}
-                  fill="#8FA6DE"
-                  isAnimationActive={false}
-                />
-              </ScatterChart>
-            </ResponsiveContainer>
-          </div>
+          <ChartData
+            title="Viajantes por roteiro e mês"
+            columns={['Mês', ...view.routeStats.map((route) => route.shortName)]}
+            rows={timeline.map((point) => [
+              monthLabel(point.month),
+              ...view.routeStats.map((route) =>
+                number((point as Record<string, string | number>)[route.id] as number),
+              ),
+            ])}
+          />
         </Panel>
       </div>
       <Panel
@@ -247,11 +208,10 @@ export default function Routes() {
               <div>
                 <h3>{selected.name}</h3>
                 <p>
-                  {selected.country} ·{' '}
-                  {selected.days === null ? 'Duração não informada' : `${selected.days} dias`} ·{' '}
-                  {selected.modality}
-                  {selected.distanceKm !== null && selected.distanceKm > 0
-                    ? ` · ${selected.distanceKm} km de referência`
+                  {selected.country} · {selected.days ?? 'Duração pendente'}
+                  {selected.days ? ' dias' : ''} · {selected.modality}
+                  {(selected.distanceKm ?? 0) > 0
+                    ? ` · ${selected.distanceKm} km ilustrativos`
                     : ''}
                 </p>
               </div>
@@ -259,15 +219,12 @@ export default function Routes() {
             </div>
             <ol className="route-stages">
               {selected.stages.map((stage, i) => (
-                <li key={`${selected.id}-${i}`}>
+                <li key={stage}>
                   <span>{i + 1}</span>
                   <strong>{stage}</strong>
                 </li>
               ))}
             </ol>
-            {!selected.stages.length && (
-              <p className="panel-note">Etapas ainda não informadas para este roteiro.</p>
-            )}
             <div className="detail-metrics">
               <span>
                 Receita <strong>{money(selected.revenue)}</strong>
@@ -276,19 +233,13 @@ export default function Routes() {
                 Custo <strong>{money(selected.cost)}</strong>
               </span>
               <span>
-                Margem <strong>{percent(selected.margin)}</strong>
-              </span>
-              <span>
                 Cancelamentos <strong>{selected.cancellations}</strong>
-              </span>
-              <span>
-                Satisfação atendimento <strong>{number(selected.satisfaction)} / 10</strong>
               </span>
             </div>
             <div className="composition-row">
               {['Premium', 'Conforto', 'Alternativa'].map((c) => (
                 <div key={c}>
-                  <strong>{c}</strong>
+                  <strong>{c === 'Alternativa' ? 'Economica' : c}</strong>
                   <span>
                     {
                       view.bookingRows.filter((b) => b.routeId === selected.id && b.category === c)

@@ -4,7 +4,7 @@ import { useAnalysis } from '../app/context';
 import { PageHeading, GlobalFilters } from '../components/layout';
 import { Badge, DataTable, Kpi, Panel, Progress } from '../components/ui';
 import { SimpleBarChart } from '../components/charts';
-import { dateLabel, number, percent } from '../lib/format';
+import { moneyFormatters, dateLabel, number, percent } from '../lib/format';
 import { conversionRate } from '../lib/analytics/metrics';
 import { exportCsv, importBookingsCsv } from '../lib/csv';
 import { Management } from '../components/management';
@@ -15,8 +15,6 @@ const statusLabels = { confirmed: 'Confirmada', pending: 'Pendente', cancelled: 
 export default function Reservations() {
   const {
     data,
-    money,
-    compactMoney,
     view,
     replaceData,
     restoreData,
@@ -27,6 +25,7 @@ export default function Reservations() {
     commitImport,
     saving,
   } = useAnalysis();
+  const { money, compactMoney } = moneyFormatters(data.metadata.currency);
   const [batch, setBatch] = useState<ImportValidation | null>(null);
   const [status, setStatus] = useState('all');
   const [notice, setNotice] = useState('');
@@ -365,7 +364,7 @@ export default function Reservations() {
             : 'O arquivo é enviado somente à API configurada, após autenticação administrativa. Validação e confirmação são etapas separadas.'}
         </p>
         <p className="panel-note">
-          Separador ; · viajantes separados por | · datas ISO · booleanos true/false · valor em {data.metadata.currency}{' '}
+          Separador ; · viajantes separados por | · datas ISO · booleanos true/false · valor em EUR
           com ponto decimal. A exportação da tabela é analítica; o botão acima gera o formato exato
           para reimportação.
         </p>

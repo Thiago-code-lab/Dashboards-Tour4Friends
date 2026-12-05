@@ -1,19 +1,23 @@
 import { readFile } from 'node:fs/promises';
 import { validateDataset } from '../src/lib/validation/dataset';
-import { analyze, DEFAULT_FILTERS, DEFAULT_THRESHOLDS } from '../src/lib/analytics/metrics';
-import { deriveAlerts } from '../src/lib/analytics/alerts';
-import { forecastDemand } from '../src/lib/forecasting/models';
+import { analyze, DEFAULT_FILTERS } from '../src/lib/analytics/metrics';
+import { forecastDataset } from '../src/lib/forecasting/dataset';
 
-const raw: unknown = JSON.parse(
-  await readFile(new URL('../public/data/demo.json', import.meta.url), 'utf-8'),
-);
-const data = validateDataset(raw);
-const view = analyze(data, DEFAULT_FILTERS);
-const forecast = forecastDemand(view.monthly, 6);
-process.stdout.write(
-  JSON.stringify(
-    {
+const results = await Promise.all(
+  ['relational-2027.json', 'demo.json'].map(async (file) => {
+    const data = validateDataset(
+      JSON.parse(await readFile(new URL(`../public/data/${file}`, import.meta.url), 'utf8')),
+    );
+    const filters =
+      file === 'relational-2027.json'
+        ? { ...DEFAULT_FILTERS, start: '2027-01-01', end: '2027-12-31' }
+        : DEFAULT_FILTERS;
+    const view = analyze(data, filters);
+    const forecast = forecastDataset(data, filters);
+    return {
+      file,
       valid: true,
+      currency: data.metadata.currency,
       entities: Object.fromEntries(
         Object.entries(data)
           .filter(([, value]) => Array.isArray(value))
@@ -21,23 +25,12 @@ process.stdout.write(
       ),
       kpis: {
         confirmed: view.confirmed.length,
-        travelers: view.travelers,
         served: view.servedTravelers,
-        realizedRevenue: view.realizedRevenue,
-        contractedRevenue: view.totalRevenue,
-        nps: view.nps,
+        departures: view.departures.length,
         occupancy: view.occupancy,
       },
-      alerts: deriveAlerts(data, DEFAULT_FILTERS, DEFAULT_THRESHOLDS).length,
-      forecast: {
-        selected: forecast.selected,
-        metrics: forecast.metrics,
-        predictions: forecast.predictions,
-        trainEnd: forecast.trainEnd,
-        testStart: forecast.testStart,
-      },
-    },
-    null,
-    2,
-  ) + '\n',
+      forecast: { selected: forecast.selected, sample: forecast.sample, reason: forecast.reason },
+    };
+  }),
 );
+process.stdout.write(JSON.stringify(results, null, 2) + '\n');

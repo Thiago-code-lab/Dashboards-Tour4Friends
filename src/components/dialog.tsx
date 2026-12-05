@@ -35,7 +35,7 @@ export function Dialog({
     >
       <div className="dialog-heading">
         <div>
-          <p className="eyebrow">LABORATÓRIO · POSTGRESQL</p>
+          <p className="eyebrow">TOUR4FRIENDS · BASE RELACIONAL 2027</p>
           <h2>{title}</h2>
         </div>
         <button

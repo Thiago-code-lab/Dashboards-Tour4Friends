@@ -71,7 +71,7 @@ function fieldsFor(resource: ResourceName, data: Dataset, creating: boolean): Fi
           { value: 'cancelled', label: 'Cancelada' },
         ],
       },
-      { key: 'totalAmount', label: 'Valor total (BRL)', kind: 'number', required: true },
+      { key: 'totalAmount', label: 'Valor total (EUR)', kind: 'number', required: true },
       { key: 'formComplete', label: 'Ficha pré-viagem completa', kind: 'checkbox' },
       { key: 'cancellationReason', label: 'Motivo do cancelamento', kind: 'text' },
     ];
@@ -126,8 +126,8 @@ function fieldsFor(resource: ResourceName, data: Dataset, creating: boolean): Fi
         ]
       : []),
     { key: 'category', label: 'Categoria do custo', kind: 'text', required: true },
-    { key: 'budget', label: 'Orçamento (BRL)', kind: 'number', required: true },
-    { key: 'amount', label: 'Custo (BRL)', kind: 'number', required: true },
+    { key: 'budget', label: 'Orçamento (EUR)', kind: 'number', required: true },
+    { key: 'amount', label: 'Custo (EUR)', kind: 'number', required: true },
     {
       key: 'status',
       label: 'Status financeiro',

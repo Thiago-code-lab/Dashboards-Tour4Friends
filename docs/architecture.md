@@ -1,3 +1,15 @@
+# Arquitetura atual - ajustes PI V
+
+O frontend carrega uma vez `relational-2027.json`, valida com Zod e compartilha agregações memoizadas. Cinco painéis e o gerador de orçamento usam carregamento de páginas sob demanda. O mapa é compartilhado; Leaflet e o gerador PDF são carregados quando necessários.
+
+O plano de hospedagem deriva cidade e categoria do parceiro e restringe as recomendações aos vínculos do roteiro. A planilha de capacidade estrutural fica separada do inventário por data. Pessoas, quartos e vagas-noite não são intercambiáveis. Os identificadores e a camada de integração preservam o contrato das fontes relacionais.
+
+A interface oferece exportação CSV gerencial, CSV técnico reimportável e PDF preliminar de orçamento. As preferências de acessibilidade são armazenadas localmente; o menu é renderizado fora do wrapper filtrado. O preenchimento do orçamento usa reservas/leads até que as respostas originais do formulário sejam fornecidas.
+
+O laboratório FastAPI/PostgreSQL abaixo preserva o histórico de arquitetura. Seus contratos internos de alertas e avaliações não criam páginas nem controles na navegação atual. A API precisa fornecer o snapshot relacional em EUR para ser aceita pelo frontend.
+
+## Histórico do laboratório
+
 # Arquitetura · demonstração e laboratório
 
 ```mermaid

@@ -1,0 +1,1857 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Insumo documental para Codex — NÃO são dados operacionais verificados de hotéis.",
+  "commercialSource": {
+    "filename": "Valores_Roteiros_Autoguiados_2027.pdf",
+    "sourceDate": "2026-11-10",
+    "sourcePage": 1,
+    "seasonMonths": [
+      5,
+      6,
+      9,
+      10
+    ],
+    "currency": "EUR",
+    "modality": "caminhada autoguiada",
+    "pricesArePerPerson": true,
+    "lisboaWalkingPriceStatus": "não informado",
+    "economicoPriceStatus": "não informado"
+  },
+  "commercial": [
+    {
+      "routeId": "sarria",
+      "label": "SARRIA",
+      "stages": 5,
+      "days": 10,
+      "distanceKm": 118,
+      "superiorIndividualEUR": 1980,
+      "superiorDoubleEUR": 1450,
+      "standardIndividualEUR": 1530,
+      "standardDoubleEUR": 1100
+    },
+    {
+      "routeId": "astorga",
+      "label": "ASTORGA",
+      "stages": 12,
+      "days": 17,
+      "distanceKm": 263,
+      "superiorIndividualEUR": 3290,
+      "superiorDoubleEUR": 2390,
+      "standardIndividualEUR": 2440,
+      "standardDoubleEUR": 1780
+    },
+    {
+      "routeId": "sjpp",
+      "label": "SAINT JEAN PIED PORT",
+      "stages": 32,
+      "days": 39,
+      "distanceKm": 785,
+      "superiorIndividualEUR": 7400,
+      "superiorDoubleEUR": 5400,
+      "standardIndividualEUR": 5410,
+      "standardDoubleEUR": 3980
+    },
+    {
+      "routeId": "tui-valenca",
+      "label": "VALENÇA | TUÍ | BAIONA",
+      "stages": 6,
+      "days": 11,
+      "distanceKm": 122,
+      "superiorIndividualEUR": 2070,
+      "superiorDoubleEUR": 1510,
+      "standardIndividualEUR": 1580,
+      "standardDoubleEUR": 1140
+    },
+    {
+      "routeId": "porto-central",
+      "label": "PORTO - CENTRAL",
+      "stages": 12,
+      "days": 17,
+      "distanceKm": 250,
+      "superiorIndividualEUR": 3130,
+      "superiorDoubleEUR": 2250,
+      "standardIndividualEUR": 2280,
+      "standardDoubleEUR": 1640
+    },
+    {
+      "routeId": "porto-costa",
+      "label": "PORTO - COSTA",
+      "stages": 12,
+      "days": 17,
+      "distanceKm": 270,
+      "superiorIndividualEUR": 3250,
+      "superiorDoubleEUR": 2340,
+      "standardIndividualEUR": 2390,
+      "standardDoubleEUR": 1730
+    }
+  ],
+  "sourceSpreadsheetRoutes": {
+    "sjpp": {
+      "way": "Caminho Francês",
+      "source": "Caminho_Frances_Etapas_SJPP_Hoteis.xlsx",
+      "sha256": "e1f9f0dcb7a9d3dd216233a7494cf3a644618336181eb062bf82829d66a9d0dd",
+      "worksheetName": "Caminho Francês - SJPP",
+      "stages": [
+        {
+          "sequence": 1,
+          "sourceRow": 2,
+          "startCityOriginal": "SJPP",
+          "endCityOriginal": "Roncesvalles",
+          "distanceKm": 24.2,
+          "altimetryOriginal": "+ 1250 m",
+          "difficultyOriginal": "Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Roncesvalles",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "La Posada de Roncesvalles",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Albergue de Roncesvalles (Quarto Privativo)",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "sourceRow": 3,
+          "startCityOriginal": "Roncesvalles",
+          "endCityOriginal": "Zubiri",
+          "distanceKm": 21.4,
+          "altimetryOriginal": "+ 150 m",
+          "difficultyOriginal": "Média/Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hostal Txantxorena",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Pensión Zubiri",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal El Palo de Avellano",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "sourceRow": 4,
+          "startCityOriginal": "Zubiri",
+          "endCityOriginal": "Pamplona",
+          "distanceKm": 20.4,
+          "altimetryOriginal": "+ 250 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Gran Hotel La Perla",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Tres Reyes",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Eslava",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 4,
+          "sourceRow": 5,
+          "startCityOriginal": "Pamplona",
+          "endCityOriginal": "Puente La Reina",
+          "distanceKm": 23.9,
+          "altimetryOriginal": "+ 350 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel El Cerco",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Jakue",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal Rural Bidean",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 5,
+          "sourceRow": 6,
+          "startCityOriginal": "Puente La Reina",
+          "endCityOriginal": "Estella",
+          "distanceKm": 21.6,
+          "altimetryOriginal": "+ 400 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Tximista Hotel",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hospedería Chapitel",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Buen Camino",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 6,
+          "sourceRow": 7,
+          "startCityOriginal": "Estella",
+          "endCityOriginal": "Los Arcos",
+          "distanceKm": 21.3,
+          "altimetryOriginal": "+ 300 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Monaco",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal Suaces",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Los Arcos",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 7,
+          "sourceRow": 8,
+          "startCityOriginal": "Los Arcos",
+          "endCityOriginal": "Logroño",
+          "distanceKm": 27.6,
+          "altimetryOriginal": "+ 200 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Calle Mayor",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Eurostars Fuerte Ruavieja",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal La Numantina",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 8,
+          "sourceRow": 9,
+          "startCityOriginal": "Logroño",
+          "endCityOriginal": "Nájera",
+          "distanceKm": 29.0,
+          "altimetryOriginal": "+ 300 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Duques de Nájera",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal Hispano",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión San Lorenzo",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 9,
+          "sourceRow": 10,
+          "startCityOriginal": "Nájera",
+          "endCityOriginal": "Santo Domingo de la Calzada",
+          "distanceKm": 20.7,
+          "altimetryOriginal": "+ 250 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Parador de Santo Domingo",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hospedería Cisterciense",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal Rey Pedro I",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 10,
+          "sourceRow": 11,
+          "startCityOriginal": "Santo Domingo de la Calzada",
+          "endCityOriginal": "Belorado",
+          "distanceKm": 22.0,
+          "altimetryOriginal": "+ 200 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Ailanes",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal Verdeancho",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Toñi",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 11,
+          "sourceRow": 12,
+          "startCityOriginal": "Belorado",
+          "endCityOriginal": "San Juan de Ortega",
+          "distanceKm": 23.9,
+          "altimetryOriginal": "+ 400 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Rural La Henera",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa Rural La Pedraja",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal San Juan",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 12,
+          "sourceRow": 13,
+          "startCityOriginal": "San Juan de Ortega",
+          "endCityOriginal": "Burgos",
+          "distanceKm": 25.8,
+          "altimetryOriginal": "+ 150 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Landa Palace",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "NH Collection Palacio de Burgos",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Crisol Mesón del Cid",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 13,
+          "sourceRow": 14,
+          "startCityOriginal": "Burgos",
+          "endCityOriginal": "Hornillos del Camino",
+          "distanceKm": 20.3,
+          "altimetryOriginal": "+ 150 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Rural La Casa de las Almas",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa Rural De Paso",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal El Molino",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 14,
+          "sourceRow": 15,
+          "startCityOriginal": "Hornillos del Camino",
+          "endCityOriginal": "Castrojeriz",
+          "distanceKm": 19.9,
+          "altimetryOriginal": "+ 200 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Quinta San Francisco",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Emebed Posada",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal El Manzano",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 15,
+          "sourceRow": 16,
+          "startCityOriginal": "Castrojeriz",
+          "endCityOriginal": "Frómista",
+          "distanceKm": 24.7,
+          "altimetryOriginal": "+ 100 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel San Martín",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal Los Palmeros",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Marisa",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 16,
+          "sourceRow": 17,
+          "startCityOriginal": "Frómista",
+          "endCityOriginal": "Carrión de los Condes",
+          "distanceKm": 18.8,
+          "altimetryOriginal": "+ 50 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Monasterio de San Zoilo",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Real Monasterio",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal La Corte",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 17,
+          "sourceRow": 18,
+          "startCityOriginal": "Carrión de los Condes",
+          "endCityOriginal": "Terradillos de los Templarios",
+          "distanceKm": 26.3,
+          "altimetryOriginal": "+ 100 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hostal Los Templarios",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa Rural Moratinos",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Cabañas",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 18,
+          "sourceRow": 19,
+          "startCityOriginal": "Terradillos de los Templarios",
+          "endCityOriginal": "Bercianos del Real Camino",
+          "distanceKm": 23.2,
+          "altimetryOriginal": "+ 50 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Rural El Peregrino",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal Rivero",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Bercianos",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 19,
+          "sourceRow": 20,
+          "startCityOriginal": "Bercianos del Real Camino",
+          "endCityOriginal": "Mansilla de las Mulas",
+          "distanceKm": 26.3,
+          "altimetryOriginal": "+ 100 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hostal San Martín",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Pensión Astur",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Casa Rural Mansilla",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 20,
+          "sourceRow": 21,
+          "startCityOriginal": "Mansilla de las Mulas",
+          "endCityOriginal": "León",
+          "distanceKm": 30.5,
+          "altimetryOriginal": "+ 150 m",
+          "difficultyOriginal": "Média (Distância)",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Parador de San Marcos",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "NH Collection León Plaza",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel París",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 21,
+          "sourceRow": 22,
+          "startCityOriginal": "León",
+          "endCityOriginal": "San Martín del Camino",
+          "distanceKm": 24.6,
+          "altimetryOriginal": "+ 100 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hostal San Martín",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Pensión Camino de Santiago",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Albergue La Huella (Quarto)",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 22,
+          "sourceRow": 23,
+          "startCityOriginal": "San Martín del Camino",
+          "endCityOriginal": "Astorga",
+          "distanceKm": 23.7,
+          "altimetryOriginal": "+ 200 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Spa Ciudad de Astorga",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Astur Plaza",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal Coruña",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 23,
+          "sourceRow": 24,
+          "startCityOriginal": "Astorga",
+          "endCityOriginal": "Foncebadón",
+          "distanceKm": 25.8,
+          "altimetryOriginal": "+ 600 m",
+          "difficultyOriginal": "Média/Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "El Convento de Foncebadón",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal El Trasgu",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión El Caminante",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 24,
+          "sourceRow": 25,
+          "startCityOriginal": "Foncebadón",
+          "endCityOriginal": "Molinaseca",
+          "distanceKm": 19.1,
+          "altimetryOriginal": "- 800 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Rural De Floriana",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal El Horno",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Casa San Nicolás",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 25,
+          "sourceRow": 26,
+          "startCityOriginal": "Molinaseca",
+          "endCityOriginal": "Cacabelos",
+          "distanceKm": 25.2,
+          "altimetryOriginal": "+ 150 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Moncloa de San Lázaro",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal Santa María",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión El Apóstol",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 26,
+          "sourceRow": 27,
+          "startCityOriginal": "Cacabelos",
+          "endCityOriginal": "Vega de Valcarce",
+          "distanceKm": 23.0,
+          "altimetryOriginal": "+ 250 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Las Doñas",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal El Recanto",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Fernández",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 27,
+          "sourceRow": 28,
+          "startCityOriginal": "Vega de Valcarce",
+          "endCityOriginal": "O Cebreiro",
+          "distanceKm": 11.5,
+          "altimetryOriginal": "+ 700 m",
+          "difficultyOriginal": "Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel O Cebreiro",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa Rural Navarro",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal San Giraldo",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 28,
+          "sourceRow": 29,
+          "startCityOriginal": "O Cebreiro",
+          "endCityOriginal": "Triacastela",
+          "distanceKm": 20.8,
+          "altimetryOriginal": "- 600 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Complexo Xacobeo",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal Vilasuso",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Lemos",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 29,
+          "sourceRow": 30,
+          "startCityOriginal": "Triacastela",
+          "endCityOriginal": "Sarria",
+          "distanceKm": 17.8,
+          "altimetryOriginal": "+ 200 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Alfonso IX",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "DP Cristal",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal Escalinata",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 30,
+          "sourceRow": 31,
+          "startCityOriginal": "Sarria",
+          "endCityOriginal": "Portomarín",
+          "distanceKm": 22.2,
+          "altimetryOriginal": "+ 400 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Pousada de Portomarín",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Vistalegre",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Mar",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 31,
+          "sourceRow": 32,
+          "startCityOriginal": "Portomarín",
+          "endCityOriginal": "Palas de Rei",
+          "distanceKm": 24.8,
+          "altimetryOriginal": "+ 350 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Balneario Oca",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Complejo La Cabaña",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal Ponterroxán",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 32,
+          "sourceRow": 33,
+          "startCityOriginal": "Palas de Rei",
+          "endCityOriginal": "Arzúa",
+          "distanceKm": 28.7,
+          "altimetryOriginal": "+ 300 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Suiza",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Pazo de Brandeso",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Domínguez",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 33,
+          "sourceRow": 34,
+          "startCityOriginal": "Arzúa",
+          "endCityOriginal": "O Pedrouzo",
+          "distanceKm": 19.3,
+          "altimetryOriginal": "+ 150 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel O Pino",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hostal O Carlos",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pensión Rosende",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 34,
+          "sourceRow": 35,
+          "startCityOriginal": "O Pedrouzo",
+          "endCityOriginal": "Santiago de Compostela",
+          "distanceKm": 19.4,
+          "altimetryOriginal": "+ 200 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Superior (Ótima/Premium)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Parador de Santiago",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Standard (Boa/Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "NH Collection Santiago",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Econômico (Alternativa/Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hospedería San Martín",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        }
+      ],
+      "declaredSourceStatus": "planilha fornecida pelo grupo; não comprova disponibilidade nem parceria",
+      "doNotInferPackageLength": true
+    },
+    "lisboa": {
+      "way": "Caminho Português",
+      "source": "caminho portugues etapas desde Lisboa e exemplo de hoteis (1).xlsx",
+      "sha256": "7c5be59c6051d43d87a33fbc030c1f278297abbf15e027e24181fd59e62b7129",
+      "worksheetName": "fazer uma tabela com os pontos ",
+      "stages": [
+        {
+          "sequence": 1,
+          "sourceRow": 2,
+          "startCityOriginal": "Lisboa",
+          "endCityOriginal": "Vila Franca de Xira",
+          "distanceKm": 34.2,
+          "altimetryOriginal": "+ 180 m",
+          "difficultyOriginal": "Alta (pela distância)",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Lezíria Parque Hotel",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Suites & Apartments DP",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "VFX Guest House",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "sourceRow": 3,
+          "startCityOriginal": "Vila Franca de Xira",
+          "endCityOriginal": "Azambuja",
+          "distanceKm": 20.0,
+          "altimetryOriginal": "+ 50 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Flor de Primavera",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Azambuja Guesthouse",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Guesthouse 104",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "sourceRow": 4,
+          "startCityOriginal": "Azambuja",
+          "endCityOriginal": "Santarém",
+          "distanceKm": 33.0,
+          "altimetryOriginal": "+ 320 m",
+          "difficultyOriginal": "Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Santarém Hotel",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "N1 Hostel Apartments & Suites (Quartos Privativos)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel Ubaldo",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 4,
+          "sourceRow": 5,
+          "startCityOriginal": "Santarém",
+          "endCityOriginal": "Golegã",
+          "distanceKm": 30.5,
+          "altimetryOriginal": "+ 120 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Lusitano",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa dos Encantos",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Golegã Inn",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 5,
+          "sourceRow": 6,
+          "startCityOriginal": "Golegã",
+          "endCityOriginal": "Tomar",
+          "distanceKm": 31.3,
+          "altimetryOriginal": "+ 380 m",
+          "difficultyOriginal": "Média/Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel dos Templários",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Thomar Boutique Hotel",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel República",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 6,
+          "sourceRow": 7,
+          "startCityOriginal": "Tomar",
+          "endCityOriginal": "Alvaiázere",
+          "distanceKm": 31.7,
+          "altimetryOriginal": "+ 650 m",
+          "difficultyOriginal": "Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Santo António",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa da Eira",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "O Brás",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 7,
+          "sourceRow": 8,
+          "startCityOriginal": "Alvaiázere",
+          "endCityOriginal": "Alvorge",
+          "distanceKm": 22.7,
+          "altimetryOriginal": "+ 450 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "O Cantinho do Alvorge",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa de Peregrinos São José (Suítes)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Alojamento Local O Brás (Alvaiázere/arredores)",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 8,
+          "sourceRow": 9,
+          "startCityOriginal": "Alvorge",
+          "endCityOriginal": "Cernache (ou Condeixa)",
+          "distanceKm": 26.1,
+          "altimetryOriginal": "+ 350 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Conimbriga Hotel do Paço (Condeixa)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel de Condeixa",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Casa da Fonte",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 9,
+          "sourceRow": 10,
+          "startCityOriginal": "Cernache",
+          "endCityOriginal": "Coimbra",
+          "distanceKm": 11.3,
+          "altimetryOriginal": "+ 220 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Quinta das Lágrimas",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Sapientia",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel Oslo",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 10,
+          "sourceRow": 11,
+          "startCityOriginal": "Coimbra",
+          "endCityOriginal": "Sernadelo / Mealhada",
+          "distanceKm": 24.8,
+          "altimetryOriginal": "+ 280 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Grande Hotel de Luso (Luso/Mealhada)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Vila dos Trevos",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Residencial O Pote",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 11,
+          "sourceRow": 12,
+          "startCityOriginal": "Sernadelo",
+          "endCityOriginal": "Águeda",
+          "distanceKm": 23.5,
+          "altimetryOriginal": "+ 320 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Conde de Águeda",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "XPT Águeda",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Águeda Hostel & Friends (Suítes Privativas)",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 12,
+          "sourceRow": 13,
+          "startCityOriginal": "Águeda",
+          "endCityOriginal": "Albergaria-a-Velha",
+          "distanceKm": 15.8,
+          "altimetryOriginal": "+ 350 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Estalagem dos Padres",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel de Albergaria",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Alameda Guest House",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 13,
+          "sourceRow": 14,
+          "startCityOriginal": "Albergaria",
+          "endCityOriginal": "São João da Madeira",
+          "distanceKm": 28.8,
+          "altimetryOriginal": "+ 550 m",
+          "difficultyOriginal": "Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Golden Tulip S. João da Madeira",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel A.S. São João da Madeira",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Central Suites",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 14,
+          "sourceRow": 15,
+          "startCityOriginal": "São João da Madeira",
+          "endCityOriginal": "Grijó",
+          "distanceKm": 19.0,
+          "altimetryOriginal": "+ 310 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Colégio de Grijó",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Paredes Hotel Design (arredores)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostel Criativo de Grijó (Quartos Privativos)",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 15,
+          "sourceRow": 16,
+          "startCityOriginal": "Grijó",
+          "endCityOriginal": "Porto",
+          "distanceKm": 15.1,
+          "altimetryOriginal": "+ 180 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "The Yeatman (Gaia)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Torel Avantgarde (Porto)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Pestana Vintage Porto",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 16,
+          "sourceRow": 17,
+          "startCityOriginal": "Porto",
+          "endCityOriginal": "Vilarinho",
+          "distanceKm": 26.5,
+          "altimetryOriginal": "+ 380 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Solar das Freiras (Vairão)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa da Pousada",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Villa d'Arcos (arredores)",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 17,
+          "sourceRow": 18,
+          "startCityOriginal": "Vilarinho",
+          "endCityOriginal": "Barcelos",
+          "distanceKm": 27.3,
+          "altimetryOriginal": "+ 350 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Art'otel Barcelos",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Bagoeira",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Flag Hotel Barcelos",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 18,
+          "sourceRow": 19,
+          "startCityOriginal": "Barcelos",
+          "endCityOriginal": "Ponte de Lima",
+          "distanceKm": 34.5,
+          "altimetryOriginal": "+ 550 m",
+          "difficultyOriginal": "Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Carmo's Boutique Hotel",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "InLima Hotel & Spa",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel Império do Norte",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 19,
+          "sourceRow": 20,
+          "startCityOriginal": "Ponte de Lima",
+          "endCityOriginal": "Rubiães",
+          "distanceKm": 17.4,
+          "altimetryOriginal": "+ 680 m",
+          "difficultyOriginal": "Alta (Serra da Labruja)",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Quinta das Leiras",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Casa de Rubiães",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Ninho do Peregrino (Suítes)",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 20,
+          "sourceRow": 21,
+          "startCityOriginal": "Rubiães",
+          "endCityOriginal": "Tui (Espanha)",
+          "distanceKm": 19.1,
+          "altimetryOriginal": "+ 300 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Parador de Tui",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "A Torre do Xudeu",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel Alfonso I",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 21,
+          "sourceRow": 22,
+          "startCityOriginal": "Tui",
+          "endCityOriginal": "O Porriño",
+          "distanceKm": 18.7,
+          "altimetryOriginal": "+ 210 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Hotel Parque",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Valinaza",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hostal Louro",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 22,
+          "sourceRow": 23,
+          "startCityOriginal": "O Porriño",
+          "endCityOriginal": "Redondela",
+          "distanceKm": 15.2,
+          "altimetryOriginal": "+ 260 m",
+          "difficultyOriginal": "Baixa",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "A Casa da Herba (Suítes)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Antigüa Hospedería",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Albergue A Conserveira (Quartos Privativos)",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 23,
+          "sourceRow": 24,
+          "startCityOriginal": "Redondela",
+          "endCityOriginal": "Pontevedra",
+          "distanceKm": 18.2,
+          "altimetryOriginal": "+ 420 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Parador de Pontevedra",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Rias Bajas",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel Virgen del Camino",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 24,
+          "sourceRow": 25,
+          "startCityOriginal": "Pontevedra",
+          "endCityOriginal": "Caldas de Reis",
+          "distanceKm": 23.0,
+          "altimetryOriginal": "+ 350 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Torre do Río",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Balneario Acuña",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel O Cruceiro",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 25,
+          "sourceRow": 26,
+          "startCityOriginal": "Caldas de Reis",
+          "endCityOriginal": "Padrón",
+          "distanceKm": 18.5,
+          "altimetryOriginal": "+ 380 m",
+          "difficultyOriginal": "Média",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Os Lambráns (arredores)",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "Hotel Rosalía",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "A Casa da Meiga",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        },
+        {
+          "sequence": 26,
+          "sourceRow": 27,
+          "startCityOriginal": "Padrón",
+          "endCityOriginal": "Santiago de Compostela",
+          "distanceKm": 25.2,
+          "altimetryOriginal": "+ 580 m",
+          "difficultyOriginal": "Alta",
+          "suggestedAccommodations": [
+            {
+              "sourceCategory": "1. Sugestão Ótima (Premium/Boutique)",
+              "proposedCommercialCategory": "Superior",
+              "name": "Parador Hostal dos Reis Católicos",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "2. Sugestão Boa (Conforto)",
+              "proposedCommercialCategory": "Standard",
+              "name": "A Quinta da Auga",
+              "verificationStatus": "não verificado"
+            },
+            {
+              "sourceCategory": "3. Sugestão Boa/Alternativa (Suíte)",
+              "proposedCommercialCategory": "Econômico",
+              "name": "Hotel Compostela",
+              "verificationStatus": "não verificado"
+            }
+          ]
+        }
+      ],
+      "declaredSourceStatus": "planilha fornecida pelo grupo; não comprova disponibilidade nem parceria",
+      "doNotInferPackageLength": true
+    }
+  },
+  "cautions": [
+    "Nomes dos hotéis são sugestões contidas nas planilhas, não parceiros confirmados.",
+    "A terceira coluna de hospedagem é 'Alternativa/Suíte' na origem; Econômico é correspondência proposta e exige revisão do grupo.",
+    "As etapas das planilhas são trajetos de referência; não igualar à duração ou à quilometragem dos pacotes comerciais ou dos quatro PDFs operacionais.",
+    "As planilhas não têm datas de emissão verificadas. Não usar 2026-11-14 como data de emissão documental.",
+    "Não inferir preço, vagas, disponibilidade, contato ou coordenadas dos hotéis."
+  ]
+}

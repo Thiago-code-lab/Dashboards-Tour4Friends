@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { commercialRoutes } from '../src/lib/commercial/catalog';
 import { operationalItineraries } from '../src/lib/commercial/operational-data';
+import { commercialItineraryReference } from '../src/lib/commercial/commercial-itineraries';
 import {
   compareItineraries,
   documentedItinerarySchema,
@@ -54,7 +55,11 @@ describe('percursos operacionais documentais', () => {
     });
     expect(route.declaredDurationDays).toBe(days);
     expect(route.declaredDistanceKm).toBe(km);
-    expect(compareItineraries(route).filter((issue) => issue.kind === 'divergence')).toEqual([]);
+    expect(
+      compareItineraries(route, commercialItineraryReference).filter(
+        (issue) => issue.kind === 'divergence',
+      ),
+    ).toEqual([]);
   });
   it.each(documents.map((route) => [route.routeId, route] as const))(
     'preserva ordem, etapas e referência de %s',
@@ -136,8 +141,12 @@ describe('percursos operacionais documentais', () => {
       days: sarria.days.map((day) => (day.day === 3 ? { ...day, distanceKm: null } : day)),
     };
     expect(summarizeItinerary(incomplete).walkingKm).toBeNull();
-    expect(compareItineraries(sarria)).toHaveLength(3);
-    expect(compareItineraries(sarria).every((issue) => issue.kind === 'pending')).toBe(true);
+    expect(compareItineraries(sarria, commercialItineraryReference)).toHaveLength(3);
+    expect(
+      compareItineraries(sarria, commercialItineraryReference).every(
+        (issue) => issue.kind === 'pending',
+      ),
+    ).toBe(true);
   });
   it('registra diferenças de duração, etapas e distância sem modificar as fontes', () => {
     const original = JSON.stringify(sarria);

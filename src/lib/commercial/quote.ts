@@ -50,10 +50,11 @@ export function calculateQuote(
   selection: unknown,
   costs: readonly ManualLodgingCost[],
   costsComplete: boolean,
+  unitPrice?: number | null,
 ): PreliminaryQuote {
   const parsed = quoteSelectionSchema.safeParse(selection);
   const issues: string[] = [];
-  const unit = parsed.success
+  const unit = unitPrice !== undefined ? unitPrice : parsed.success
     ? documentedPrice(
         parsed.data.routeId,
         parsed.data.category,

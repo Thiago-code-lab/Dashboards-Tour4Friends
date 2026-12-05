@@ -6,18 +6,7 @@ import { gzipSync } from 'node:zlib';
 const phase = process.env.QA_PHASE ?? 'final';
 const directory = `artifacts/qa-${phase}`;
 mkdirSync(directory, { recursive: true });
-const routes = [
-  '',
-  'demanda',
-  'reservas',
-  'roteiros',
-  'hospedagens',
-  'operacoes',
-  'experiencia',
-  'financeiro',
-  'relatorios',
-  'metodologia',
-];
+const routes = ['', 'demanda', 'reservas', 'roteiros', 'hospedagens', 'catalogo'];
 const sizes = [
   [1440, 900],
   [1280, 800],
@@ -66,7 +55,7 @@ try {
         path: `${directory}/${route || 'overview'}-${width}.png`,
         fullPage: true,
       });
-      if (width === 1440 && ['', 'reservas', 'hospedagens', 'operacoes'].includes(route)) {
+      if (width === 1440 && ['', 'reservas', 'hospedagens'].includes(route)) {
         await page.screenshot({ path: `${directory}/${route || 'overview'}-viewport.png` });
         await page
           .locator('.kpi-grid')
@@ -117,7 +106,7 @@ try {
     );
     await page.getByTestId('analytics-fingerprint').waitFor();
     const initial = Date.now() - started;
-    await page.getByLabel('Filtrar roteiro', { exact: true }).selectOption('portugues');
+    await page.getByLabel('Filtrar roteiro', { exact: true }).selectOption('ROT-005');
     const applyStarted = Date.now();
     const original = await page.getByTestId('analytics-fingerprint').innerText();
     await page.getByRole('button', { name: 'Aplicar', exact: true }).click();

@@ -1,0 +1,21 @@
+﻿codigo_pagamento;codigo_reserva;data_recebimento;forma_pagamento;valor_recebido
+PAG-001;RES-001;2026-12-13;Transferência internacional (Wise) - EUR;740.00
+PAG-002;RES-001;2026-12-23;Transferência internacional (Wise) - EUR;6660.00
+PAG-003;RES-002;2026-12-15;Transferência internacional (Wise) - EUR;244.00
+PAG-004;RES-002;2026-12-25;Transferência internacional (Wise) - EUR;2196.00
+PAG-005;RES-003;2026-12-17;Transferência internacional (Wise) - EUR;1980.00
+PAG-006;RES-004;2026-12-19;Transferência internacional (Wise) - EUR;2280.00
+PAG-007;RES-005;2026-12-21;Transferência internacional (Wise) - EUR;3250.00
+PAG-008;RES-006;2026-12-23;Transferência internacional (Wise) - EUR;1580.00
+PAG-009;RES-007;2026-12-25;Transferência internacional (Wise) - EUR;7400.00
+PAG-010;RES-008;2026-12-27;Transferência internacional (Wise) - EUR;2440.00
+PAG-011;RES-009;2026-12-29;Transferência internacional (Wise) - EUR;1980.00
+PAG-012;RES-010;2026-12-31;Transferência internacional (Wise) - EUR;2280.00
+PAG-013;RES-011;2027-01-02;Transferência internacional (Wise) - EUR;3250.00
+PAG-014;RES-012;2027-01-04;Transferência internacional (Wise) - EUR;1580.00
+PAG-015;RES-015;2027-04-15;Transferência internacional (Wise) - EUR;2900.00
+PAG-016;RES-016;2027-04-21;Transferência internacional (Wise) - EUR;2280.00
+PAG-017;RES-017;2027-04-27;Transferência internacional (Wise) - EUR;4780.00
+PAG-018;RES-018;2027-05-03;Transferência internacional (Wise) - EUR;3280.00
+PAG-019;RES-019;2027-05-09;Transferência internacional (Wise) - EUR;12130.00
+PAG-020;RES-020;2027-05-15;Transferência internacional (Wise) - EUR;17300.00

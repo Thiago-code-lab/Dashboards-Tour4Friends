@@ -1,47 +1,33 @@
 import { useEffect, useState, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import {
-  Activity,
-  ArrowRight,
-  Bell,
-  BookOpen,
   Building2,
-  CalendarDays,
   ChartNoAxesCombined,
   ChevronRight,
   CircleHelp,
   Compass,
-  FileChartColumn,
   LayoutDashboard,
   Menu,
   Mountain,
   RotateCcw,
   SlidersHorizontal,
-  Smile,
   Ticket,
   TrendingUp,
-  Wallet,
   X,
 } from 'lucide-react';
 import { useApp } from '../app/context';
-import { dateLabel } from '../lib/format';
+import { AccessibilityMenu } from './accessibility-menu';
+import { DEFAULT_FILTERS } from '../lib/analytics/metrics';
 import type { Filters } from '../types/domain';
-import { dependentScope, historicalWays } from '../lib/analytics/route-scope';
 import { ConnectionBar } from './connection';
-import { ChapterStory } from './chapter-story';
 
 export const NAVIGATION = [
+  { to: '/catalogo', label: 'Gerador de orçamento', icon: Compass },
   { to: '/', label: 'Visão geral', icon: LayoutDashboard },
   { to: '/demanda', label: 'Demanda e previsões', icon: TrendingUp },
   { to: '/reservas', label: 'Reservas e comercial', icon: Ticket },
-  { to: '/roteiros', label: 'Roteiros e destinos', icon: Compass },
-  { to: '/catalogo', label: 'Catálogo e orçamento', icon: Compass },
-  { to: '/hospedagens', label: 'Hospedagens', icon: Building2 },
-  { to: '/operacoes', label: 'Operações e alertas', icon: Activity },
-  { to: '/experiencia', label: 'Experiência do cliente', icon: Smile },
-  { to: '/financeiro', label: 'Financeiro', icon: Wallet },
-  { to: '/relatorios', label: 'Relatório executivo', icon: FileChartColumn },
-  { to: '/metodologia', label: 'Sobre e metodologia', icon: BookOpen },
+  { to: '/roteiros', label: 'Roteiros', icon: Compass },
+  { to: '/hospedagens', label: 'Hospedagem', icon: Building2 },
 ];
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
@@ -65,7 +51,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (compact && open) sidebar.current?.querySelector<HTMLElement>('button, a')?.focus();
   }, [open, compact]);
-  const { data, activeAlerts, storageError, imported, mode } = useApp();
+  const { storageError, imported, mode } = useApp();
   useEffect(() => {
     setOpen(false);
     if (compact && open)
@@ -74,7 +60,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [pathname]);
   const current = NAVIGATION.find((n) => n.to === pathname)?.label ?? 'Página não encontrada';
   return (
-    <div className="app-shell">
+    <div className="app-shell" id="site-content">
       <a
         className="skip-link"
         href="#main-content"
@@ -149,20 +135,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <p className="nav-section">WORKSPACE</p>
         <nav aria-label="Módulos">
-          {NAVIGATION.slice(0, 9).map((item) => (
+          {NAVIGATION.map((item) => (
             <NavLink end={item.to === '/'} to={item.to} key={item.to}>
-              <item.icon size={18} />
-              <span>{item.label}</span>
-              {item.to === '/operacoes' && activeAlerts.length > 0 && (
-                <span className="nav-count">{activeAlerts.length}</span>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-        <p className="nav-section resources-label">RECURSOS</p>
-        <nav aria-label="Recursos">
-          {NAVIGATION.slice(9).map((item) => (
-            <NavLink to={item.to} key={item.to}>
               <item.icon size={18} />
               <span>{item.label}</span>
             </NavLink>
@@ -176,12 +150,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
               Projeto Integrador V<br />
               Fatec Ipiranga
             </p>
-            <Link to="/metodologia">
-              Conheça o projeto <ArrowRight size={13} />
-            </Link>
           </div>
           <div className="sidebar-status">
-            <i /> {mode === 'api' ? 'Modo laboratório' : 'Ambiente demonstrativo'}{' '}
+            <i /> {mode === 'api' ? 'Modo laboratório' : 'Base relacional 2027 · EUR'}{' '}
             <CircleHelp size={13} />
           </div>
         </div>
@@ -203,18 +174,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <span className="breadcrumb-current">{current}</span>
           </div>
           <div className="topbar-right">
-            <span className="scenario-date">
-              <CalendarDays size={14} /> Cenário ·{' '}
-              {data ? dateLabel(data.metadata.referenceDate) : 'Novembro de 2026'}
-            </span>
-            <Link
-              to="/operacoes"
-              className="icon-button notification"
-              aria-label={`${activeAlerts.length} alertas operacionais`}
-            >
-              <Bell size={18} />
-              {activeAlerts.length > 0 && <i />}
-            </Link>
+            <AccessibilityMenu />
             <span className="user-avatar" title="Workspace acadêmico Tour4Friends">
               T4
             </span>
@@ -234,9 +194,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <span>
             <i /> Dados demonstrativos — cenário acadêmico simulado.
           </span>
-          <Link to="/metodologia">
-            Fonte, definições e metodologia <ArrowRight size={12} />
-          </Link>
         </footer>
       </div>
     </div>
@@ -255,39 +212,25 @@ export function PageHeading({
   action?: React.ReactNode;
 }) {
   return (
-    <>
-      <div className="page-heading">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p className="page-description">{description}</p>
-        </div>
-        {action}
+    <div className="page-heading">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p className="page-description">{description}</p>
       </div>
-      <ChapterStory />
-    </>
+      {action}
+    </div>
   );
 }
 
-export function GlobalFilters() {
-  const { data, filters, setFilters, defaultFilters } = useApp();
+export function GlobalFilters({
+  categoryLabels = {},
+}: { categoryLabels?: Readonly<Record<string, string>> } = {}) {
+  const { data, filters, setFilters } = useApp();
   const [draft, setDraft] = useState<Filters>(filters);
   const [error, setError] = useState('');
   useEffect(() => setDraft(filters), [filters]);
-  const change = (key: keyof Filters, value: string) =>
-    setDraft((previous) =>
-      ['way', 'route', 'modality'].includes(key)
-        ? dependentScope(data?.routes ?? [], previous, key as 'way' | 'route' | 'modality', value)
-        : { ...previous, [key]: value },
-    );
-  const wayRoutes = (data?.routes ?? []).filter(
-    (route) =>
-      !draft.way || draft.way === 'all' || (route.way ?? historicalWays[route.id]) === draft.way,
-  );
-  const routeOptions = wayRoutes.filter(
-    (route) => draft.modality === 'all' || route.modality === draft.modality,
-  );
-  const modalities = [...new Set(wayRoutes.map((route) => route.modality))];
+  const change = (key: keyof Filters, value: string) => setDraft((p) => ({ ...p, [key]: value }));
   return (
     <form
       className="filter-bar"
@@ -309,8 +252,6 @@ export function GlobalFilters() {
         <div>
           <input
             type="date"
-            min="2024-01-01"
-            max="2027-12-31"
             aria-label="Data inicial"
             value={draft.start}
             onChange={(e) => change('start', e.target.value)}
@@ -318,8 +259,6 @@ export function GlobalFilters() {
           <span>—</span>
           <input
             type="date"
-            min="2024-01-01"
-            max="2027-12-31"
             aria-label="Data final"
             value={draft.end}
             onChange={(e) => change('end', e.target.value)}
@@ -327,30 +266,14 @@ export function GlobalFilters() {
         </div>
       </label>
       <label>
-        <span>
-          {data?.metadata.profile === 'relational_2027' ? 'Caminho' : 'Caminho (histórico)'}
-        </span>
-        <select
-          aria-label="Filtrar caminho"
-          value={draft.way ?? 'all'}
-          onChange={(event) => change('way', event.target.value)}
-        >
-          <option value="all">Todos os caminhos</option>
-          <option>Francês</option>
-          <option>Português</option>
-        </select>
-      </label>
-      <label>
-        <span>
-          {data?.metadata.profile === 'relational_2027' ? 'Roteiro' : 'Roteiro histórico'}
-        </span>
+        <span>Roteiro</span>
         <select
           aria-label="Filtrar roteiro"
           value={draft.route}
           onChange={(e) => change('route', e.target.value)}
         >
           <option value="all">Todos os roteiros</option>
-          {routeOptions.map((r) => (
+          {data?.routes.map((r) => (
             <option value={r.id} key={r.id}>
               {r.shortName}
             </option>
@@ -365,13 +288,13 @@ export function GlobalFilters() {
           onChange={(e) => change('modality', e.target.value)}
         >
           <option value="all">Todas</option>
-          {modalities.map((m) => (
+          {['A pé', 'Bicicleta', 'Cultural'].map((m) => (
             <option key={m}>{m}</option>
           ))}
         </select>
       </label>
       <label>
-        <span>Categoria histórica</span>
+        <span>Hospedagem</span>
         <select
           aria-label="Filtrar categoria"
           value={draft.category}
@@ -379,7 +302,9 @@ export function GlobalFilters() {
         >
           <option value="all">Todas as categorias</option>
           {['Premium', 'Conforto', 'Alternativa'].map((c) => (
-            <option key={c}>{c}</option>
+            <option key={c} value={c}>
+              {categoryLabels[c] ?? (c === 'Alternativa' ? 'Economica' : c)}
+            </option>
           ))}
         </select>
       </label>
@@ -393,21 +318,13 @@ export function GlobalFilters() {
           aria-label="Limpar filtros"
           title="Limpar filtros"
           onClick={() => {
-            setFilters(defaultFilters);
+            setFilters({ ...DEFAULT_FILTERS, start: '2027-01-01', end: '2027-12-31' });
             setError('');
           }}
         >
           <RotateCcw size={15} />
         </button>
       </div>
-      <p className="basis-full text-xs text-slate-600">
-        Base sintética em {data?.metadata.currency ?? 'BRL'}; categorias da base selecionada. As
-        sete partidas e os tiers comerciais de 2027 estão no{' '}
-        <Link to="/catalogo" className="underline">
-          Catálogo e orçamento
-        </Link>
-        .
-      </p>
       {error && (
         <p role="alert" className="filter-error">
           {error}

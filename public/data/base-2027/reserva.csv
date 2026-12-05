@@ -1,0 +1,21 @@
+﻿codigo_reserva;codigo_cliente_titular;codigo_contato_comercial;codigo_saida_contratada;data_contratacao;data_confirmacao;situacao;codigo_categoria;valor_total_reserva;ficha_cadastro_completa;motivo_cancelamento
+RES-001;CLI-001;LEAD-001;SAI-001;2026-12-12;2026-12-13;confirmada;Premium;7400.00;sim;
+RES-002;CLI-002;LEAD-002;SAI-002;2026-12-14;2026-12-15;confirmada;Conforto;2440.00;sim;
+RES-003;CLI-003;LEAD-003;SAI-003;2026-12-16;2026-12-17;confirmada;Premium;1980.00;sim;
+RES-004;CLI-004;LEAD-004;SAI-004;2026-12-18;2026-12-19;confirmada;Conforto;2280.00;sim;
+RES-005;CLI-005;LEAD-005;SAI-005;2026-12-20;2026-12-21;confirmada;Premium;3250.00;sim;
+RES-006;CLI-006;LEAD-006;SAI-006;2026-12-22;2026-12-23;confirmada;Conforto;1580.00;sim;
+RES-007;CLI-007;LEAD-007;SAI-007;2026-12-24;2026-12-25;confirmada;Premium;7400.00;sim;
+RES-008;CLI-008;LEAD-008;SAI-008;2026-12-26;2026-12-27;confirmada;Conforto;2440.00;sim;
+RES-009;CLI-009;LEAD-009;SAI-009;2026-12-28;2026-12-29;confirmada;Premium;1980.00;sim;
+RES-010;CLI-010;LEAD-010;SAI-010;2026-12-30;2026-12-31;confirmada;Conforto;2280.00;sim;
+RES-011;CLI-011;LEAD-011;SAI-011;2027-01-01;2027-01-02;confirmada;Premium;3250.00;sim;
+RES-012;CLI-012;LEAD-012;SAI-012;2027-01-03;2027-01-04;confirmada;Conforto;1580.00;sim;
+RES-013;CLI-013;LEAD-013;SAI-013;2027-06-07;;pendente;Premium;7400.00;não;
+RES-014;CLI-014;LEAD-014;SAI-014;2027-06-10;;cancelada;Conforto;2440.00;não;Desistência antes da confirmação e do primeiro pagamento.
+RES-015;CLI-015;LEAD-015;SAI-015;2027-04-14;2027-04-15;confirmada;Premium;2900.00;sim;
+RES-016;CLI-017;LEAD-016;SAI-016;2027-04-20;2027-04-21;confirmada;Conforto;2280.00;sim;
+RES-017;CLI-019;LEAD-017;SAI-017;2027-04-26;2027-04-27;confirmada;Premium;4780.00;sim;
+RES-018;CLI-001;LEAD-018;SAI-018;2027-05-02;2027-05-03;confirmada;Conforto;3280.00;sim;
+RES-019;CLI-003;LEAD-019;SAI-019;2027-05-08;2027-05-09;confirmada;Premium;12130.00;sim;
+RES-020;CLI-008;LEAD-020;SAI-020;2027-05-14;2027-05-15;confirmada;Conforto;17300.00;sim;

@@ -18,10 +18,12 @@ export const bookingSchema = z.object({
   totalAmount: money,
   formComplete: z.boolean(),
   cancellationReason: z.string().nullable(),
+  occupancy: z.enum(['individual', 'duplo']).optional(),
+  roomCount: count.positive().optional(),
 });
 export const datasetSchema = z.object({
   metadata: z.object({
-    source_type: z.literal('synthetic_demo'),
+    source_type: z.enum(['synthetic_demo', 'relational_demo']),
     version: id,
     seed: z.number().int(),
     generatedAt: z.iso.datetime(),
@@ -54,6 +56,31 @@ export const datasetSchema = z.object({
       sex: z.enum(['F', 'M']).optional(),
     }),
   ),
+  routeNights: z
+    .array(
+      z.object({
+        id,
+        routeId: id,
+        order: count.positive(),
+        day: count.positive(),
+        nights: count.positive(),
+        cityId: id,
+        city: id,
+        country: id,
+        kind: id,
+      }),
+    )
+    .optional(),
+  prices: z
+    .array(
+      z.object({
+        routeId: id,
+        category: categorySchema,
+        occupancy: z.enum(['individual', 'duplo']),
+        unitCents: count,
+      }),
+    )
+    .optional(),
   departures: z.array(
     z.object({
       id,
@@ -75,6 +102,7 @@ export const datasetSchema = z.object({
       channel: id,
       stage: z.enum(['new', 'qualified', 'proposal', 'won', 'lost']),
       potentialValue: money,
+      customerId: id.optional(),
     }),
   ),
   partners: z.array(
@@ -84,7 +112,11 @@ export const datasetSchema = z.object({
       routeId: id.nullable(),
       routeIds: z.array(id).optional(),
       locality: id,
-      rooms: count.positive().optional(),
+      sourceId: id.optional(),
+      cityId: id.optional(),
+      country: id.optional(),
+      hotelCategory: z.enum(['Premium', 'Conforto', 'Economica']).optional(),
+      rooms: count.optional(),
       category: categorySchema.optional(),
     }),
   ),
@@ -97,6 +129,7 @@ export const datasetSchema = z.object({
       date: isoDate,
       category: categorySchema,
       hotelCategory: categorySchema.optional(),
+      partnerCategory: z.string().optional(),
       capacity: count.positive(),
       confirmed: z.boolean(),
     }),

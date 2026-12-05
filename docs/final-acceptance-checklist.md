@@ -1,3 +1,5 @@
+> Registro histórico de versão anterior. A navegação e validação atuais estão em [ajustes PI V](ajustes-pi-v.md) e no [README](../README.md).
+
 # Matriz de aceitação · Etapa 04
 
 Base: Analytics em `170f331`. Candidata: `feature/final-quality-and-delivery-v1`. Evidências finais em `artifacts/qa-final/` e no artefato da CI, fora do Git.

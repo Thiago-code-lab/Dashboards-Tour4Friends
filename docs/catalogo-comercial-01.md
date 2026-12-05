@@ -1,4 +1,8 @@
+> Registro histórico de versão anterior. A navegação e validação atuais estão em [ajustes PI V](ajustes-pi-v.md) e no [README](../README.md).
+
 # Implementação 01 — catálogo comercial e orçamento preliminar
+
+A [Implementação 03](hospedagens-comparacao-03.md) importa as sugestões documentais fornecidas em JSON e compara as métricas comerciais de 2027 aos roteiros, preservando este cálculo e suas tarifas.
 
 Evolução posterior: a [Implementação 02](roteiros-documentais-02.md) conferiu quatro PDFs operacionais em outro checkout local e adicionou suas sequências. As pendências abaixo descrevem o estado da entrega 01; consulte a entrega 02 para o inventário atualizado de fontes.
 

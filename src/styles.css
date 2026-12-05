@@ -15,7 +15,7 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  font-size: 14px;
+  font-size: 16px;
 }
 * {
   box-sizing: border-box;
@@ -657,6 +657,7 @@ h1 {
 }
 .panel-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -1443,7 +1444,9 @@ tbody tr:hover {
   margin-left: auto;
 }
 .route-stages {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 16px;
   padding: 5px 0 26px;
   margin: 0;
   list-style: none;
@@ -1456,7 +1459,7 @@ tbody tr:hover {
   position: relative;
 }
 .route-stages li:not(:last-child)::after {
-  content: '';
+  content: none;
   position: absolute;
   height: 1px;
   background: #dfe7ef;
@@ -2892,3 +2895,66 @@ th.text-right button {
     color: inherit;
   }
 }
+
+/* Accessibility controls live outside the filtered application wrapper. */
+.vision-filters { position: absolute; pointer-events: none; }
+.accessibility-panel { position: fixed; z-index: 10000; top: 72px; right: 20px; width: min(320px, calc(100vw - 32px)); padding: 20px; border: 1px solid #64748b; border-radius: 12px; background: #fff; color: #172b40; box-shadow: 0 12px 40px #172b4033; }
+.accessibility-panel fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.accessibility-panel legend { font-weight: 700; margin-bottom: 10px; }
+.accessibility-panel label { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+.accessibility-panel p { font-size: 14px; margin-bottom: 12px; }
+[data-vision='protanopia'] #site-content { filter: url('#vision-protanopia'); }
+[data-vision='deuteranopia'] #site-content { filter: url('#vision-deuteranopia'); }
+[data-vision='tritanopia'] #site-content { filter: url('#vision-tritanopia'); }
+[data-vision='achromatopsia'] #site-content { filter: url('#vision-achromatopsia'); }
+[data-vision='contrast'] #site-content * { background-color: #000 !important; color: #fff !important; border-color: #fff !important; }
+[data-vision='contrast'] #site-content,
+[data-vision='contrast'] #site-content :is(.sidebar,.workspace,.topbar,main,footer,.panel,.kpi-card,.filter-bar,.connection-bar,input,select,button,dialog,th,td,.notice) { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+[data-vision='contrast'] #site-content :is(h1,h2,h3,a,label,summary,strong,.eyebrow) { color: #ffeb3b !important; }
+[data-vision='contrast'] #site-content :is(p,span,small,dt,dd,text) { color: #fff !important; fill: #fff; }
+[data-vision='contrast'] #site-content :is(button,a,input,select):focus-visible { outline-color: #ffeb3b; }
+.base-sources { padding: 12px 16px; font-size: 14px; background: #fff; border: 1px solid #dce2e9; border-top: 0; border-radius: 0 0 8px 8px; }
+.base-sources summary { cursor: pointer; font-weight: 600; }
+.base-sources p { margin: 12px 0; max-width: 100ch; }
+.map-controls { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+.map-controls label { display: grid; gap: 6px; flex: 1; min-width: min(240px,100%); }
+.route-map { width: 100%; height: 440px; z-index: 0; border-radius: 12px; border: 1px solid #cbd5e1; background: #e8f0f5; }
+.financial-chart { height: 520px; }
+.hotel-query-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.hotel-query-grid label { display: grid; gap: 7px; font-size: 14px; }
+.hotel-query-grid input,.hotel-query-grid select { width: 100%; }
+.hotel-status-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid #d7e3ed; background: #f3f8fc; border-radius: 8px; font-size: 13px; }
+.hotel-status-summary label { display: grid; gap: 5px; }
+.hotel-status-summary > span { padding: 9px; background: #fff; border: 1px solid #d7e3ed; border-radius: 6px; }
+.hotel-occupancy { min-width: 185px; font-size: 13px; line-height: 1.65; }
+.hotel-occupancy .progress-track { margin: 7px 0; }
+.hotel-fallback { margin-top: 8px; color: #8a3913; font-weight: 600; }
+.badge.red { background: #fee2e2; color: #991b1b; border: 1px solid #b91c1c; }
+.badge.amber { background: #fef3c7; color: #78350f; border: 1px solid #a16207; }
+.structural-score-bars { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 16px; margin: 18px 0; }
+.structural-score-bars > div { display: grid; gap: 9px; font-size: 13px; }
+.hotel-contract-details { padding: 20px; background: #fff; border: 1px solid #dce2e9; border-radius: 10px; margin-bottom: 24px; }
+.hotel-contract-details summary { cursor: pointer; font-weight: 600; }
+.hotel-contact-list { list-style: decimal; padding-left: 22px; }
+.hotel-contact-list > li { padding: 18px 0; border-bottom: 1px solid #dce2e9; }
+.hotel-contact-list h3 { margin-bottom: 10px; }
+.hotel-request-text { display: block; width: 100%; min-height: 220px; padding: 14px; border: 1px solid #64748b; border-radius: 7px; font: inherit; font-size: 13px; resize: vertical; }
+@media(max-width: 760px) { .hotel-query-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .structural-score-bars { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width: 420px) { .hotel-query-grid { grid-template-columns: minmax(0,1fr); } }
+.route-city-marker { display: grid; place-items: center; background: #fff; color: #172b40; border: 2px solid #172b40; border-radius: 50%; font-size: 11px; font-weight: 800; box-shadow: 0 1px 3px #0005; }
+.route-city-marker:nth-child(even) { border-radius: 3px; }
+.map-city-list { margin-top: 14px; }
+.map-city-list summary { cursor: pointer; font-weight: 600; }
+.map-city-list h3 { margin: 16px 0 10px; }
+.sidebar nav a:first-child[href$='/catalogo'] { margin-bottom: 18px; border: 1px solid #e7a66a; background: #fff1e6; color: #884116; }
+.sidebar nav a.active { border-left: 3px solid #e68a36; background: #edf5fc; color: #1c334b; box-shadow: none; }
+.button.primary { background: #b95716; border-color: #b95716; color: #fff; }
+.page-description { font-size: 15px; }
+.panel-subtitle,.kpi-detail { font-size: 13px; }
+.sidebar nav a { font-size: 14px; min-height: 46px; }
+.panel-heading h2 { font-size: 17px; }
+.panel-heading p,.metric-detail,.filter-bar label > span { font-size: 13px; }
+.table-scroll th,.table-scroll td { font-size: 13px; }
+.button { font-size: 13px; }
+.chart-footnote,.panel-note,.scope-caption,.breadcrumb-current,.connection-bar { font-size: 13px; }
+@media(max-width: 600px) { .route-map { height: 340px; } .topbar-right .button span { display: none; } }

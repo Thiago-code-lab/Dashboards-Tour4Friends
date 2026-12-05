@@ -1,5 +1,7 @@
 # Implementação 02 — etapas e roteiros documentais
 
+Evolução posterior: a [Implementação 03](hospedagens-comparacao-03.md) recebeu transcrições documentais em JSON, adicionou percursos de referência e sugestões das planilhas e completou a comparação com o comercial de 2027. As pendências abaixo registram o estado da entrega 02; os originais das planilhas e do PDF comercial continuam pendentes de conferência direta.
+
 Base: commit `3af88df` da Implementação 01 (PR #4). Branch: `feature/roteiros-documentais-02`. O PR #4 ainda estava aberto ao iniciar este trabalho; esta branch contém seu commit integralmente, sem merge na main. A revisão deve ser encadeada à branch do PR #4 enquanto ele estiver aberto.
 
 ## Fontes efetivamente conferidas

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-test('candidata estática navega dez módulos com API e origens externas bloqueadas', async ({
+test('candidata estática navega cinco painéis e orçamento com API e origens externas bloqueadas', async ({
   page,
   context,
   baseURL,
@@ -17,6 +17,15 @@ test('candidata estática navega dez módulos com API e origens externas bloquea
   page.on('requestfailed', (request) => failures.push(new URL(request.url()).pathname));
   await context.route('**/*', (route) => {
     const url = new URL(route.request().url());
+    if (url.hostname === 'tile.openstreetmap.org')
+      return route.fulfill({
+        status: 200,
+        contentType: 'image/png',
+        body: Buffer.from(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2J8sAAAAASUVORK5CYII=',
+          'base64',
+        ),
+      });
     if (url.origin !== origin || url.pathname.startsWith('/api/')) {
       forbiddenRequests.push(`${url.origin}${url.pathname}`);
       return route.abort('blockedbyclient');
@@ -26,24 +35,13 @@ test('candidata estática navega dez módulos com API e origens externas bloquea
   });
   const directory = 'artifacts/release-05';
   mkdirSync(directory, { recursive: true });
-  const captured = new Set(['', 'demanda', 'reservas', 'hospedagens', 'operacoes', 'relatorios']);
-  for (const route of [
-    '',
-    'demanda',
-    'reservas',
-    'roteiros',
-    'hospedagens',
-    'operacoes',
-    'experiencia',
-    'financeiro',
-    'relatorios',
-    'metodologia',
-  ]) {
+  const captured = new Set(['', 'demanda', 'reservas', 'hospedagens', 'roteiros', 'catalogo']);
+  for (const route of ['', 'demanda', 'reservas', 'roteiros', 'hospedagens', 'catalogo']) {
     await page.goto(`#/${route}`);
     await expect(page.locator('h1').first()).toBeVisible();
     await expect(page.getByLabel('Carregando dashboard', { exact: true })).toHaveCount(0);
     await expect(
-      page.getByText('Modo demonstração · dados sintéticos', { exact: true }),
+      page.locator('main').getByText('Base relacional 2027 · EUR', { exact: true }),
     ).toBeVisible();
     if (captured.has(route))
       await page.screenshot({
@@ -52,7 +50,7 @@ test('candidata estática navega dez módulos com API e origens externas bloquea
       });
     if (route === 'demanda') {
       const laboratory = page.getByTestId('seasonality-analysis');
-      await expect(laboratory).toContainText('maior média observada');
+      await expect(laboratory).toContainText('meses completos');
       await laboratory.screenshot({
         path: `${directory}/${testInfo.project.name}-laboratorio.png`,
       });
@@ -63,8 +61,8 @@ test('candidata estática navega dez módulos com API e origens externas bloquea
   }
   const evidence = {
     project: testInfo.project.name,
-    modules: 10,
-    reloads: 10,
+    modules: 6,
+    reloads: 6,
     staticRequests,
     forbiddenRequests,
     failures,

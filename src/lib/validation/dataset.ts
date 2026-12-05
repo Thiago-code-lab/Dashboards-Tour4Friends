@@ -3,14 +3,19 @@ import { datasetSchema, type Dataset } from '../../types/domain';
 /** Validate the complete snapshot before replacing any currently valid data. */
 export function validateDataset(input: unknown): Dataset {
   const data = datasetSchema.parse(input);
-  const relational = data.metadata.profile === 'relational_2027';
+  const relational =
+    data.metadata.profile === 'relational_2027' || data.metadata.source_type === 'relational_demo';
   const errors: string[] = [];
   const check = (condition: boolean, message: string) => {
     if (!condition) errors.push(message);
   };
   for (const [name, records] of Object.entries(data)) {
     if (!Array.isArray(records)) continue;
-    check(new Set(records.map((r) => r.id)).size === records.length, `${name}: chave duplicada`);
+    const keys =
+      name === 'prices'
+        ? data.prices!.map((price) => `${price.routeId}:${price.category}:${price.occupancy}`)
+        : (records as { id: string }[]).map((row) => row.id);
+    check(new Set(keys).size === records.length, `${name}: chave duplicada`);
   }
   const routes = new Map(data.routes.map((r) => [r.id, r]));
   const deps = new Map(data.departures.map((d) => [d.id, d]));
@@ -18,6 +23,32 @@ export function validateDataset(input: unknown): Dataset {
   const leads = new Map(data.leads.map((l) => [l.id, l]));
   const bookings = new Map(data.bookings.map((b) => [b.id, b]));
   const partners = new Map(data.partners.map((p) => [p.id, p]));
+  for (const price of data.prices ?? [])
+    check(routes.has(price.routeId), `${price.routeId}: tarifa com roteiro inexistente`);
+  for (const stay of data.routeNights ?? []) {
+    const route = routes.get(stay.routeId);
+    check(
+      !!route && route.stages.includes(stay.city),
+      `${stay.id}: cidade/roteiro do pernoite inválido`,
+    );
+    check(
+      !!route?.days && stay.day + stay.nights - 1 < route.days,
+      `${stay.id}: pernoite no dia do retorno ou fora do roteiro`,
+    );
+  }
+  if (data.routeNights)
+    for (const route of routes.values()) {
+      const nights = data.routeNights.filter((stay) => stay.routeId === route.id);
+      const days = nights.flatMap((stay) =>
+        Array.from({ length: stay.nights }, (_, index) => stay.day + index),
+      );
+      check(
+        route.days === null
+          ? !days.length
+          : days.length === route.days - 1 && new Set(days).size === days.length,
+        `${route.id}: calendário de pernoites incompleto ou duplicado`,
+      );
+    }
   for (const route of data.routes) {
     check(
       relational || (route.days !== null && route.distanceKm !== null && route.stages.length > 0),
@@ -180,7 +211,8 @@ function validateBookings(data: Dataset, check: (ok: boolean, message: string) =
     );
     check(
       !!lead &&
-        (data.metadata.profile === 'relational_2027'
+        (data.metadata.profile === 'relational_2027' ||
+        data.metadata.source_type === 'relational_demo'
           ? lead.stage === 'won'
           : (lead.stage === 'won') === (booking.status === 'confirmed')),
       `${booking.id}: conversão inconsistente`,

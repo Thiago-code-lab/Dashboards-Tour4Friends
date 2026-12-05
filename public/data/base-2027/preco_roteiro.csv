@@ -1,0 +1,37 @@
+﻿codigo_roteiro;codigo_categoria;tipo_quarto;valor_por_pessoa
+ROT-001;Premium;single;7400.00
+ROT-001;Premium;duplo casal;5400.00
+ROT-001;Premium;duplo twin;5400.00
+ROT-001;Conforto;single;5410.00
+ROT-001;Conforto;duplo casal;3980.00
+ROT-001;Conforto;duplo twin;3980.00
+ROT-002;Premium;single;3290.00
+ROT-002;Premium;duplo casal;2390.00
+ROT-002;Premium;duplo twin;2390.00
+ROT-002;Conforto;single;2440.00
+ROT-002;Conforto;duplo casal;1780.00
+ROT-002;Conforto;duplo twin;1780.00
+ROT-003;Premium;single;1980.00
+ROT-003;Premium;duplo casal;1450.00
+ROT-003;Premium;duplo twin;1450.00
+ROT-003;Conforto;single;1530.00
+ROT-003;Conforto;duplo casal;1100.00
+ROT-003;Conforto;duplo twin;1100.00
+ROT-005;Premium;single;3130.00
+ROT-005;Premium;duplo casal;2250.00
+ROT-005;Premium;duplo twin;2250.00
+ROT-005;Conforto;single;2280.00
+ROT-005;Conforto;duplo casal;1640.00
+ROT-005;Conforto;duplo twin;1640.00
+ROT-006;Premium;single;3250.00
+ROT-006;Premium;duplo casal;2340.00
+ROT-006;Premium;duplo twin;2340.00
+ROT-006;Conforto;single;2390.00
+ROT-006;Conforto;duplo casal;1730.00
+ROT-006;Conforto;duplo twin;1730.00
+ROT-007;Premium;single;2070.00
+ROT-007;Premium;duplo casal;1510.00
+ROT-007;Premium;duplo twin;1510.00
+ROT-007;Conforto;single;1580.00
+ROT-007;Conforto;duplo casal;1140.00
+ROT-007;Conforto;duplo twin;1140.00
