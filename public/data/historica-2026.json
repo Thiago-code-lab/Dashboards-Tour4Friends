@@ -11,7 +11,7 @@
     "profile": "relational_2027",
     "datasetId": "historica-2026",
     "sourceFilename": "banco_dados_3fn_v5_tour4friends_corrigido.xlsx",
-    "sourceSha256": "d9373b82322ef5b2ce866f588f6eb2efcdb8e9a0a20dd93c859a214fc081eb18",
+    "sourceSha256": "637a3ebc1d295e67b7da3f6f418bf71772a201e199f120b83fdeb2c2d87e9ddc",
     "importedTables": {
       "cliente": 40,
       "grupo": 20,
@@ -244,7 +244,7 @@
     {
       "id": "CLI-001",
       "label": "Mariana Almeida",
-      "city": "São Paulo - SP",
+      "city": "São Paulo",
       "age": 52,
       "sex": "F",
       "state": "SP"
@@ -252,7 +252,7 @@
     {
       "id": "CLI-002",
       "label": "Fernanda Costa",
-      "city": "Rio de Janeiro - RJ",
+      "city": "Rio de Janeiro",
       "age": 48,
       "sex": "F",
       "state": "RJ"
@@ -260,7 +260,7 @@
     {
       "id": "CLI-003",
       "label": "Camila Oliveira",
-      "city": "Curitiba - PR",
+      "city": "Curitiba",
       "age": 61,
       "sex": "F",
       "state": "PR"
@@ -268,7 +268,7 @@
     {
       "id": "CLI-004",
       "label": "Patrícia Santos",
-      "city": "Belo Horizonte - MG",
+      "city": "Belo Horizonte",
       "age": 55,
       "sex": "F",
       "state": "MG"
@@ -276,7 +276,7 @@
     {
       "id": "CLI-005",
       "label": "Juliana Rodrigues",
-      "city": "Porto Alegre - RS",
+      "city": "Porto Alegre",
       "age": 43,
       "sex": "F",
       "state": "RS"
@@ -284,7 +284,7 @@
     {
       "id": "CLI-006",
       "label": "Beatriz Lima",
-      "city": "Florianópolis - SC",
+      "city": "Florianópolis",
       "age": 67,
       "sex": "F",
       "state": "SC"
@@ -292,7 +292,7 @@
     {
       "id": "CLI-007",
       "label": "Renata Pereira",
-      "city": "Campinas - SP",
+      "city": "Campinas",
       "age": 58,
       "sex": "F",
       "state": "SP"
@@ -300,7 +300,7 @@
     {
       "id": "CLI-008",
       "label": "Luciana Ferreira",
-      "city": "Niterói - RJ",
+      "city": "Niterói",
       "age": 49,
       "sex": "F",
       "state": "RJ"
@@ -308,7 +308,7 @@
     {
       "id": "CLI-009",
       "label": "Cláudia Ribeiro",
-      "city": "Santos - SP",
+      "city": "Santos",
       "age": 63,
       "sex": "F",
       "state": "SP"
@@ -316,7 +316,7 @@
     {
       "id": "CLI-010",
       "label": "Sandra Martins",
-      "city": "Londrina - PR",
+      "city": "Londrina",
       "age": 71,
       "sex": "F",
       "state": "PR"
@@ -324,7 +324,7 @@
     {
       "id": "CLI-011",
       "label": "Adriana Carvalho",
-      "city": "Joinville - SC",
+      "city": "Joinville",
       "age": 45,
       "sex": "F",
       "state": "SC"
@@ -332,7 +332,7 @@
     {
       "id": "CLI-012",
       "label": "Cristina Gomes",
-      "city": "Ribeirão Preto - SP",
+      "city": "Ribeirão Preto",
       "age": 54,
       "sex": "F",
       "state": "SP"
@@ -340,7 +340,7 @@
     {
       "id": "CLI-013",
       "label": "Simone Araújo",
-      "city": "Vitória - ES",
+      "city": "Vitória",
       "age": 60,
       "sex": "F",
       "state": "ES"
@@ -348,7 +348,7 @@
     {
       "id": "CLI-014",
       "label": "Vanessa Barbosa",
-      "city": "Caxias do Sul - RS",
+      "city": "Caxias do Sul",
       "age": 42,
       "sex": "F",
       "state": "RS"
@@ -356,7 +356,7 @@
     {
       "id": "CLI-015",
       "label": "Helena Rocha",
-      "city": "São José dos Campos - SP",
+      "city": "São José dos Campos",
       "age": 33,
       "sex": "F",
       "state": "SP"
@@ -364,7 +364,7 @@
     {
       "id": "CLI-016",
       "label": "Tatiana Cardoso",
-      "city": "Brasília - DF",
+      "city": "Brasília",
       "age": 57,
       "sex": "F",
       "state": "DF"
@@ -372,7 +372,7 @@
     {
       "id": "CLI-017",
       "label": "Mônica Teixeira",
-      "city": "São Paulo - SP",
+      "city": "São Paulo",
       "age": 64,
       "sex": "F",
       "state": "SP"
@@ -380,7 +380,7 @@
     {
       "id": "CLI-018",
       "label": "Silvia Monteiro",
-      "city": "Rio de Janeiro - RJ",
+      "city": "Rio de Janeiro",
       "age": 50,
       "sex": "F",
       "state": "RJ"
@@ -388,7 +388,7 @@
     {
       "id": "CLI-019",
       "label": "Eliane Moreira",
-      "city": "Curitiba - PR",
+      "city": "Curitiba",
       "age": 69,
       "sex": "F",
       "state": "PR"
@@ -396,7 +396,7 @@
     {
       "id": "CLI-020",
       "label": "Daniela Correia",
-      "city": "Belo Horizonte - MG",
+      "city": "Belo Horizonte",
       "age": 35,
       "sex": "F",
       "state": "MG"
@@ -404,7 +404,7 @@
     {
       "id": "CLI-021",
       "label": "Andréa Cavalcanti",
-      "city": "Porto Alegre - RS",
+      "city": "Porto Alegre",
       "age": 46,
       "sex": "F",
       "state": "RS"
@@ -412,7 +412,7 @@
     {
       "id": "CLI-022",
       "label": "Gabriela Dias",
-      "city": "Florianópolis - SC",
+      "city": "Florianópolis",
       "age": 53,
       "sex": "F",
       "state": "SC"
@@ -420,7 +420,7 @@
     {
       "id": "CLI-023",
       "label": "Raquel Castro",
-      "city": "Campinas - SP",
+      "city": "Campinas",
       "age": 59,
       "sex": "F",
       "state": "SP"
@@ -428,7 +428,7 @@
     {
       "id": "CLI-024",
       "label": "Paula Campos",
-      "city": "Niterói - RJ",
+      "city": "Niterói",
       "age": 62,
       "sex": "F",
       "state": "RJ"
@@ -436,7 +436,7 @@
     {
       "id": "CLI-025",
       "label": "Regina Duarte",
-      "city": "Santos - SP",
+      "city": "Santos",
       "age": 44,
       "sex": "F",
       "state": "SP"
@@ -444,7 +444,7 @@
     {
       "id": "CLI-026",
       "label": "Sônia Freitas",
-      "city": "Londrina - PR",
+      "city": "Londrina",
       "age": 66,
       "sex": "F",
       "state": "PR"
@@ -452,7 +452,7 @@
     {
       "id": "CLI-027",
       "label": "Vera Lúcia Pinto",
-      "city": "Joinville - SC",
+      "city": "Joinville",
       "age": 51,
       "sex": "F",
       "state": "SC"
@@ -460,7 +460,7 @@
     {
       "id": "CLI-028",
       "label": "Marta Nogueira",
-      "city": "Ribeirão Preto - SP",
+      "city": "Ribeirão Preto",
       "age": 47,
       "sex": "F",
       "state": "SP"
@@ -468,7 +468,7 @@
     {
       "id": "CLI-029",
       "label": "Denise Lopes",
-      "city": "Vitória - ES",
+      "city": "Vitória",
       "age": 72,
       "sex": "F",
       "state": "ES"
@@ -476,7 +476,7 @@
     {
       "id": "CLI-030",
       "label": "Carlos Eduardo Silva",
-      "city": "Caxias do Sul - RS",
+      "city": "Caxias do Sul",
       "age": 37,
       "sex": "M",
       "state": "RS"
@@ -484,7 +484,7 @@
     {
       "id": "CLI-031",
       "label": "Roberto Mendes",
-      "city": "São José dos Campos - SP",
+      "city": "São José dos Campos",
       "age": 56,
       "sex": "M",
       "state": "SP"
@@ -492,7 +492,7 @@
     {
       "id": "CLI-032",
       "label": "Marcelo Souza",
-      "city": "Brasília - DF",
+      "city": "Brasília",
       "age": 65,
       "sex": "M",
       "state": "DF"
@@ -500,7 +500,7 @@
     {
       "id": "CLI-033",
       "label": "Ricardo Nunes",
-      "city": "São Paulo - SP",
+      "city": "São Paulo",
       "age": 41,
       "sex": "M",
       "state": "SP"
@@ -508,7 +508,7 @@
     {
       "id": "CLI-034",
       "label": "Fernando Teixeira",
-      "city": "Rio de Janeiro - RJ",
+      "city": "Rio de Janeiro",
       "age": 68,
       "sex": "M",
       "state": "RJ"
@@ -516,7 +516,7 @@
     {
       "id": "CLI-035",
       "label": "Paulo Henrique Barros",
-      "city": "Curitiba - PR",
+      "city": "Curitiba",
       "age": 74,
       "sex": "M",
       "state": "PR"
@@ -524,7 +524,7 @@
     {
       "id": "CLI-036",
       "label": "Eduardo Azevedo",
-      "city": "Belo Horizonte - MG",
+      "city": "Belo Horizonte",
       "age": 49,
       "sex": "M",
       "state": "MG"
@@ -532,7 +532,7 @@
     {
       "id": "CLI-037",
       "label": "Gustavo Machado",
-      "city": "Porto Alegre - RS",
+      "city": "Porto Alegre",
       "age": 53,
       "sex": "M",
       "state": "RS"
@@ -540,7 +540,7 @@
     {
       "id": "CLI-038",
       "label": "Rodrigo Farias",
-      "city": "Florianópolis - SC",
+      "city": "Florianópolis",
       "age": 61,
       "sex": "M",
       "state": "SC"
@@ -548,7 +548,7 @@
     {
       "id": "CLI-039",
       "label": "Alexandre Vieira",
-      "city": "Campinas - SP",
+      "city": "Campinas",
       "age": 45,
       "sex": "M",
       "state": "SP"
@@ -556,7 +556,7 @@
     {
       "id": "CLI-040",
       "label": "Sérgio Vasconcelos",
-      "city": "Niterói - RJ",
+      "city": "Niterói",
       "age": 77,
       "sex": "M",
       "state": "RJ"

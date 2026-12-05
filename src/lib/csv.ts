@@ -67,6 +67,9 @@ export function importBookingsCsv(text: string, current: Dataset): Dataset {
       cancellationReason: row.cancellationReason || null,
       occupancy: row.occupancy || undefined,
       roomCount: row.roomCount ? Number(row.roomCount) : undefined,
+      travelerRooms: row.travelerRooms
+        ? row.travelerRooms.split('|').map((entry) => JSON.parse(entry))
+        : undefined,
     });
     if (!result.success)
       throw new Error(

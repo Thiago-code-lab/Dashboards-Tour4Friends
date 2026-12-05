@@ -1,0 +1,632 @@
+{
+  "status": "pesquisa_parcial",
+  "hoteis": 356,
+  "cobertura": [
+    {
+      "codigo_cidade": "CID-001",
+      "cidade": "Madrid",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-002",
+      "cidade": "Saint-Jean-Pied-de-Port",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-003",
+      "cidade": "Roncesvalles",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-004",
+      "cidade": "Zubiri",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-005",
+      "cidade": "Pamplona",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-006",
+      "cidade": "Puente la Reina",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-007",
+      "cidade": "Estella",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-008",
+      "cidade": "Los Arcos",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-009",
+      "cidade": "Logroño",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-010",
+      "cidade": "Nájera",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-011",
+      "cidade": "Santo Domingo de la Calzada",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-012",
+      "cidade": "Belorado",
+      "verificados": 2,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-013",
+      "cidade": "San Juan de Ortega",
+      "verificados": 1,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-014",
+      "cidade": "Burgos",
+      "verificados": 20,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-015",
+      "cidade": "Hornillos del Camino",
+      "verificados": 4,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-016",
+      "cidade": "Castrojeriz",
+      "verificados": 2,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-017",
+      "cidade": "Frómista",
+      "verificados": 4,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-018",
+      "cidade": "Carrión de los Condes",
+      "verificados": 7,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-019",
+      "cidade": "Terradillos de los Templarios",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-020",
+      "cidade": "Bercianos del Real Camino",
+      "verificados": 3,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-021",
+      "cidade": "Mansilla de las Mulas",
+      "verificados": 3,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-022",
+      "cidade": "León",
+      "verificados": 20,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-023",
+      "cidade": "San Martín del Camino",
+      "verificados": 7,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-024",
+      "cidade": "Astorga",
+      "verificados": 8,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-025",
+      "cidade": "Foncebadón",
+      "verificados": 6,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-026",
+      "cidade": "Molinaseca",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-027",
+      "cidade": "Cacabelos",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-028",
+      "cidade": "Vega de Valcarce",
+      "verificados": 7,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-029",
+      "cidade": "O Cebreiro",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-030",
+      "cidade": "Triacastela",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-031",
+      "cidade": "Sarria",
+      "verificados": 20,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-032",
+      "cidade": "Portomarín",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-033",
+      "cidade": "Palas de Rei",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-034",
+      "cidade": "Arzúa",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-035",
+      "cidade": "O Pedrouzo",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-036",
+      "cidade": "Santiago de Compostela",
+      "verificados": 20,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-037",
+      "cidade": "Lisboa",
+      "verificados": 1,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-038",
+      "cidade": "Santarém",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-039",
+      "cidade": "Tomar",
+      "verificados": 6,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-040",
+      "cidade": "Coimbra",
+      "verificados": 6,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-041",
+      "cidade": "Águeda",
+      "verificados": 2,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-042",
+      "cidade": "Porto",
+      "verificados": 2,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-043",
+      "cidade": "São Pedro de Rates",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-044",
+      "cidade": "Barcelos",
+      "verificados": 1,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-045",
+      "cidade": "Balugães",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-046",
+      "cidade": "Ponte de Lima",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-047",
+      "cidade": "Rubiães",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-048",
+      "cidade": "Valença do Minho",
+      "verificados": 6,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-049",
+      "cidade": "O Porriño",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-050",
+      "cidade": "Redondela",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-051",
+      "cidade": "Pontevedra",
+      "verificados": 20,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-052",
+      "cidade": "Caldas de Reis",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-053",
+      "cidade": "Padrón",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-054",
+      "cidade": "Vila do Conde",
+      "verificados": 3,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-055",
+      "cidade": "Esposende",
+      "verificados": 2,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-056",
+      "cidade": "Viana do Castelo",
+      "verificados": 2,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-057",
+      "cidade": "Caminha",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-058",
+      "cidade": "A Guarda",
+      "verificados": 8,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-059",
+      "cidade": "Oia",
+      "verificados": 7,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-060",
+      "cidade": "Baiona",
+      "verificados": 20,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-061",
+      "cidade": "Vigo",
+      "verificados": 20,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-062",
+      "cidade": "Tui",
+      "verificados": 20,
+      "meta": 15
+    }
+  ],
+  "pendencias": [
+    {
+      "codigo_cidade": "CID-001",
+      "cidade": "Madrid",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-002",
+      "cidade": "Saint-Jean-Pied-de-Port",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-003",
+      "cidade": "Roncesvalles",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-004",
+      "cidade": "Zubiri",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-005",
+      "cidade": "Pamplona",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-006",
+      "cidade": "Puente la Reina",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-007",
+      "cidade": "Estella",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-008",
+      "cidade": "Los Arcos",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-009",
+      "cidade": "Logroño",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-010",
+      "cidade": "Nájera",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-011",
+      "cidade": "Santo Domingo de la Calzada",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-012",
+      "cidade": "Belorado",
+      "verificados": 2,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-013",
+      "cidade": "San Juan de Ortega",
+      "verificados": 1,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-015",
+      "cidade": "Hornillos del Camino",
+      "verificados": 4,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-016",
+      "cidade": "Castrojeriz",
+      "verificados": 2,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-017",
+      "cidade": "Frómista",
+      "verificados": 4,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-018",
+      "cidade": "Carrión de los Condes",
+      "verificados": 7,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-019",
+      "cidade": "Terradillos de los Templarios",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-020",
+      "cidade": "Bercianos del Real Camino",
+      "verificados": 3,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-021",
+      "cidade": "Mansilla de las Mulas",
+      "verificados": 3,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-023",
+      "cidade": "San Martín del Camino",
+      "verificados": 7,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-024",
+      "cidade": "Astorga",
+      "verificados": 8,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-025",
+      "cidade": "Foncebadón",
+      "verificados": 6,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-028",
+      "cidade": "Vega de Valcarce",
+      "verificados": 7,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-037",
+      "cidade": "Lisboa",
+      "verificados": 1,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-038",
+      "cidade": "Santarém",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-039",
+      "cidade": "Tomar",
+      "verificados": 6,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-040",
+      "cidade": "Coimbra",
+      "verificados": 6,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-041",
+      "cidade": "Águeda",
+      "verificados": 2,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-042",
+      "cidade": "Porto",
+      "verificados": 2,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-043",
+      "cidade": "São Pedro de Rates",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-044",
+      "cidade": "Barcelos",
+      "verificados": 1,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-045",
+      "cidade": "Balugães",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-046",
+      "cidade": "Ponte de Lima",
+      "verificados": 0,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-047",
+      "cidade": "Rubiães",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-048",
+      "cidade": "Valença do Minho",
+      "verificados": 6,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-054",
+      "cidade": "Vila do Conde",
+      "verificados": 3,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-055",
+      "cidade": "Esposende",
+      "verificados": 2,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-056",
+      "cidade": "Viana do Castelo",
+      "verificados": 2,
+      "meta": 15
+    },
+    {
+      "codigo_cidade": "CID-057",
+      "cidade": "Caminha",
+      "verificados": 0,
+      "meta": 8
+    },
+    {
+      "codigo_cidade": "CID-059",
+      "cidade": "Oia",
+      "verificados": 7,
+      "meta": 8
+    }
+  ],
+  "limites": [
+    "Sem garantia de café da manhã, banheiro privativo ou disponibilidade.",
+    "Distâncias geodésicas não confirmam acesso ao traçado oficial.",
+    "Quartos estimados por vagas/2 são sinalizados individualmente.",
+    "Registros sem site do hotel ainda exigem pesquisa do contato comercial."
+  ]
+}

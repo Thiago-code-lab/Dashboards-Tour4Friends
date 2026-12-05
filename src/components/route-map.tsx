@@ -10,6 +10,7 @@ import { cityAvailability, cityCoordinates, cityPartners, LIMITED_CAPACITY_THRES
 import { dateLabel } from '../lib/format';
 import { localityTravelers } from '../lib/relational/analytics';
 import { hotelCategoryLabel } from '../lib/relational/scope';
+import { hotelCommitments } from '../lib/hospitality/capacity';
 
 const colors = ['#9a3412', '#1d4ed8', '#854d0e', '#6b21a8', '#075985', '#166534', '#334155'];
 const dashes = ['', '12 6', '3 6', '14 5 3 5', '8 5', '2 5', '14 8'];
@@ -25,10 +26,10 @@ export function RouteMap() {
   const routes = useMemo(() => itineraries.flatMap((itinerary): MapRoute[] => {
     const route = view.routes.find((item) => item.id === itinerary.id);
     if (!route || (routeId !== 'all' && route.id !== routeId)) return [];
-    return [{ id: route.id, name: route.shortName, referenceOnly: itinerary.referenceOnly,
+    return [{ id: route.id, name: route.shortName, referenceOnly: !data.routeNights?.some((stage) => stage.routeId === route.id),
       cities: itinerary.cities.map((city) => ({ ...city,
         position: [...cityCoordinates[city.id]!] as [number, number] })) }];
-  }), [view.routes, routeId]);
+  }), [data.routeNights, view.routes, routeId]);
   useEffect(() => {
     let cancelled = false;
     let observer: ResizeObserver | undefined;
@@ -85,7 +86,7 @@ export function RouteMap() {
     <div ref={host} className="route-map" role="region" aria-label="Mapa interativo da Península Ibérica" />
     {mapError && <p role="status">{mapError}</p>}
     <p className="chart-footnote">Coordenadas aproximadas e ligações esquemáticas entre cidades; não usar para navegação.
-      Lisboa: percurso de referência, com etapas operacionais pendentes. Filtros: {dateLabel(filters.start)} a {dateLabel(filters.end)}.</p>
+      {routes.some((route) => route.referenceOnly) && 'Há percursos de referência sem etapas operacionais cadastradas. '}Filtros: {dateLabel(filters.start)} a {dateLabel(filters.end)}.</p>
     <details className="map-city-list"><summary>Consultar roteiros e cidades pelo teclado</summary>
       {routes.map((route) => <div key={route.id}><h3>{itineraries.findIndex((item) => item.id === route.id) + 1}. {route.name}</h3>
         <div className="flex flex-wrap gap-2">{route.cities.map((city) =>
@@ -95,7 +96,7 @@ export function RouteMap() {
     {selection && <Dialog title={`${selection.route.name} · ${selection.city.name}`} onClose={() => setSelection(null)}>
       <CityCapacity routeId={selection.route.id} city={selection.city.name} departureId={selectedDeparture} />
       {selection.route.referenceOnly && <p>Percurso de referência. Não há etapas operacionais ou saídas cadastradas para Lisboa.</p>}
-      <p className="mt-4">Dados simulados da base relacional 2027 · {data.metadata.currency}.</p>
+      <p className="mt-4">Dados simulados · {data.metadata.sourceFilename ?? 'Base relacional'} · {data.metadata.currency}.</p>
     </Dialog>}
   </Panel>;
 }
@@ -107,9 +108,11 @@ function CityCapacity({ routeId, city, departureId }: { routeId: string; city: s
   const travelers = localityTravelers(data, view, routeId, city, departureId);
   const partnerMap = new Map(partners.map((partner) => [partner.id, partner]));
   const totalRooms = partners.reduce((sum, partner) => sum + (partner.rooms ?? 0), 0);
+  const commitments = hotelCommitments(data);
   const highOccupancy = slots.some((slot) => {
-    const rooms = partnerMap.get(slot.partnerId)?.rooms;
-    return rooms ? slot.committed / rooms > 0.8 : false;
+    const partner = partnerMap.get(slot.partnerId);
+    const rooms = partner && commitments.get(`${partner.sourceId ?? partner.id}:${slot.date}`)?.rooms;
+    return rooms != null && partner?.rooms ? rooms / partner.rooms >= 0.8 : false;
   });
   const lowRoomSupply = partners.length > 0 && totalRooms > 0 && totalRooms <= 10;
   return <div className="space-y-4">
@@ -120,7 +123,7 @@ function CityCapacity({ routeId, city, departureId }: { routeId: string; city: s
     {slots.some((slot) => slot.available < LIMITED_CAPACITY_THRESHOLD) &&
       <p className="notice" role="status">⚠ Atenção: Capacidade limitada. Priorizar reserva.</p>}
     {(highOccupancy || lowRoomSupply) &&
-      <p className="notice" role="status">⚠ Indicador de risco de lotação: {highOccupancy ? 'comprometimento acima de 80% dos quartos cadastrados' : ''}{highOccupancy && lowRoomSupply ? ' e ' : ''}{lowRoomSupply ? `apenas ${totalRooms} quartos cadastrados na localidade` : ''}.</p>}
+      <p className="notice" role="status">⚠ Indicador de risco de lotação: {highOccupancy ? 'comprometimento a partir de 80% dos quartos cadastrados, somando todos os roteiros na mesma data' : ''}{highOccupancy && lowRoomSupply ? ' e ' : ''}{lowRoomSupply ? `apenas ${totalRooms} quartos cadastrados na localidade` : ''}.</p>}
     <ul className="space-y-2">{slots.map((slot) => <li key={slot.id}>
       <strong>{dateLabel(slot.date)} · {slot.partnerName}</strong>
       <p>{slot.capacity} vagas contratadas · {slot.committed} comprometidas · {slot.available} livres · {slot.confirmed ? 'Confirmado pelo hotel' : 'Confirmação pendente'}</p>

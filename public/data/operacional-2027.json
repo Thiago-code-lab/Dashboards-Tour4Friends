@@ -238,7 +238,7 @@
     {
       "id": "CLI-001",
       "label": "Mariana Almeida",
-      "city": "São Paulo - SP",
+      "city": "São Paulo",
       "age": 52,
       "sex": "F",
       "state": "SP"
@@ -246,7 +246,7 @@
     {
       "id": "CLI-002",
       "label": "Fernanda Costa",
-      "city": "Rio de Janeiro - RJ",
+      "city": "Rio de Janeiro",
       "age": 48,
       "sex": "F",
       "state": "RJ"
@@ -254,7 +254,7 @@
     {
       "id": "CLI-003",
       "label": "Camila Oliveira",
-      "city": "Curitiba - PR",
+      "city": "Curitiba",
       "age": 61,
       "sex": "F",
       "state": "PR"
@@ -262,7 +262,7 @@
     {
       "id": "CLI-004",
       "label": "Patrícia Santos",
-      "city": "Belo Horizonte - MG",
+      "city": "Belo Horizonte",
       "age": 55,
       "sex": "F",
       "state": "MG"
@@ -270,7 +270,7 @@
     {
       "id": "CLI-005",
       "label": "Juliana Rodrigues",
-      "city": "Porto Alegre - RS",
+      "city": "Porto Alegre",
       "age": 43,
       "sex": "F",
       "state": "RS"
@@ -278,7 +278,7 @@
     {
       "id": "CLI-006",
       "label": "Beatriz Lima",
-      "city": "Florianópolis - SC",
+      "city": "Florianópolis",
       "age": 67,
       "sex": "F",
       "state": "SC"
@@ -286,7 +286,7 @@
     {
       "id": "CLI-007",
       "label": "Renata Pereira",
-      "city": "Campinas - SP",
+      "city": "Campinas",
       "age": 58,
       "sex": "F",
       "state": "SP"
@@ -294,7 +294,7 @@
     {
       "id": "CLI-008",
       "label": "Luciana Ferreira",
-      "city": "Niterói - RJ",
+      "city": "Niterói",
       "age": 49,
       "sex": "F",
       "state": "RJ"
@@ -302,7 +302,7 @@
     {
       "id": "CLI-009",
       "label": "Cláudia Ribeiro",
-      "city": "Santos - SP",
+      "city": "Santos",
       "age": 63,
       "sex": "F",
       "state": "SP"
@@ -310,7 +310,7 @@
     {
       "id": "CLI-010",
       "label": "Sandra Martins",
-      "city": "Londrina - PR",
+      "city": "Londrina",
       "age": 71,
       "sex": "F",
       "state": "PR"
@@ -318,7 +318,7 @@
     {
       "id": "CLI-011",
       "label": "Adriana Carvalho",
-      "city": "Joinville - SC",
+      "city": "Joinville",
       "age": 45,
       "sex": "F",
       "state": "SC"
@@ -326,7 +326,7 @@
     {
       "id": "CLI-012",
       "label": "Cristina Gomes",
-      "city": "Ribeirão Preto - SP",
+      "city": "Ribeirão Preto",
       "age": 54,
       "sex": "F",
       "state": "SP"
@@ -334,7 +334,7 @@
     {
       "id": "CLI-013",
       "label": "Simone Araújo",
-      "city": "Vitória - ES",
+      "city": "Vitória",
       "age": 60,
       "sex": "F",
       "state": "ES"
@@ -342,7 +342,7 @@
     {
       "id": "CLI-014",
       "label": "Vanessa Barbosa",
-      "city": "Caxias do Sul - RS",
+      "city": "Caxias do Sul",
       "age": 42,
       "sex": "F",
       "state": "RS"
@@ -350,7 +350,7 @@
     {
       "id": "CLI-015",
       "label": "Helena Rocha",
-      "city": "São José dos Campos - SP",
+      "city": "São José dos Campos",
       "age": 33,
       "sex": "F",
       "state": "SP"
@@ -358,7 +358,7 @@
     {
       "id": "CLI-016",
       "label": "Paulo Rocha",
-      "city": "Brasília - DF",
+      "city": "Brasília",
       "age": 57,
       "sex": "M",
       "state": "DF"
@@ -366,7 +366,7 @@
     {
       "id": "CLI-017",
       "label": "Carlos Teixeira",
-      "city": "São Paulo - SP",
+      "city": "São Paulo",
       "age": 64,
       "sex": "M",
       "state": "SP"
@@ -374,7 +374,7 @@
     {
       "id": "CLI-018",
       "label": "Roberto Monteiro",
-      "city": "Rio de Janeiro - RJ",
+      "city": "Rio de Janeiro",
       "age": 50,
       "sex": "M",
       "state": "RJ"
@@ -382,7 +382,7 @@
     {
       "id": "CLI-019",
       "label": "Luiz Moreira",
-      "city": "Curitiba - PR",
+      "city": "Curitiba",
       "age": 69,
       "sex": "M",
       "state": "PR"
@@ -390,7 +390,7 @@
     {
       "id": "CLI-020",
       "label": "João Correia",
-      "city": "Recife - PE",
+      "city": "Recife",
       "age": 78,
       "sex": "M",
       "state": "PE"

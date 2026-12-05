@@ -1,5 +1,13 @@
 import type { Dataset, Filters } from '../../types/domain';
 import type { ForecastResult } from './models';
+import { relationalScope } from '../relational/scope';
+
+function planningScope(data: Dataset, filters: Filters, months: string[]) {
+  const sorted = [...months].sort();
+  return relationalScope(data, { ...filters,
+    start: sorted[0] ? `${sorted[0]}-01` : filters.start,
+    end: sorted.length ? `${sorted.at(-1)}-31` : filters.end });
+}
 
 /** Future commitments constrain planning, never the model's training or validation. */
 export function capacityPlan(
@@ -22,8 +30,9 @@ export function capacityPlan(
     throw new Error('Parâmetros de capacidade inválidos.');
   const routes = new Map(data.routes.map((r) => [r.id, r]));
   const departures = new Map(data.departures.map((d) => [d.id, d]));
+  const scope = planningScope(data, filters, predictions.map((point) => point.month));
   const commitments = new Map<string, number>();
-  for (const booking of data.bookings) {
+  for (const booking of scope.bookings) {
     const departure = departures.get(booking.departureId)!;
     const route = routes.get(departure.routeId)!;
     if (
@@ -35,12 +44,12 @@ export function capacityPlan(
     )
       continue;
     const month = departure.date.slice(0, 7);
-    commitments.set(month, (commitments.get(month) ?? 0) + booking.travelerIds.length);
+    commitments.set(month, (commitments.get(month) ?? 0) + scope.travelerIds(booking).length);
   }
   return predictions.map((p) => {
     const simulated = p.predicted * (1 + adjustment / 100);
     const committed = commitments.get(p.month) ?? 0;
-    const selectedDepartures = data.departures.filter((departure) => {
+    const selectedDepartures = scope.departures.filter((departure) => {
       const route = routes.get(departure.routeId)!;
       return (
         departure.date.slice(0, 7) === p.month &&
@@ -61,6 +70,7 @@ export function capacityPlan(
         (slot) =>
           departureIds.has(slot.departureId) &&
           slot.confirmed &&
+          (!scope.locality || slot.locality === scope.locality) &&
           (filters.category === 'all' || slot.category === filters.category),
       )
       .reduce((sum, slot) => sum + slot.capacity, 0);
@@ -92,8 +102,9 @@ export function concreteCapacity(
   if (!Number.isFinite(contractedPercent) || Math.abs(contractedPercent) > 100)
     throw new Error('Simulação contratual inválida.');
   const routes = new Map(data.routes.map((route) => [route.id, route]));
+  const scope = planningScope(data, filters, months);
   const selected = new Set(
-    data.departures
+    scope.departures
       .filter((departure) => {
         const route = routes.get(departure.routeId)!;
         return (
@@ -106,7 +117,7 @@ export function concreteCapacity(
       .map((departure) => departure.id),
   );
   const commitments = new Map<string, number>();
-  for (const booking of data.bookings) {
+  for (const booking of scope.bookings) {
     if (
       booking.status !== 'confirmed' ||
       !selected.has(booking.departureId) ||
@@ -114,12 +125,13 @@ export function concreteCapacity(
     )
       continue;
     const key = `${booking.departureId}:${booking.category}`;
-    commitments.set(key, (commitments.get(key) ?? 0) + booking.travelerIds.length);
+    commitments.set(key, (commitments.get(key) ?? 0) + scope.travelerIds(booking).length);
   }
   return data.allocations
     .filter(
       (slot) =>
         selected.has(slot.departureId) &&
+        (!scope.locality || slot.locality === scope.locality) &&
         (filters.category === 'all' || slot.category === filters.category),
     )
     .map((slot) => {

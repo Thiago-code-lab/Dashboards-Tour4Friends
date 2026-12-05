@@ -16,7 +16,7 @@ export function customerRows(data: Dataset, filters: Filters) {
   for (const booking of scope.bookings) for (const id of scope.travelerIds(booking)) {
     const rows = byCustomer.get(id) ?? []; rows.push(booking); byCustomer.set(id,rows);
   }
-  return data.customers.filter((customer) => matchesCustomer(customer,filters)).map((customer) => {
+  return data.customers.filter((customer) => matchesCustomer(customer,filters) && byCustomer.has(customer.id)).map((customer) => {
     const bookings = byCustomer.get(customer.id) ?? [];
     const owned = bookings.filter((booking) => booking.customerId === customer.id);
     const ratings = bookings.flatMap((booking) => (feedback.get(booking.id) ?? [])
@@ -50,7 +50,8 @@ export function hotelDirectory(data: Dataset, view: Analysis, filters: Filters) 
   const bookings = Map.groupBy(view.confirmed,(row) => row.departureId);
   const commitments = hotelCommitments(data);
   return data.partners.filter((partner) => (!filters.city || filters.city === 'all' || partner.locality === filters.city) &&
-    view.routes.some((route) => partnerServes(partner,route.id))).map((partner) => {
+    ((filters.route === 'all' && filters.modality === 'all') ||
+      view.routes.some((route) => partnerServes(partner,route.id)))).map((partner) => {
     const used = slots.get(partner.id) ?? [];
     const clients = new Set(used.flatMap((slot) => (bookings.get(slot.departureId) ?? [])
       .filter((booking) => booking.category === slot.category).flatMap((booking) => booking.travelerIds)));

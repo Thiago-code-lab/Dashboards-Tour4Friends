@@ -24,12 +24,16 @@ function buildScope(data: Dataset, filters: Filters) {
   const departures = data.departures.filter((departure) => matchesRoute(routes.get(departure.routeId)!,filters) &&
     departure.date >= filters.start && departure.date <= filters.end && (!localityDepartures || localityDepartures.has(departure.id)));
   const departureIds = new Set(departures.map((departure) => departure.id));
-  const bookings = data.bookings.filter((booking) => departureIds.has(booking.departureId) &&
-    (filters.category === 'all' || filters.category === booking.category) && booking.travelerIds.some((id) => eligibleCustomers.has(id)));
   const hasDemographics = [filters.ageBand,filters.sex,filters.state].some((value) => value && value !== 'all');
+  const bookings = data.bookings.filter((booking) => departureIds.has(booking.departureId) &&
+    (filters.category === 'all' || filters.category === booking.category) &&
+    (!hasDemographics || booking.travelerIds.some((id) => eligibleCustomers.has(id))));
   const travelerIds = (booking: Booking): string[] => hasDemographics ? booking.travelerIds.filter((id) => eligibleCustomers.has(id)) : booking.travelerIds;
   const activeDepartureIds = new Set(bookings.filter((booking) => booking.status !== 'cancelled').map((booking) => booking.departureId));
-  const restrictDepartures = filters.category !== 'all' || hasDemographics || !!locality;
+  const restrictDepartures =
+    (Boolean(data.metadata.datasetId) && filters.category !== 'all') ||
+    hasDemographics ||
+    Boolean(locality);
   return { bookings, travelerIds, eligibleCustomers,
     departures: restrictDepartures ? departures.filter((departure) => activeDepartureIds.has(departure.id)) : departures,
     restrictDepartures, locality, hasDemographics };

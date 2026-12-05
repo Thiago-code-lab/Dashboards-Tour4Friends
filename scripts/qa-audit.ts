@@ -37,8 +37,8 @@ const measurements: Record<string, unknown>[] = [];
 try {
   for (const [width, height] of sizes) {
     const context = await browser.newContext({ viewport: { width, height } });
-    // Academic artifacts below reconcile against the original historical demo.json.
-    await context.addInitScript(() => localStorage.setItem('t4f-demo-source', 'historical'));
+    // Academic artifacts reconcile against the default operational SQL snapshot.
+    await context.addInitScript(() => localStorage.setItem('t4f-relational-source-v2', 'operacional-2027'));
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -98,7 +98,7 @@ try {
   }
   for (let run = 0; run < 5; run++) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    await context.addInitScript(() => localStorage.setItem('t4f-demo-source', 'historical'));
+    await context.addInitScript(() => localStorage.setItem('t4f-relational-source-v2', 'operacional-2027'));
     const page = await context.newPage();
     const started = Date.now();
     await page.goto(
@@ -106,10 +106,9 @@ try {
     );
     await page.getByTestId('analytics-fingerprint').waitFor();
     const initial = Date.now() - started;
-    await page.getByLabel('Filtrar roteiro', { exact: true }).selectOption('ROT-005');
-    const applyStarted = Date.now();
     const original = await page.getByTestId('analytics-fingerprint').innerText();
-    await page.getByRole('button', { name: 'Aplicar', exact: true }).click();
+    const applyStarted = Date.now();
+    await page.getByLabel('Filtrar roteiro', { exact: true }).selectOption('ROT-005');
     await page.waitForFunction(
       (previous) =>
         document.querySelector('[data-testid="analytics-fingerprint"]')?.textContent !== previous,

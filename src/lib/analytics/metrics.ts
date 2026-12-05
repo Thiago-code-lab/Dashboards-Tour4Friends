@@ -71,7 +71,8 @@ export function analyze(data: Dataset, filters: Filters) {
       (!scope.hasDemographics || (!!l.customerId && scope.eligibleCustomers.has(l.customerId))) &&
       (!scope.locality || scope.bookings.some((booking) => booking.leadId === l.id)),
   );
-  const feedback = data.feedback.filter((f) => bookingIds.has(f.bookingId));
+  const feedback = data.feedback.filter((f) => bookingIds.has(f.bookingId) &&
+    (!f.customerId || !scope.hasDemographics || scope.eligibleCustomers.has(f.customerId)));
   const bookingsByDep = Map.groupBy(confirmed, (b) => b.departureId);
   const allocations = data.allocations
     .filter(

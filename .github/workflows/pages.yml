@@ -91,6 +91,10 @@ jobs:
           python scripts/generate_demo_data.py
           git diff --exit-code -- public/data/demo.json
       - run: npm run data:validate
+      - name: Validate hotel research evidence, workbook and safe SQL seed
+        run: |
+          pip install -r scripts/requirements-data.txt
+          python -m unittest discover -s tests/data -p 'test_*.py'
       - run: npm test
       - name: Reproduce advanced analytical results
         run: npm run analytics:report
