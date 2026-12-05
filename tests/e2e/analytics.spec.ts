@@ -27,6 +27,7 @@ test('simulação preserva a base e permite consultar capacidade por data e etap
   page,
 }) => {
   await page.goto('#/demanda');
+  await page.getByLabel('Selecionar base de dados').selectOption('historica-2026');
   const fingerprint = await page.getByTestId('analytics-fingerprint').innerText();
   await page.getByRole('button', { name: 'Simular +10%', exact: true }).click();
   await expect(page.getByLabel('Variação do cenário')).toHaveValue('10');

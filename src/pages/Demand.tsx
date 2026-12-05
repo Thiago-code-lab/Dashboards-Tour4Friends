@@ -10,6 +10,7 @@ import { useIntelligence } from '../hooks/useIntelligence';
 import { ForecastValidation } from '../components/forecast-validation';
 import { AnalyticsLab } from '../components/analytics-lab';
 import { CapacitySimulator } from '../components/capacity-simulator';
+import { DemandBreakdown } from '../components/demand-breakdown';
 
 export default function Demand() {
   const { filters } = useAnalysis();
@@ -51,7 +52,7 @@ export default function Demand() {
         />
         <Kpi
           label="Meses projetados"
-          value={number(horizon)}
+          value={number(forecast.predictions.length)}
           detail={
             forecast.predictions[0]
               ? `A partir de ${monthLabel(forecast.predictions[0].month)}`
@@ -61,9 +62,12 @@ export default function Demand() {
           help="Projeção após o último mês completo filtrado. Acima de seis meses não há faixa de erros estimada."
         />
       </div>
+      <DemandBreakdown />
       <Panel
         title="A próxima jornada começa nos dados"
-        subtitle="Histórico azul · previsão cinza · faixa exploratória suave"
+        subtitle={forecast.predictions.length
+          ? 'Histórico azul · previsão cinza · faixa exploratória suave'
+          : 'Histórico observado · projeção indisponível neste recorte'}
         action={
           <label className="inline-select">
             Horizonte
@@ -82,6 +86,10 @@ export default function Demand() {
         }
       >
         <DemandChart forecast={forecast} scenario={scenario} full />
+        {!forecast.selected && <p className="notice" role="status">
+          {forecast.sample} meses completos disponíveis. A previsão exige pelo menos 6 meses e
+          3 meses com viajantes. Os gráficos descritivos e as saídas cadastradas continuam disponíveis.
+        </p>}
         <p className="panel-note">
           {forecast.uncertainty.kind === 'exploratory' && scenario === 0
             ? forecast.uncertainty.description
@@ -97,7 +105,7 @@ export default function Demand() {
             ? 'Modelo específico deste roteiro; séries esparsas podem usar fallback. A soma de previsões independentes não é reconciliada ao total.'
             : 'O modelo agregado é ajustado diretamente à série total.'}
         </p>
-        <details className="analysis-details">
+        {forecast.uncertainty.bands.length > 0 && <details className="analysis-details">
           <summary>Erros disponíveis por passo de previsão</summary>
           <ul>
             {forecast.uncertainty.bands.map((band) => (
@@ -109,7 +117,7 @@ export default function Demand() {
               </li>
             ))}
           </ul>
-        </details>
+        </details>}
         <p className="snapshot-id" data-testid="analytics-fingerprint">
           Versão analítica {forecast.metadata.model_version} · snapshot{' '}
           {forecast.metadata.fingerprint}

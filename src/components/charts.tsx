@@ -62,16 +62,16 @@ export function DemandChart({
           <i className="legend-dot blue" />
           Demanda observada
         </span>
-        <span>
+        {forecast.predictions.length > 0 && <span>
           <i className="legend-dash" />
           {scenario ? `Simulação ${scenario > 0 ? '+' : ''}${scenario}%` : 'Previsão'}
-        </span>
+        </span>}
         <span className="legend-unit">Viajantes / mês</span>
       </div>
       <div
         className="chart"
         role="img"
-        aria-label="Gráfico de demanda mensal observada em azul e prevista em cinza tracejado"
+        aria-label={forecast.predictions.length ? 'Gráfico de demanda mensal observada em azul e prevista em cinza tracejado' : 'Gráfico de demanda mensal observada'}
       >
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={points} margin={{ top: 22, right: 48, left: -20, bottom: 0 }}>
@@ -141,7 +141,7 @@ export function DemandChart({
                 fontSize={12}
               />
             </Line>
-            <Line
+            {forecast.predictions.length > 0 && <Line
               dataKey="predicted"
               stroke="#4A4A4A"
               strokeWidth={2.2}
@@ -156,7 +156,7 @@ export function DemandChart({
                 position="top"
                 fontSize={12}
               />
-            </Line>
+            </Line>}
             {boundary && forecast.predictions.length > 0 && (
               <ReferenceLine
                 x={boundary.month}
@@ -190,26 +190,34 @@ export function SimpleBarChart({
   rows,
   valueLabel,
   format = number,
+  horizontal = false,
 }: {
   rows: { name: string; value: number }[];
   valueLabel: string;
   format?: (v: number) => string;
+  horizontal?: boolean;
 }) {
   if (!rows.length) return <Empty />;
   return (
     <>
       <div className="chart" role="img" aria-label={`Gráfico de ${valueLabel}`}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={rows} margin={{ top: 15, right: 12, left: -12, bottom: 10 }}>
+          <BarChart data={rows} layout={horizontal ? 'vertical' : 'horizontal'}
+            margin={{ top: 15, right: horizontal ? 32 : 12, left: horizontal ? 0 : -12, bottom: 10 }}>
             <CartesianGrid stroke={grid} vertical={false} />
             <XAxis
-              dataKey="name"
+              dataKey={horizontal ? undefined : 'name'}
+              type={horizontal ? 'number' : 'category'}
+              tickFormatter={horizontal ? format : undefined}
               tick={{ fontSize: 10, fill: '#7d8796' }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tickFormatter={format}
+              dataKey={horizontal ? 'name' : undefined}
+              type={horizontal ? 'category' : 'number'}
+              width={horizontal ? 140 : 60}
+              tickFormatter={horizontal ? undefined : format}
               tick={{ fontSize: 10, fill: '#7d8796' }}
               axisLine={false}
               tickLine={false}
@@ -228,7 +236,7 @@ export function SimpleBarChart({
             >
               <LabelList
                 dataKey="value"
-                position="top"
+                position={horizontal ? 'right' : 'top'}
                 formatter={(value) => format(Number(value))}
                 fontSize={12}
               />
