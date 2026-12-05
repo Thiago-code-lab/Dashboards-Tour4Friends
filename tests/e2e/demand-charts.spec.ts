@@ -1,20 +1,26 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-test('base operacional curta renderiza sete gráficos e mantém os compromissos sem previsão', async ({ page }) => {
+test('demanda apresenta formatos distintos e preserva os valores e dados consultáveis', async ({ page }) => {
   await page.goto('#/demanda');
   await expect(page.getByTestId('analytics-fingerprint')).toBeVisible();
   for (const label of ['Gráfico de demanda mensal observada',
-    'Gráfico de Viajantes confirmados por roteiro', 'Gráfico de Reservas por situação',
-    'Gráfico de Viajantes confirmados nas saídas futuras', 'Gráfico de Vagas nas saídas futuras',
-    'Gráfico de Média de viajantes', 'Gráfico de Meses em cada faixa de viajantes']) {
+    'Gráfico de Viajantes confirmados por roteiro', 'Distribuição dos meses por volume de viajantes']) {
     const chart = page.getByRole('img', { name: label, exact: true });
     await expect(chart.locator('svg')).toBeVisible();
     expect(await chart.locator('.recharts-line-curve,.recharts-bar-rectangle').count(), label).toBeGreaterThan(0);
     expect(await chart.evaluate((node) => node.clientHeight)).toBeGreaterThan(100);
   }
+  await expect(page.locator('.reservation-ring .recharts-pie-sector')).toHaveCount(3);
+  await expect(page.locator('.reservation-ring-center')).toContainText('90%');
+  await expect(page.locator('.reservation-key')).toContainText('20 reservas');
+  await expect(page.locator('.season-tile')).toHaveCount(12);
+  await expect(page.locator('.season-level-unknown.season-tile')).toHaveCount(7);
+  await expect(page.getByRole('meter', { name: /Viajantes confirmados em/ }).first()).toHaveAttribute('aria-valuenow', '10');
   await expect(page.getByRole('button', { name: 'Simular +10%' })).toBeDisabled();
+  await page.getByText('Consultar planejamento mensal e exportar dados', { exact: true }).click();
   await expect(page.getByRole('table', { name: 'Saídas futuras cadastradas', exact: true })).toContainText('10');
+  await page.getByText('Consultar hospedagens por etapa e exportar dados', { exact: true }).click();
   await expect(page.getByRole('table', { name: 'Capacidade por data e etapa', exact: true })).toBeVisible();
   await expect(page.getByRole('table', { name: 'Comparação de modelos na validação', exact: true })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

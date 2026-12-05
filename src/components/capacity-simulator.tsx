@@ -5,7 +5,7 @@ import { capacityPlan, concreteCapacity, scheduledCapacityPlan, scheduledPlannin
 import { monthLabel, number } from '../lib/format';
 import { DataTable, Panel } from './ui';
 import { exportCsv } from '../lib/csv';
-import { SimpleBarChart } from './charts';
+import { CapacityOccupancy } from './demand-visuals';
 
 type PlanningRow = Omit<ReturnType<typeof capacityPlan>[number], 'predicted' | 'simulated'> & {
   predicted: number | null; simulated: number | null;
@@ -116,14 +116,9 @@ export function CapacitySimulator({
         vagas-noite de insuficiência nos compromissos concretos após a simulação contratual. Nenhuma
         alteração é gravada.
       </p>
-      {plan.length > 0 ? <div className="two-column">
-        <section><h3>Viajantes confirmados nas saídas futuras</h3>
-          <SimpleBarChart rows={plan.map((row) => ({ name: monthLabel(row.month), value: row.committed }))}
-            valueLabel="Viajantes confirmados nas saídas futuras" /></section>
-        <section><h3>Capacidade das saídas futuras</h3>
-          <SimpleBarChart rows={plan.map((row) => ({ name: monthLabel(row.month), value: row.simulatedCapacity }))}
-            valueLabel="Vagas nas saídas futuras" /></section>
-      </div> : <p className="panel-prose">Não há saídas futuras cadastradas para este recorte.</p>}
+      {plan.length > 0 ? <CapacityOccupancy rows={plan} /> : <p className="panel-prose">Não há saídas futuras cadastradas para este recorte.</p>}
+      <details className="demand-data-details">
+      <summary>Consultar planejamento mensal e exportar dados</summary>
       <DataTable
         rows={plan}
         rowKey={(row) => row.month}
@@ -164,6 +159,7 @@ export function CapacitySimulator({
         ]}
         onExport={(rows) => exportCsv('t4f-previsao.csv', rows)}
       />
+      </details>
       <p className="panel-note">
         Máximo entre previsão simulada arredondada para cima e confirmados. Viajantes/mês e
         vagas-noite têm unidades diferentes: não são subtraídos. Capacidade das saídas é
@@ -173,6 +169,8 @@ export function CapacitySimulator({
         hierárquica.
       </p>
       <h3 className="admin-subtitle">Compromissos concretos por data e etapa</h3>
+      <details className="demand-data-details">
+      <summary>Consultar hospedagens por etapa e exportar dados</summary>
       <label className="checkbox-label">
         <input
           type="checkbox"
@@ -209,6 +207,7 @@ export function CapacitySimulator({
         ]}
         onExport={(rows) => exportCsv('t4f-capacidade-etapas.csv', rows)}
       />
+      </details>
       <p className="panel-note">
         Um slot sem contrato confirmado contribui com zero vagas contratadas. Somente reservas
         futuras confirmadas são verificadas por data/etapa. Vagas extras na saída não aumentam

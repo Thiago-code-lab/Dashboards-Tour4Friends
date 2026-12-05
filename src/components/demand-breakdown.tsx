@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { useAnalysis } from '../app/context';
 import { SimpleBarChart } from './charts';
 import { Panel } from './ui';
+import { ReservationDonut } from './demand-visuals';
+import { number, percent } from '../lib/format';
 
 /** Descriptive views use the complete filtered cohort, independently of model eligibility. */
 export function DemandBreakdown() {
@@ -19,14 +21,17 @@ export function DemandBreakdown() {
       { name: 'Canceladas', value: counts.cancelled },
     ] : [];
   }, [view.bookings]);
-  return <div className="two-column" data-testid="demand-breakdown">
+  const total = routes.reduce((sum, row) => sum + row.value, 0);
+  return <div className="two-column demand-composition" data-testid="demand-breakdown">
     <Panel title="Demanda confirmada por roteiro"
       subtitle="Viajantes nas reservas confirmadas do período, incluindo saídas futuras cadastradas">
+      {routes[0] && <div className="route-leader"><span className="visual-eyebrow">ROTEIRO EM DESTAQUE</span>
+        <strong>{routes[0].name}</strong><span>{number(routes[0].value)} viajantes · {percent(routes[0].value / total * 100)} da demanda confirmada</span></div>}
       <SimpleBarChart rows={routes} valueLabel="Viajantes confirmados por roteiro" horizontal />
     </Panel>
     <Panel title="Reservas por situação"
       subtitle="Reservas cadastradas no recorte atual; os valores não são previsões">
-      <SimpleBarChart rows={statuses} valueLabel="Reservas por situação" />
+      <ReservationDonut rows={statuses} />
     </Panel>
   </div>;
 }

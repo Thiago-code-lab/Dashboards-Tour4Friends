@@ -4,6 +4,7 @@ import { number, percent } from '../lib/format';
 import { DataTable, Panel } from './ui';
 import { SimpleBarChart } from './charts';
 import { exportCsv } from '../lib/csv';
+import { SeasonalityCalendar, VolumeDistribution } from './demand-visuals';
 
 export type Intelligence = ReturnType<typeof useIntelligence>;
 export function AnalyticsLab({ analysis }: { analysis: Intelligence }) {
@@ -12,8 +13,8 @@ export function AnalyticsLab({ analysis }: { analysis: Intelligence }) {
   const { seasonality, cancellations } = analysis;
   return (
     <Panel
-      title="Laboratório analítico"
-      subtitle="Duas perguntas de negócio · evidências sintéticas, métodos e limites"
+      title="Padrões da demanda"
+      subtitle="Explore a concentração das viagens e acompanhe os cancelamentos"
     >
       <div className="analysis-tabs" role="group" aria-label="Análises estatísticas">
         {[
@@ -40,13 +41,8 @@ export function AnalyticsLab({ analysis }: { analysis: Intelligence }) {
             Somente meses completos, inclusive zeros, no histórico filtrado. Estatística descritiva
             por mês do calendário; nenhum teste inferencial de sazonalidade.
           </p>
-          <SimpleBarChart
-            rows={seasonality.months.filter((row) => row.n > 0).map((row) => ({
-              name: String(row.month).padStart(2, '0'),
-              value: row.mean ?? 0,
-            }))}
-            valueLabel="Média de viajantes"
-          />
+          <SeasonalityCalendar rows={seasonality.months} />
+          <details className="demand-data-details"><summary>Consultar estatísticas mensais e exportar dados</summary>
           <DataTable
             rows={seasonality.months}
             rowKey={(row) => String(row.month)}
@@ -63,12 +59,10 @@ export function AnalyticsLab({ analysis }: { analysis: Intelligence }) {
             ]}
             onExport={(rows) => exportCsv('t4f-sazonalidade.csv', rows)}
           />
+          </details>
           <p className="analysis-conclusion">{seasonality.conclusion}</p>
           <h3>Distribuição dos volumes mensais</h3>
-          <SimpleBarChart
-            rows={seasonality.histogram}
-            valueLabel="Meses em cada faixa de viajantes"
-          />
+          <VolumeDistribution rows={seasonality.histogram} />
           <p className="panel-note">
             Distribuição mensal: n={seasonality.distribution.n}, mediana{' '}
             {number(seasonality.distribution.median)}, quartis {number(seasonality.distribution.q1)}
