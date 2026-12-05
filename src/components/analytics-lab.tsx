@@ -41,7 +41,7 @@ export function AnalyticsLab({ analysis }: { analysis: Intelligence }) {
             por mês do calendário; nenhum teste inferencial de sazonalidade.
           </p>
           <SimpleBarChart
-            rows={seasonality.months.map((row) => ({
+            rows={seasonality.months.filter((row) => row.n > 0).map((row) => ({
               name: String(row.month).padStart(2, '0'),
               value: row.mean ?? 0,
             }))}

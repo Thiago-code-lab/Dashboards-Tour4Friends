@@ -15,8 +15,11 @@ import { Badge, DataTable, Panel, Empty } from './ui';
 import { exportCsv } from '../lib/csv';
 
 export function ForecastValidation({ forecast }: { forecast: ForecastResult }) {
-  const [horizon, setHorizon] = useState(3);
+  const [requestedHorizon, setHorizon] = useState(3);
   const [origin, setOrigin] = useState('');
+  const availableHorizons = [...new Set(forecast.validation.map((score) => score.horizon))].sort((a, b) => a - b);
+  const horizon = availableHorizons.includes(requestedHorizon) ? requestedHorizon :
+    availableHorizons.includes(3) ? 3 : availableHorizons[0] ?? 3;
   const scores = forecast.validation.filter((score) => score.horizon === horizon);
   const windows = forecast.windows.filter(
     (window) => window.horizon === horizon && window.modelId === forecast.selectedId,
@@ -24,6 +27,16 @@ export function ForecastValidation({ forecast }: { forecast: ForecastResult }) {
   const window = windows.find((row) => row.origin === origin) ?? windows.at(-1);
   const selectedScore = scores.find((score) => score.modelId === forecast.selectedId);
   const finalScore = forecast.metrics.find((score) => score.modelId === forecast.selectedId);
+  if (!availableHorizons.length) return <Panel title="Validação temporal"
+    subtitle="Comparação de modelos disponível quando há meses suficientes para treino e teste">
+    <div className="method-summary"><Badge tone="blue">{forecast.selected ?? 'Sem estimativa'}</Badge>
+      <p>{forecast.reason}</p></div>
+    <div className="evaluation-summary" data-testid="final-evaluation">
+      <h3>Teste final independente da seleção</h3>
+      <p>Histórico insuficiente para comparar modelos e separar treino e teste neste recorte.
+        As análises descritivas abaixo usam os registros disponíveis, sem gerar previsões artificiais.</p>
+    </div>
+  </Panel>;
   return (
     <Panel
       title="Validação temporal"
@@ -41,7 +54,7 @@ export function ForecastValidation({ forecast }: { forecast: ForecastResult }) {
             value={horizon}
             onChange={(event) => setHorizon(Number(event.target.value))}
           >
-            {[1, 3, 6].map((value) => (
+            {availableHorizons.map((value) => (
               <option value={value} key={value}>
                 {value} {value === 1 ? 'mês' : 'meses'}
               </option>

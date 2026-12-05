@@ -1,10 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useAnalysis } from '../app/context';
 import type { ForecastResult } from '../lib/forecasting/models';
-import { capacityPlan, concreteCapacity } from '../lib/forecasting/capacity';
+import { capacityPlan, concreteCapacity, scheduledCapacityPlan, scheduledPlanningMonths } from '../lib/forecasting/capacity';
 import { monthLabel, number } from '../lib/format';
 import { DataTable, Panel } from './ui';
 import { exportCsv } from '../lib/csv';
+import { SimpleBarChart } from './charts';
+
+type PlanningRow = Omit<ReturnType<typeof capacityPlan>[number], 'predicted' | 'simulated'> & {
+  predicted: number | null; simulated: number | null;
+};
 
 export function CapacitySimulator({
   forecast,
@@ -18,24 +23,29 @@ export function CapacitySimulator({
   const { data, filters } = useAnalysis();
   const [extra, setExtra] = useState(0);
   const [contracted, setContracted] = useState(0);
-  const [shortagesOnly, setShortagesOnly] = useState(true);
-  const plan = useMemo(
+  const [shortagesOnly, setShortagesOnly] = useState(false);
+  const hasForecast = forecast.predictions.length > 0;
+  const displayedScenario = hasForecast ? scenario : 0;
+  const months = useMemo(() => hasForecast ? forecast.predictions.map((point) => point.month) :
+    scheduledPlanningMonths(data, filters), [hasForecast, forecast.predictions, data, filters]);
+  const plan = useMemo<PlanningRow[]>(
     () =>
-      capacityPlan(data, filters, forecast.predictions, scenario, {
+      hasForecast ? capacityPlan(data, filters, forecast.predictions, scenario, {
         extraPerDeparture: extra,
         contractedPercent: contracted,
-      }),
-    [data, filters, forecast.predictions, scenario, extra, contracted],
+      }) : scheduledCapacityPlan(data, filters, { extraPerDeparture: extra, contractedPercent: contracted }),
+    [hasForecast, data, filters, forecast.predictions, scenario, extra, contracted],
   );
   const slots = useMemo(
     () =>
       concreteCapacity(
         data,
         filters,
-        forecast.predictions.map((point) => point.month),
+        months,
         contracted,
+        !hasForecast,
       ),
-    [data, filters, forecast.predictions, contracted],
+    [data, filters, months, contracted, hasForecast],
   );
   const shortageNights = slots.reduce((sum, slot) => sum + slot.shortage, 0);
   const additional = plan.reduce((sum, row) => sum + row.additionalTravelers, 0);
@@ -44,12 +54,16 @@ export function CapacitySimulator({
       title="Planejamento de capacidade"
       subtitle="Simulação mensal de demanda e verificação dos compromissos por data/etapa"
     >
+      {!hasForecast && <p className="notice" role="status">
+        Sem previsão estatística: o planejamento mostra as saídas futuras cadastradas no período e
+        seus viajantes confirmados. Previsão e cenário de demanda permanecem sem estimativa.
+      </p>}
       <div className="simulation-grid">
         <label>
           Variação da demanda:{' '}
           <strong>
-            {scenario > 0 ? '+' : ''}
-            {scenario}%
+            {displayedScenario > 0 ? '+' : ''}
+            {displayedScenario}%
           </strong>
           <input
             type="range"
@@ -57,7 +71,8 @@ export function CapacitySimulator({
             min={-30}
             max={30}
             step={5}
-            value={scenario}
+            value={displayedScenario}
+            disabled={!hasForecast}
             onChange={(event) => setScenario(Number(event.target.value))}
           />
         </label>
@@ -90,21 +105,29 @@ export function CapacitySimulator({
             ))}
           </select>
         </label>
-        <button className="button small" onClick={() => setScenario(10)}>
+        <button className="button small" onClick={() => setScenario(10)} disabled={!hasForecast}>
           Simular +10%
         </button>
       </div>
       <p className="analysis-conclusion" data-testid="capacity-scenario-result">
-        Cenário {scenario > 0 ? '+' : ''}
-        {scenario}%: {additional >= 0 ? '+' : ''}
+        Cenário {displayedScenario > 0 ? '+' : ''}
+        {displayedScenario}%: {additional >= 0 ? '+' : ''}
         {number(additional)} viajantes a planejar frente à base; {number(shortageNights)}{' '}
         vagas-noite de insuficiência nos compromissos concretos após a simulação contratual. Nenhuma
         alteração é gravada.
       </p>
+      {plan.length > 0 ? <div className="two-column">
+        <section><h3>Viajantes confirmados nas saídas futuras</h3>
+          <SimpleBarChart rows={plan.map((row) => ({ name: monthLabel(row.month), value: row.committed }))}
+            valueLabel="Viajantes confirmados nas saídas futuras" /></section>
+        <section><h3>Capacidade das saídas futuras</h3>
+          <SimpleBarChart rows={plan.map((row) => ({ name: monthLabel(row.month), value: row.simulatedCapacity }))}
+            valueLabel="Vagas nas saídas futuras" /></section>
+      </div> : <p className="panel-prose">Não há saídas futuras cadastradas para este recorte.</p>}
       <DataTable
         rows={plan}
         rowKey={(row) => row.month}
-        label="Meses projetados"
+        label={hasForecast ? 'Meses projetados' : 'Saídas futuras cadastradas'}
         columns={[
           {
             key: 'month',

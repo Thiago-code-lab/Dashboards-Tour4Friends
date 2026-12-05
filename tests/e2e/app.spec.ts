@@ -63,6 +63,7 @@ test('cenários, busca e CSV funcionam', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Demanda e previsões', exact: true }),
   ).toBeVisible();
+  await page.getByLabel('Selecionar base de dados').selectOption('historica-2026');
   await page.getByRole('button', { name: 'Simular +10%' }).click();
   await expect(page.getByLabel('Variação do cenário')).toHaveValue('10');
   await expect(page.getByTestId('analytics-fingerprint')).toBeVisible();

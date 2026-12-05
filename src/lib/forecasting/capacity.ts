@@ -2,6 +2,20 @@ import type { Dataset, Filters } from '../../types/domain';
 import type { ForecastResult } from './models';
 import { relationalScope } from '../relational/scope';
 
+/** Concrete scheduled trips remain visible even when a statistical forecast is unavailable. */
+export function scheduledPlanningMonths(data: Dataset, filters: Filters): string[] {
+  const scope = relationalScope(data, filters);
+  return [...new Set(scope.departures.filter((departure) => departure.date > data.metadata.historyEnd)
+    .map((departure) => departure.date.slice(0, 7)))].sort();
+}
+
+export function scheduledCapacityPlan(data: Dataset, filters: Filters,
+  simulation: { extraPerDeparture?: number; contractedPercent?: number } = {}) {
+  const months = scheduledPlanningMonths(data, filters);
+  const rows = capacityPlan(data, filters, months.map((month) => ({ month, predicted: 0 })), 0, simulation, true);
+  return rows.map((row) => ({ ...row, predicted: null, simulated: null }));
+}
+
 function planningScope(data: Dataset, filters: Filters, months: string[]) {
   const sorted = [...months].sort();
   return relationalScope(data, { ...filters,
@@ -16,6 +30,7 @@ export function capacityPlan(
   predictions: ForecastResult['predictions'],
   adjustment = 0,
   simulation: { extraPerDeparture?: number; contractedPercent?: number } = {},
+  respectPeriod = false,
 ) {
   if (
     !Number.isFinite(adjustment) ||
@@ -30,7 +45,8 @@ export function capacityPlan(
     throw new Error('Parâmetros de capacidade inválidos.');
   const routes = new Map(data.routes.map((r) => [r.id, r]));
   const departures = new Map(data.departures.map((d) => [d.id, d]));
-  const scope = planningScope(data, filters, predictions.map((point) => point.month));
+  const scope = respectPeriod ? relationalScope(data, filters) :
+    planningScope(data, filters, predictions.map((point) => point.month));
   const commitments = new Map<string, number>();
   for (const booking of scope.bookings) {
     const departure = departures.get(booking.departureId)!;
@@ -98,11 +114,12 @@ export function concreteCapacity(
   filters: Filters,
   months: string[],
   contractedPercent = 0,
+  respectPeriod = false,
 ) {
   if (!Number.isFinite(contractedPercent) || Math.abs(contractedPercent) > 100)
     throw new Error('Simulação contratual inválida.');
   const routes = new Map(data.routes.map((route) => [route.id, route]));
-  const scope = planningScope(data, filters, months);
+  const scope = respectPeriod ? relationalScope(data, filters) : planningScope(data, filters, months);
   const selected = new Set(
     scope.departures
       .filter((departure) => {
@@ -131,6 +148,7 @@ export function concreteCapacity(
     .filter(
       (slot) =>
         selected.has(slot.departureId) &&
+        (!respectPeriod || (slot.date >= filters.start && slot.date <= filters.end)) &&
         (!scope.locality || slot.locality === scope.locality) &&
         (filters.category === 'all' || slot.category === filters.category),
     )
