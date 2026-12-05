@@ -5,6 +5,8 @@ import { customerRows, hotelDirectory, localityTravelers } from '../src/lib/rela
 import { relationalScope } from '../src/lib/relational/scope';
 import { analyze, DEFAULT_FILTERS } from '../src/lib/analytics/metrics';
 import { validateDataset } from '../src/lib/validation/dataset';
+import { cancellationAnalysis } from '../src/lib/analytics/statistics';
+import { capacityPlan, concreteCapacity } from '../src/lib/forecasting/capacity';
 
 const bundle = (source: string) => JSON.parse(readFileSync(`public/data/${source}.tables.json`, 'utf8'));
 const operational = buildRelationalDataset(bundle('operacional-2027'));
@@ -74,6 +76,11 @@ describe('cruzamentos no mesmo recorte', () => {
     expect(view.servedTravelers).toBe(0);
     expect(customerRows(operational, selection)).toEqual([]);
     expect(localityTravelers(operational, view, 'ROT-002', 'Astorga')).toEqual([]);
+    expect(cancellationAnalysis(operational, selection).n).toBe(0);
+    const plan = capacityPlan(operational, selection, [{ month: '2027-10', predicted: 3 }]);
+    expect(plan[0].committed).toBe(0);
+    expect(plan[0].scheduledCapacity).toBe(0);
+    expect(concreteCapacity(operational, selection, ['2027-10'])).toEqual([]);
   });
 
   it('mantém no diretório parceiros cadastrados sem utilização', () => {

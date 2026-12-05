@@ -2,7 +2,7 @@ import type { Dataset, Filters } from '../../types/domain';
 import type { Observation } from '../forecasting/models';
 import { describe, quantile, wilson, fingerprint } from './numerical';
 import { nps } from './metrics';
-import { matchesRoute } from './route-scope';
+import { relationalScope } from '../relational/scope';
 import { number, percent } from '../format';
 
 export function seasonalAnalysis(history: Observation[]) {
@@ -38,19 +38,8 @@ export function seasonalAnalysis(history: Observation[]) {
 }
 
 export function historicalBookings(data: Dataset, filters: Filters) {
-  const routes = new Map(data.routes.map((route) => [route.id, route]));
-  const departures = new Map(data.departures.map((departure) => [departure.id, departure]));
   const cutoff = filters.end < data.metadata.historyEnd ? filters.end : data.metadata.historyEnd;
-  return data.bookings.filter((booking) => {
-    const departure = departures.get(booking.departureId)!;
-    const route = routes.get(departure.routeId)!;
-    return (
-      departure.date >= filters.start &&
-      departure.date <= cutoff &&
-      matchesRoute(route, filters) &&
-      (filters.category === 'all' || booking.category === filters.category)
-    );
-  });
+  return relationalScope(data, { ...filters, end: cutoff }).bookings;
 }
 
 export function cancellationAnalysis(data: Dataset, filters: Filters) {
