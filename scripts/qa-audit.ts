@@ -37,6 +37,8 @@ const measurements: Record<string, unknown>[] = [];
 try {
   for (const [width, height] of sizes) {
     const context = await browser.newContext({ viewport: { width, height } });
+    // Academic artifacts below reconcile against the original historical demo.json.
+    await context.addInitScript(() => localStorage.setItem('t4f-demo-source', 'historical'));
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -96,6 +98,7 @@ try {
   }
   for (let run = 0; run < 5; run++) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await context.addInitScript(() => localStorage.setItem('t4f-demo-source', 'historical'));
     const page = await context.newPage();
     const started = Date.now();
     await page.goto(

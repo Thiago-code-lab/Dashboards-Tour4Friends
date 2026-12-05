@@ -1,5 +1,6 @@
 import type { Booking, Dataset, Filters, Thresholds } from '../../types/domain';
 import { divide, mean, monthRange, sum } from '../format';
+import { matchesRoute } from './route-scope';
 
 export function nps(scores: number[]): number | null {
   if (!scores.length) return null;
@@ -51,9 +52,7 @@ export function analyze(data: Dataset, filters: Filters) {
   const customerMap = new Map(data.customers.map((c) => [c.id, c]));
   const partnerMap = new Map(data.partners.map((p) => [p.id, p]));
   const allByDeparture = Map.groupBy(data.bookings, (b) => b.departureId);
-  const routeMatches = (id: string) =>
-    (filters.route === 'all' || id === filters.route) &&
-    (filters.modality === 'all' || routeMap.get(id)?.modality === filters.modality);
+  const routeMatches = (id: string) => matchesRoute(routeMap.get(id)!, filters);
   const routes = data.routes.filter((r) => routeMatches(r.id));
   const bookings = data.bookings.filter(
     (b) =>
@@ -120,10 +119,17 @@ export function analyze(data: Dataset, filters: Filters) {
     };
   });
   const bookingsByMonth = Map.groupBy(bookingRows, (b) => b.travelDate.slice(0, 7));
-  const costsByMonth = Map.groupBy(costs, (c) => c.date.slice(0, 7));
+  const costsByMonth = Map.groupBy(costs, (c) =>
+    (data.metadata.profile === 'relational_2027' ? depMap.get(c.departureId)!.date : c.date).slice(
+      0,
+      7,
+    ),
+  );
   const feedbackByMonth = Map.groupBy(feedback, (f) => f.date.slice(0, 7));
   const monthly = monthRange(
-    filters.start,
+    data.metadata.profile === 'relational_2027' && filters.start < data.metadata.historyStart
+      ? data.metadata.historyStart
+      : filters.start,
     filters.end < data.metadata.historyEnd ? filters.end : data.metadata.historyEnd,
   ).map((month) => {
     const rows = bookingsByMonth.get(month) ?? [];
@@ -195,6 +201,7 @@ export function analyze(data: Dataset, filters: Filters) {
       (b) => b.totalAmount,
     );
   return {
+    currency: data.metadata.currency,
     bookings,
     confirmed,
     bookingRows,

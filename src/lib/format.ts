@@ -1,18 +1,32 @@
 const numbers = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
-const euros = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-});
+const compactNumbers = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+export type Currency = 'BRL' | 'EUR';
+const currencyFormatters = {
+  BRL: new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    maximumFractionDigits: 0,
+  }),
+  EUR: new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 2,
+  }),
+};
 export const number = (value: number | null | undefined): string =>
   value == null ? '—' : numbers.format(value);
-export const money = (value: number): string => euros.format(value);
-export const compactMoney = (value: number): string =>
+export const money = (value: number, currency: Currency = 'BRL'): string =>
+  currencyFormatters[currency].format(value);
+export const compactMoney = (value: number, currency: Currency = 'BRL'): string =>
   value >= 1_000_000
-    ? `€ ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value / 1_000_000)} mi`
+    ? `${currency === 'EUR' ? '€' : 'R$'} ${compactNumbers.format(value / 1_000_000)} mi`
     : value >= 1000
-      ? `€ ${number(value / 1000)} mil`
-      : money(value);
+      ? `${currency === 'EUR' ? '€' : 'R$'} ${number(value / 1000)} mil`
+      : money(value, currency);
+export const moneyFormatters = (currency: Currency) => ({
+  money: (value: number) => money(value, currency),
+  compactMoney: (value: number) => compactMoney(value, currency),
+});
 export const percent = (value: number | null): string =>
   value == null ? '—' : `${number(value)}%`;
 export const dateLabel = (date: string): string =>

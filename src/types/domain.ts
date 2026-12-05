@@ -31,6 +31,8 @@ export const datasetSchema = z.object({
     historyStart: isoDate,
     historyEnd: isoDate,
     currency: z.enum(['BRL', 'EUR']),
+    profile: z.literal('relational_2027').optional(),
+    notes: z.array(z.string().max(600)).optional(),
   }),
   routes: z.array(
     z.object({
@@ -42,13 +44,43 @@ export const datasetSchema = z.object({
       days: count.positive().nullable(),
       distanceKm: z.number().finite().nonnegative().nullable(),
       stages: z.array(id),
+      way: z.enum(['Francês', 'Português']).optional(),
     }),
   ),
-  customers: z.array(z.object({ id, label: id })),
-  routeNights: z.array(z.object({ id, routeId: id, order: count.positive(), day: count.positive(),
-    nights: count.positive(), cityId: id, city: id, country: id, kind: id })).optional(),
-  prices: z.array(z.object({ routeId: id, category: categorySchema,
-    occupancy: z.enum(['individual', 'duplo']), unitCents: count })).optional(),
+  customers: z.array(
+    z.object({
+      id,
+      label: id,
+      city: id.optional(),
+      age: count.optional(),
+      sex: z.enum(['F', 'M']).optional(),
+    }),
+  ),
+  routeNights: z
+    .array(
+      z.object({
+        id,
+        routeId: id,
+        order: count.positive(),
+        day: count.positive(),
+        nights: count.positive(),
+        cityId: id,
+        city: id,
+        country: id,
+        kind: id,
+      }),
+    )
+    .optional(),
+  prices: z
+    .array(
+      z.object({
+        routeId: id,
+        category: categorySchema,
+        occupancy: z.enum(['individual', 'duplo']),
+        unitCents: count,
+      }),
+    )
+    .optional(),
   departures: z.array(
     z.object({
       id,
@@ -73,9 +105,21 @@ export const datasetSchema = z.object({
       customerId: id.optional(),
     }),
   ),
-  partners: z.array(z.object({ id, name: id, routeId: id, locality: id,
-    sourceId: id.optional(), rooms: count.optional(), cityId: id.optional(), country: id.optional(),
-    hotelCategory: z.enum(['Premium', 'Conforto', 'Economica']).optional() })),
+  partners: z.array(
+    z.object({
+      id,
+      name: id,
+      routeId: id.nullable(),
+      routeIds: z.array(id).optional(),
+      locality: id,
+      sourceId: id.optional(),
+      cityId: id.optional(),
+      country: id.optional(),
+      hotelCategory: z.enum(['Premium', 'Conforto', 'Economica']).optional(),
+      rooms: count.optional(),
+      category: categorySchema.optional(),
+    }),
+  ),
   allocations: z.array(
     z.object({
       id,
@@ -84,9 +128,10 @@ export const datasetSchema = z.object({
       locality: id,
       date: isoDate,
       category: categorySchema,
+      hotelCategory: categorySchema.optional(),
+      partnerCategory: z.string().optional(),
       capacity: count.positive(),
       confirmed: z.boolean(),
-      partnerCategory: z.string().optional(),
     }),
   ),
   costs: z.array(
@@ -98,7 +143,6 @@ export const datasetSchema = z.object({
       budget: money,
       amount: money,
       status: z.enum(['realized', 'estimated']),
-      incurredAt: isoDate.optional(),
     }),
   ),
   payments: z.array(z.object({ id, bookingId: id, date: isoDate, amount: money })),
@@ -106,6 +150,7 @@ export const datasetSchema = z.object({
     z.object({
       id,
       bookingId: id,
+      customerId: id.optional(),
       date: isoDate,
       nps: count.max(10),
       service: count.max(10),
@@ -120,6 +165,7 @@ export type Booking = z.infer<typeof bookingSchema>;
 export type Route = Dataset['routes'][number];
 export type Category = z.infer<typeof categorySchema>;
 export type Filters = {
+  way?: 'all' | 'Francês' | 'Português';
   start: string;
   end: string;
   route: string;

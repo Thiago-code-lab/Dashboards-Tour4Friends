@@ -1,4 +1,6 @@
 fastapi==0.162.2
+# FastAPI 0.162.2 passes positional arguments removed by OpenTelemetry 1.46.
+opentelemetry-api==1.45.2
 uvicorn[standard]==0.54.0
 pydantic[email]==2.14.3
 pydantic-settings==2.16.2

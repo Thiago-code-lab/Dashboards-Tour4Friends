@@ -15,7 +15,7 @@ import {
 import { useAnalysis } from '../app/context';
 import { PageHeading, GlobalFilters } from '../components/layout';
 import { Badge, DataTable, Empty, Kpi, Panel } from '../components/ui';
-import { compactMoney, money, monthLabel, number } from '../lib/format';
+import { moneyFormatters, monthLabel, number } from '../lib/format';
 import { exportCsv } from '../lib/csv';
 import { RouteMap } from '../components/route-map';
 import { Management } from '../components/management';
@@ -23,7 +23,8 @@ import { ChartData } from '../components/chart-data';
 
 const routeColors = ['#708fce', '#7F9A80', '#556e92', '#a4b9d0', '#576d60', '#b5bdd0'];
 export default function Routes() {
-  const { view } = useAnalysis();
+  const { view, data } = useAnalysis();
+  const { money, compactMoney } = moneyFormatters(data.metadata.currency);
   const [params, setParams] = useSearchParams();
   const selected =
     view.routeStats.find((r) => r.id === params.get('roteiro')) ?? view.routeStats[0];
@@ -34,14 +35,12 @@ export default function Routes() {
       const key = `${booking.routeId}:${booking.travelDate.slice(0, 7)}`;
       demand.set(key, (demand.get(key) ?? 0) + booking.travelers);
     }
-    return view.monthly
-      .slice(-12)
-      .map(({ month }) => ({
-        month,
-        ...Object.fromEntries(
-          view.routeStats.map((route) => [route.id, demand.get(`${route.id}:${month}`) ?? 0]),
-        ),
-      }));
+    return view.monthly.slice(-12).map(({ month }) => ({
+      month,
+      ...Object.fromEntries(
+        view.routeStats.map((route) => [route.id, demand.get(`${route.id}:${month}`) ?? 0]),
+      ),
+    }));
   }, [view]);
   return (
     <>

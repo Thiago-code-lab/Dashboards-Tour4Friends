@@ -4,7 +4,7 @@ import { useAnalysis } from '../app/context';
 import { PageHeading, GlobalFilters } from '../components/layout';
 import { Badge, DataTable, Kpi, Panel, Progress } from '../components/ui';
 import { SimpleBarChart } from '../components/charts';
-import { compactMoney, dateLabel, money, number, percent } from '../lib/format';
+import { moneyFormatters, dateLabel, number, percent } from '../lib/format';
 import { conversionRate } from '../lib/analytics/metrics';
 import { exportCsv, importBookingsCsv } from '../lib/csv';
 import { Management } from '../components/management';
@@ -25,6 +25,7 @@ export default function Reservations() {
     commitImport,
     saving,
   } = useAnalysis();
+  const { money, compactMoney } = moneyFormatters(data.metadata.currency);
   const [batch, setBatch] = useState<ImportValidation | null>(null);
   const [status, setStatus] = useState('all');
   const [notice, setNotice] = useState('');

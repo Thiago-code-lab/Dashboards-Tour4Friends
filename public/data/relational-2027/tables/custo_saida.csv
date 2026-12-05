@@ -1,0 +1,21 @@
+﻿codigo_custo;codigo_saida;codigo_parceiro;codigo_hospedagem;tipo;data;valor_orcado;valor_real_ou_estimado;situacao
+CST-0001;SAI-001;;;pacote operacional;2027-04-01;2960.00;2960.00;já pago
+CST-0002;SAI-002;;;pacote operacional;2027-04-03;976.00;976.00;já pago
+CST-0003;SAI-003;;;pacote operacional;2027-04-05;792.00;792.00;já pago
+CST-0004;SAI-004;;;pacote operacional;2027-04-07;912.00;912.00;já pago
+CST-0005;SAI-005;;;pacote operacional;2027-04-09;1300.00;1300.00;já pago
+CST-0006;SAI-006;;;pacote operacional;2027-04-11;632.00;632.00;já pago
+CST-0007;SAI-007;;;pacote operacional;2027-04-13;2960.00;2960.00;já pago
+CST-0008;SAI-008;;;pacote operacional;2027-04-15;976.00;976.00;já pago
+CST-0009;SAI-009;;;pacote operacional;2027-04-17;792.00;792.00;já pago
+CST-0010;SAI-010;;;pacote operacional;2027-04-19;912.00;912.00;já pago
+CST-0011;SAI-011;;;pacote operacional;2027-04-21;1300.00;1300.00;já pago
+CST-0012;SAI-012;;;pacote operacional;2027-04-23;632.00;632.00;já pago
+CST-0013;SAI-013;;;pacote operacional;2027-09-25;2960.00;2960.00;ainda estimado
+CST-0014;SAI-014;;;pacote operacional;2027-09-28;0.00;0.00;ainda estimado
+CST-0015;SAI-015;;;pacote operacional;2027-08-02;1160.00;1160.00;já pago
+CST-0016;SAI-016;;;pacote operacional;2027-08-08;912.00;912.00;já pago
+CST-0017;SAI-017;;;pacote operacional;2027-08-14;1912.00;1912.00;já pago
+CST-0018;SAI-018;;;pacote operacional;2027-08-20;1312.00;1312.00;já pago
+CST-0019;SAI-019;;;pacote operacional;2027-08-26;4852.00;4852.00;já pago
+CST-0020;SAI-020;;;pacote operacional;2027-09-01;6920.00;6920.00;já pago
