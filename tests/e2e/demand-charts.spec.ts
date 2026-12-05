@@ -4,6 +4,12 @@ import { readFileSync } from 'node:fs';
 test('demanda apresenta formatos distintos e preserva os valores e dados consultáveis', async ({ page }) => {
   await page.goto('#/demanda');
   await expect(page.getByTestId('analytics-fingerprint')).toBeVisible();
+  const estimate = page.locator('.kpi').filter({ hasText: 'Estimativa de demanda' });
+  await expect(estimate.locator('.metric-value')).toHaveText('30');
+  await expect(estimate).toContainText('Indicativa · próximos 6 meses');
+  await page.getByLabel('Horizonte da previsão').selectOption('12');
+  await expect(estimate.locator('.metric-value')).toHaveText('60');
+  await page.getByLabel('Horizonte da previsão').selectOption('6');
   for (const label of ['Gráfico de demanda mensal observada',
     'Gráfico de Viajantes confirmados por roteiro', 'Distribuição dos meses por volume de viajantes']) {
     const chart = page.getByRole('img', { name: label, exact: true });
