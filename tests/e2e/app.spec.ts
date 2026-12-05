@@ -164,3 +164,16 @@ test('roteiros extensos e ações de hospedagem cabem em telas estreitas', async
     );
   }
 });
+
+test('referências documentais longas cabem em fonte alternativa no celular', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('#/catalogo');
+  await expect(
+    page.getByRole('heading', { name: 'Gerador de orçamento', exact: true }),
+  ).toBeVisible();
+  await page.addStyleTag({ content: ':root { --font-sans: Arial, sans-serif; }' });
+  await expect(page.getByText(/Valores_Roteiros_Autoguiados_2027.pdf/).first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+    true,
+  );
+});
