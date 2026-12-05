@@ -9,6 +9,7 @@ import { conversionRate } from '../lib/analytics/metrics';
 import { exportCsv, importBookingsCsv } from '../lib/csv';
 import { Management } from '../components/management';
 import { Dialog } from '../components/dialog';
+import { CustomerCrossAnalysis } from '../components/customer-cross-analysis';
 import type { ImportValidation } from '../types/api';
 const statusLabels = { confirmed: 'Confirmada', pending: 'Pendente', cancelled: 'Cancelada' };
 
@@ -28,6 +29,7 @@ export default function Reservations() {
   const { money, compactMoney } = moneyFormatters(data.metadata.currency);
   const [batch, setBatch] = useState<ImportValidation | null>(null);
   const [status, setStatus] = useState('all');
+  const [subTab, setSubTab] = useState<'reservations' | 'customers'>('reservations');
   const [notice, setNotice] = useState('');
   const [failed, setFailed] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -108,7 +110,33 @@ export default function Reservations() {
         onChange={(e) => void importFile(e.target.files?.[0])}
       />
       <GlobalFilters />
-      <Management resource="bookings" />
+      <div className="module-toolbar" role="tablist" aria-label="Visões de reservas e clientes">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subTab === 'reservations'}
+            className={`button small ${subTab === 'reservations' ? 'primary' : ''}`}
+            onClick={() => setSubTab('reservations')}
+          >
+            Reservas e funil
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subTab === 'customers'}
+            className={`button small ${subTab === 'customers' ? 'primary' : ''}`}
+            onClick={() => setSubTab('customers')}
+          >
+            Clientes &amp; Perfil ({data.customers.length})
+          </button>
+        </div>
+      </div>
+      {subTab === 'customers' ? (
+        <CustomerCrossAnalysis />
+      ) : (
+        <>
+          <Management resource="bookings" />
       {batch && (
         <Dialog title="Confirmar importação" busy={saving} onClose={() => setBatch(null)}>
           <p className="panel-prose">
@@ -369,6 +397,8 @@ export default function Reservations() {
           para reimportação.
         </p>
       </Panel>
+        </>
+      )}
     </>
   );
 }

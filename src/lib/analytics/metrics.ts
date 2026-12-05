@@ -1,6 +1,7 @@
 import type { Booking, Dataset, Filters, Thresholds } from '../../types/domain';
 import { divide, mean, monthRange, sum } from '../format';
 import { matchesRoute } from './route-scope';
+import { relationalScope } from '../relational/scope';
 
 export function nps(scores: number[]): number | null {
   if (!scores.length) return null;
@@ -54,23 +55,21 @@ export function analyze(data: Dataset, filters: Filters) {
   const allByDeparture = Map.groupBy(data.bookings, (b) => b.departureId);
   const routeMatches = (id: string) => matchesRoute(routeMap.get(id)!, filters);
   const routes = data.routes.filter((r) => routeMatches(r.id));
-  const bookings = data.bookings.filter(
-    (b) =>
-      routeMatches(depMap.get(b.departureId)!.routeId) &&
-      inPeriod(depMap.get(b.departureId)!.date, filters) &&
-      (filters.category === 'all' || b.category === filters.category),
-  );
+  const scope = relationalScope(data, filters);
+  const bookings = scope.hasDemographics
+    ? scope.bookings.map((booking) => ({ ...booking, travelerIds: scope.travelerIds(booking) }))
+    : scope.bookings;
   const confirmed = bookings.filter((b) => b.status === 'confirmed');
   const bookingIds = new Set(bookings.map((b) => b.id));
-  const departures = data.departures.filter(
-    (d) => routeMatches(d.routeId) && inPeriod(d.date, filters),
-  );
+  const departures = scope.departures;
   const departureIds = new Set(departures.map((d) => d.id));
   const leads = data.leads.filter(
     (l) =>
       routeMatches(l.routeId) &&
       inPeriod(l.createdAt, filters) &&
-      (filters.category === 'all' || l.category === filters.category),
+      (filters.category === 'all' || l.category === filters.category) &&
+      (!scope.hasDemographics || (!!l.customerId && scope.eligibleCustomers.has(l.customerId))) &&
+      (!scope.locality || scope.bookings.some((booking) => booking.leadId === l.id)),
   );
   const feedback = data.feedback.filter((f) => bookingIds.has(f.bookingId));
   const bookingsByDep = Map.groupBy(confirmed, (b) => b.departureId);
@@ -78,7 +77,9 @@ export function analyze(data: Dataset, filters: Filters) {
     .filter(
       (a) =>
         departureIds.has(a.departureId) &&
-        (filters.category === 'all' || a.category === filters.category),
+        (filters.category === 'all' || a.category === filters.category) &&
+        (!scope.locality || a.locality === scope.locality) &&
+        (!data.metadata.datasetId || (a.date >= filters.start && a.date <= filters.end)),
     )
     .map((a) => {
       const committed = sum(bookingsByDep.get(a.departureId) ?? [], (b) =>

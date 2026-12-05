@@ -17,6 +17,7 @@ import { dateLabel, number, percent } from '../lib/format';
 import { exportCsv } from '../lib/csv';
 import { useForecast } from '../hooks/useForecast';
 import { RouteMap } from '../components/route-map';
+import { CustomerPanorama } from '../components/customer-panorama';
 
 export default function Overview() {
   const { view, insights, filters } = useAnalysis();
@@ -173,6 +174,7 @@ export default function Overview() {
           </div>
         </Panel>
       </div>
+      <CustomerPanorama />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import rawSource from './capacity-source.json';
 import type { Dataset } from '../../types/domain';
 import { dateLabel } from '../format';
+import { partnerServes } from '../relational/scope';
 
 const sourceSchema = z.object({ source: z.string(), sha256: z.string().length(64),
   referenceDate: z.string().nullable(), records: z.array(z.object({
@@ -29,7 +30,7 @@ export function structuralCapacity(routeId: string, city: string, country: strin
 }
 
 export const hotelQuerySchema = z.object({ routeId: z.string().min(1), startDate: z.iso.date()
-  .refine((value) => value >= '2027-01-01' && value <= '2027-12-31', 'Consulte uma data de 2027.'),
+  .refine((value) => value >= '2026-01-01' && value <= '2030-12-31', 'Consulte uma data entre 2026 e 2030.'),
   travelers: z.number().int().min(1).max(100), rooms: z.number().int().min(1).max(100),
   roomType: z.enum(['Individual', 'Duplo casal', 'Duplo twin', 'Misto']),
   category: z.enum(['Premium', 'Conforto', 'Economica']),
@@ -109,7 +110,7 @@ export function planHotelStays(data: Dataset, input: HotelQuery): StayPlan[] {
   if (!data.routes.some((route) => route.id === query.routeId)) throw new Error('Roteiro não cadastrado.');
   const commitments = hotelCommitments(data);
   const premiumCities = new Set(data.partners.filter((partner) => partner.hotelCategory === 'Premium').map((partner) => partner.locality));
-  const partnersByCity = Map.groupBy(data.partners.filter((partner) => partner.routeId === query.routeId), (partner) => partner.cityId ?? partner.locality);
+  const partnersByCity = Map.groupBy(data.partners.filter((partner) => partnerServes(partner, query.routeId)), (partner) => partner.cityId ?? partner.locality);
   let walkingStage = 0;
   return (data.routeNights ?? []).filter((stay) => stay.routeId === query.routeId).sort((a, b) => a.order - b.order).flatMap((stay) => {
     const stageLabel = stay.kind === 'caminhada' ? `Etapa ${++walkingStage}` : stay.kind === 'pre-etapa' ? 'Pré-etapa' : 'Pós-etapa';

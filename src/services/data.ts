@@ -6,8 +6,9 @@ export interface DataRepository {
   load(signal?: AbortSignal): Promise<Dataset>;
 }
 export class StaticDataRepository implements DataRepository {
+  constructor(private readonly source = 'operacional-2027') {}
   async load(signal?: AbortSignal): Promise<Dataset> {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/relational-2027.json`, { signal });
+    const response = await fetch(`${import.meta.env.BASE_URL}data/${this.source}.json`, { signal });
     if (!response.ok) throw new Error(`Não foi possível carregar a base (${response.status}).`);
     return validateDataset(await response.json());
   }

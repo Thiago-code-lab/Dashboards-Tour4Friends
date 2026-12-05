@@ -230,7 +230,14 @@ export function GlobalFilters({
   const [draft, setDraft] = useState<Filters>(filters);
   const [error, setError] = useState('');
   useEffect(() => setDraft(filters), [filters]);
-  const change = (key: keyof Filters, value: string) => setDraft((p) => ({ ...p, [key]: value }));
+  const change = (key: keyof Filters, value: string) => {
+    const next = { ...draft, [key]: value };
+    setDraft(next);
+    if (!next.start || !next.end || next.start > next.end) {
+      setError('Informe um período válido: início anterior ao fim.'); return;
+    }
+    setError(''); setFilters(next);
+  };
   return (
     <form
       className="filter-bar"
@@ -318,13 +325,32 @@ export function GlobalFilters({
           aria-label="Limpar filtros"
           title="Limpar filtros"
           onClick={() => {
-            setFilters({ ...DEFAULT_FILTERS, start: '2027-01-01', end: '2027-12-31' });
+            const year = data?.metadata.datasetId?.includes('2026') ? '2026' : '2027';
+            setFilters({ ...DEFAULT_FILTERS, start: `${year}-01-01`, end: `${year}-12-31` });
             setError('');
           }}
         >
           <RotateCcw size={15} />
         </button>
       </div>
+      <details className="profile-filters">
+        <summary>Localidade e perfil dos viajantes</summary>
+        <div className="profile-filter-grid">
+          <label>Cidade do Caminho<select aria-label="Filtrar cidade do Caminho" value={draft.city ?? 'all'} onChange={(event) => change('city',event.target.value)}>
+            <option value="all">Todas as cidades</option>
+            {(data?.cities ?? []).map((city) => <option key={city.id} value={city.name}>{city.name}</option>)}
+          </select></label>
+          <label>Faixa etária<select aria-label="Filtrar faixa etária" value={draft.ageBand ?? 'all'} onChange={(event) => change('ageBand',event.target.value)}>
+            <option value="all">Todas as idades</option>{['18–39','40–55','56–70','71+'].map((value) => <option key={value}>{value}</option>)}
+          </select></label>
+          <label>UF de origem<select aria-label="Filtrar UF de origem" value={draft.state ?? 'all'} onChange={(event) => change('state',event.target.value)}>
+            <option value="all">Todas as UFs</option>{[...new Set(data?.customers.flatMap((customer) => customer.state ? [customer.state] : []))].sort().map((value) => <option key={value}>{value}</option>)}
+          </select></label>
+          <label>Sexo<select aria-label="Filtrar sexo" value={draft.sex ?? 'all'} onChange={(event) => change('sex',event.target.value)}>
+            <option value="all">Todos</option><option value="F">Feminino</option><option value="M">Masculino</option>
+          </select></label>
+        </div>
+      </details>
       {error && (
         <p role="alert" className="filter-error">
           {error}

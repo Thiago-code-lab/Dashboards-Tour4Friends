@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { Database, ShieldCheck } from 'lucide-react';
 import { useApp } from '../app/context';
+import { SourcePicker } from './source-picker';
 export function ConnectionBar() {
+  const { data, source } = useApp();
+  const year = source === 'historica-2026' ? '2026' : '2027';
   return (
     <div className="connection-area no-print">
       <div className="connection-bar demo">
-        <span><Database size={16} /><strong>Base relacional 2027 · EUR</strong></span>
+        <span><Database size={16} /><strong>Base relacional {year} · EUR</strong></span>
         <span>Dados simulados · fonte única dos painéis</span>
       </div>
+      <SourcePicker />
       <details className="base-sources">
         <summary>Fontes e limites desta base</summary>
         <p>Exportação relacional fornecida pela Tour4Friends. Valores em euros, sem conversão do histórico em reais.
@@ -15,7 +19,7 @@ export function ConnectionBar() {
           Previsões dependem da quantidade de meses completos e podem ficar indisponíveis por histórico insuficiente.</p>
         <p>“Fechou” nos contatos registra o contrato comercial; uma reserva pode continuar pendente ou ser cancelada.
           As vendas contam apenas reservas confirmadas. Lisboa tem duração e etapas operacionais pendentes.</p>
-        <a className="text-link" href={`${import.meta.env.BASE_URL}data/relational-2027.json`} download>Baixar base dos painéis (JSON)</a>
+        <a className="text-link" href={`${import.meta.env.BASE_URL}data/${data?.metadata.datasetId ?? 'operacional-2027'}.json`} download>Baixar base dos painéis (JSON)</a>
       </details>
     </div>
   );

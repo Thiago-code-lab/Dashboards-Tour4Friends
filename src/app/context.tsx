@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { z } from 'zod';
-import { ApiDataRepository, repository } from '../services/data';
+import { ApiDataRepository, StaticDataRepository } from '../services/data';
 import { api, ApiError } from '../services/api';
 import { authenticate, endSession } from '../services/auth';
 import { analyze, DEFAULT_FILTERS, DEFAULT_THRESHOLDS } from '../lib/analytics/metrics';
@@ -30,6 +30,7 @@ const storedSchema = z.object({
     route: z.string(),
     modality: z.string(),
     category: z.string(),
+    city: z.string().optional(), ageBand: z.string().optional(), state: z.string().optional(), sex: z.string().optional(),
   }),
   thresholds: z.object({
     attention: z.number().min(1).max(99),
@@ -43,18 +44,26 @@ const defaultState = {
   thresholds: DEFAULT_THRESHOLDS,
   statuses: {} as Record<string, AlertStatus>,
 };
-function readPreferences(): typeof defaultState {
+type SourceId = 'operacional-2027' | 'historica-2026' | 'importada';
+function initialSource(): SourceId {
+  try { return localStorage.getItem('t4f-relational-source-v2') === 'historica-2026' ? 'historica-2026' : 'operacional-2027'; }
+  catch { return 'operacional-2027'; }
+}
+function readPreferences(source: SourceId): typeof defaultState {
+  const defaults = { ...defaultState, filters: { ...defaultState.filters,
+    start: source === 'historica-2026' ? '2026-01-01' : '2027-01-01',
+    end: source === 'historica-2026' ? '2026-12-31' : '2027-12-31' } };
   try {
-    const raw = localStorage.getItem('t4f-preferences-2027-v1');
-    if (!raw) return defaultState;
+    const raw = localStorage.getItem(`t4f-preferences-${source}-v2`);
+    if (!raw) return defaults;
     const parsed = storedSchema.safeParse(JSON.parse(raw));
     return parsed.success &&
       parsed.data.filters.start <= parsed.data.filters.end &&
       parsed.data.thresholds.attention < parsed.data.thresholds.critical
       ? parsed.data
-      : defaultState;
+      : defaults;
   } catch {
-    return defaultState; /* Invalid preferences revert to the documented demo defaults. */
+    return defaults;
   }
 }
 const connectedRepository = new ApiDataRepository(api);
@@ -62,7 +71,9 @@ function initialMode(): 'demo' | 'api' {
   return import.meta.env.VITE_DATA_MODE === 'api' ? 'api' : 'demo';
 }
 function useAppState() {
-  const [preferences, setPreferences] = useState(readPreferences);
+  const [source, setSource] = useState<SourceId>(initialSource);
+  const [preferences, setPreferences] = useState(() => readPreferences(source));
+  const [uploadedData, setUploadedData] = useState<Dataset | null>(null);
   const [mode, setMode] = useState<'demo' | 'api'>(initialMode);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [data, setData] = useState<Dataset | null>(null);
@@ -79,7 +90,8 @@ function useAppState() {
       if (mode === 'api' && !user) return;
       try {
         const [next, alertState] = await Promise.all([
-          mode === 'demo' ? repository.load(signal) : connectedRepository.load(signal),
+          mode === 'demo' ? source === 'importada' && uploadedData ? Promise.resolve(uploadedData)
+            : new StaticDataRepository(source).load(signal) : connectedRepository.load(signal),
           mode === 'api' ? api.get<AlertResponse>('/alerts', signal) : Promise.resolve(null),
         ]);
         if (current !== generation.current) return;
@@ -93,7 +105,7 @@ function useAppState() {
         throw err;
       }
     },
-    [mode, user],
+    [mode, user, source, uploadedData],
   );
   useEffect(() => {
     try {
@@ -139,14 +151,15 @@ function useAppState() {
   }, [mode, user, saving, refresh]);
   useEffect(() => {
     try {
-      localStorage.setItem('t4f-preferences-2027-v1', JSON.stringify(preferences));
+      localStorage.setItem(`t4f-preferences-${source}-v2`, JSON.stringify(preferences));
+      if (source !== 'importada') localStorage.setItem('t4f-relational-source-v2', source);
       setStorageError('');
     } catch {
       setStorageError(
         'Armazenamento do navegador indisponível. As preferências permanecem somente nesta sessão.',
       );
     }
-  }, [preferences]);
+  }, [preferences, source]);
   const thresholds = mode === 'api' ? DEFAULT_THRESHOLDS : preferences.thresholds;
   const statuses =
     mode === 'api'
@@ -206,6 +219,17 @@ function useAppState() {
     ).catch(() => {});
   };
   return {
+    source,
+    chooseSource: (next: Exclude<SourceId, 'importada'>) => {
+      generation.current++;
+      setData(null); setPreferences(readPreferences(next)); setSource(next); setMode('demo');
+    },
+    importRelationalData: (next: Dataset) => {
+      generation.current++;
+      setUploadedData(next); setSource('importada'); setMode('demo');
+      setPreferences({ ...defaultState, filters: { ...DEFAULT_FILTERS,
+        start: next.metadata.historyStart, end: next.departures.map((row) => row.endDate).sort().at(-1) ?? next.metadata.referenceDate } });
+    },
     data,
     view,
     mode,

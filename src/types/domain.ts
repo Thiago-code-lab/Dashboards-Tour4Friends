@@ -20,6 +20,7 @@ export const bookingSchema = z.object({
   cancellationReason: z.string().nullable(),
   occupancy: z.enum(['individual', 'duplo']).optional(),
   roomCount: count.positive().optional(),
+  travelerRooms: z.array(z.object({ customerId: id, type: z.enum(['single', 'duplo casal', 'duplo twin', 'triplo']) })).optional(),
 });
 export const datasetSchema = z.object({
   metadata: z.object({
@@ -33,6 +34,11 @@ export const datasetSchema = z.object({
     currency: z.enum(['BRL', 'EUR']),
     profile: z.literal('relational_2027').optional(),
     notes: z.array(z.string().max(600)).optional(),
+    datasetId: z.string().max(100).optional(),
+    sourceFilename: z.string().max(180).optional(),
+    sourceSha256: z.string().length(64).optional(),
+    importedTables: z.record(z.string(), count).optional(),
+    sourceViews: z.array(id).optional(),
   }),
   routes: z.array(
     z.object({
@@ -54,8 +60,10 @@ export const datasetSchema = z.object({
       city: id.optional(),
       age: count.optional(),
       sex: z.enum(['F', 'M']).optional(),
+      state: z.string().max(2).optional(),
     }),
   ),
+  cities: z.array(z.object({ id, name: id, country: id })).optional(),
   routeNights: z
     .array(
       z.object({
@@ -90,6 +98,7 @@ export const datasetSchema = z.object({
       capacity: count.positive(),
       transferConfirmed: z.boolean(),
       transferDue: isoDate,
+      travelKind: z.enum(['individual', 'casal', 'grupo']).optional(),
     }),
   ),
   bookings: z.array(bookingSchema),
@@ -171,6 +180,10 @@ export type Filters = {
   route: string;
   modality: string;
   category: string;
+  city?: string;
+  ageBand?: string;
+  state?: string;
+  sex?: string;
 };
 export type AlertStatus = 'open' | 'reviewed' | 'resolved';
 export type Alert = {

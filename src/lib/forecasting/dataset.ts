@@ -1,6 +1,6 @@
 import type { Dataset, Filters } from '../../types/domain';
 import { monthRange } from '../format';
-import { matchesRoute } from '../analytics/route-scope';
+import { relationalScope } from '../relational/scope';
 import { fingerprint } from '../analytics/numerical';
 import { forecastDemand, type ForecastResult, type Observation } from './models';
 
@@ -19,22 +19,20 @@ export function historicalSeries(data: Dataset, filters: Filters): Observation[]
   const start =
     filters.start > data.metadata.historyStart ? filters.start : data.metadata.historyStart;
   const end = filters.end < data.metadata.historyEnd ? filters.end : data.metadata.historyEnd;
-  const routes = new Map(data.routes.map((route) => [route.id, route]));
   const departures = new Map(data.departures.map((departure) => [departure.id, departure]));
+  const scope = relationalScope(data, { ...filters, start, end });
   const demand = new Map<string, number>();
-  for (const booking of data.bookings) {
+  for (const booking of scope.bookings) {
     const departure = departures.get(booking.departureId)!;
-    const route = routes.get(departure.routeId)!;
     if (
       booking.status !== 'confirmed' ||
       departure.date < start ||
       departure.date > end ||
-      !matchesRoute(route, filters) ||
       (filters.category !== 'all' && filters.category !== booking.category)
     )
       continue;
     const month = departure.date.slice(0, 7);
-    demand.set(month, (demand.get(month) ?? 0) + booking.travelerIds.length);
+    demand.set(month, (demand.get(month) ?? 0) + scope.travelerIds(booking).length);
   }
   return monthRange(start, end)
     .filter((month) => {

@@ -1,5 +1,6 @@
 import type { Analysis } from './analytics/metrics';
 import type { Dataset } from '../types/domain';
+import { partnerServes } from './relational/scope';
 
 export const LIMITED_CAPACITY_THRESHOLD = 20;
 // Approximate city centres for schematic route display; never used for navigation.
@@ -33,5 +34,5 @@ export function cityAvailability(view: Analysis, routeId: string, city: string, 
 }
 
 export function cityPartners(data: Dataset, routeId: string, city: string) {
-  return data.partners.filter((partner) => partner.routeId === routeId && partner.locality === city);
+  return data.partners.filter((partner) => partnerServes(partner, routeId) && partner.locality === city);
 }

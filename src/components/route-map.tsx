@@ -8,6 +8,8 @@ import itineraries from '../lib/map-itineraries.json';
 import { cityAvailability, cityCoordinates, cityPartners, LIMITED_CAPACITY_THRESHOLD,
   type MapCity, type MapRoute } from '../lib/route-map';
 import { dateLabel } from '../lib/format';
+import { localityTravelers } from '../lib/relational/analytics';
+import { hotelCategoryLabel } from '../lib/relational/scope';
 
 const colors = ['#9a3412', '#1d4ed8', '#854d0e', '#6b21a8', '#075985', '#166534', '#334155'];
 const dashes = ['', '12 6', '3 6', '14 5 3 5', '8 5', '2 5', '14 8'];
@@ -102,6 +104,14 @@ function CityCapacity({ routeId, city, departureId }: { routeId: string; city: s
   const { data, view } = useAnalysis();
   const slots = cityAvailability(view, routeId, city, departureId);
   const partners = cityPartners(data, routeId, city);
+  const travelers = localityTravelers(data, view, routeId, city, departureId);
+  const partnerMap = new Map(partners.map((partner) => [partner.id, partner]));
+  const totalRooms = partners.reduce((sum, partner) => sum + (partner.rooms ?? 0), 0);
+  const highOccupancy = slots.some((slot) => {
+    const rooms = partnerMap.get(slot.partnerId)?.rooms;
+    return rooms ? slot.committed / rooms > 0.8 : false;
+  });
+  const lowRoomSupply = partners.length > 0 && totalRooms > 0 && totalRooms <= 10;
   return <div className="space-y-4">
     <h3>Capacidade contratada por data e hospedagem</h3>
     <p>O limite de atenção é de {LIMITED_CAPACITY_THRESHOLD} vagas livres por hospedagem e data.
@@ -109,14 +119,29 @@ function CityCapacity({ routeId, city, departureId }: { routeId: string; city: s
     {!slots.length && <p>Capacidade não informada para esta cidade no recorte selecionado.</p>}
     {slots.some((slot) => slot.available < LIMITED_CAPACITY_THRESHOLD) &&
       <p className="notice" role="status">⚠ Atenção: Capacidade limitada. Priorizar reserva.</p>}
+    {(highOccupancy || lowRoomSupply) &&
+      <p className="notice" role="status">⚠ Indicador de risco de lotação: {highOccupancy ? 'comprometimento acima de 80% dos quartos cadastrados' : ''}{highOccupancy && lowRoomSupply ? ' e ' : ''}{lowRoomSupply ? `apenas ${totalRooms} quartos cadastrados na localidade` : ''}.</p>}
     <ul className="space-y-2">{slots.map((slot) => <li key={slot.id}>
       <strong>{dateLabel(slot.date)} · {slot.partnerName}</strong>
       <p>{slot.capacity} vagas contratadas · {slot.committed} comprometidas · {slot.available} livres · {slot.confirmed ? 'Confirmado pelo hotel' : 'Confirmação pendente'}</p>
       {slot.partnerCategory && slot.partnerCategory !== slot.category &&
-        <p>Categoria da reserva: {slot.category} · hospedagem: {slot.partnerCategory} (substituição prevista na base).</p>}
+        <p>Categoria da reserva: {hotelCategoryLabel(slot.category)} · hospedagem: {hotelCategoryLabel(slot.partnerCategory)} (substituição prevista na base).</p>}
     </li>)}</ul>
     <h3>Hospedagens cadastradas</h3>
     {!partners.length && <p>Nenhuma hospedagem cadastrada para este roteiro e cidade.</p>}
-    <ul>{partners.map((partner) => <li key={partner.id}>{partner.name} · {partner.rooms ?? 'Quantidade não informada'} quartos cadastrados</li>)}</ul>
+    <ul>{partners.map((partner) => <li key={partner.id}>
+      <strong>{partner.name}</strong> · {hotelCategoryLabel(partner.hotelCategory ?? partner.category)} · {partner.rooms ?? 'Quantidade não informada'} quartos cadastrados
+    </li>)}</ul>
+    <h3>Viajantes atendidos nesta localidade no período filtrado</h3>
+    {!travelers.length && <p>Nenhum viajante confirmado nesta localidade para o recorte atual.</p>}
+    {travelers.length > 0 && (
+      <ul className="space-y-1">
+        {travelers.map((traveler, index) => (
+          <li key={`${traveler.bookingId}-${traveler.id}-${index}`}>
+            <strong>{traveler.id} · {traveler.label}</strong> · {traveler.city ?? 'Origem não informada'}{traveler.state ? `/${traveler.state}` : ''} · {traveler.roomType} · Saída {traveler.departureId}
+          </li>
+        ))}
+      </ul>
+    )}
   </div>;
 }
