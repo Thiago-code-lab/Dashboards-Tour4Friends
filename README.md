@@ -7,7 +7,7 @@
 
 Painel de BI da Tour4Friends, agência que leva viajantes aos Caminhos de Santiago. Reúne reservas, demanda, roteiros e hospedagem, e monta orçamentos. É o Projeto Integrador V da Fatec Ipiranga.
 
-**[Abrir o painel](https://thiago-code-lab.github.io/Dashboards-Tour4Friends/)**, direto no navegador e sem login.
+**[Abrir o painel](https://thiago-code-lab.github.io/Dashboards-Tour4Friends/)**, direto no navegador e sem login. Para um resumo, veja a [página do projeto](https://thiago-code-lab.github.io/Dashboards-Tour4Friends/projeto/).
 
 Os dados são simulados: 20 clientes, 168 hotéis e 62 cidades, com valores em euro. Nada ali é disponibilidade real.
 

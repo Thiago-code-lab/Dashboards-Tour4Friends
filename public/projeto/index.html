@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc61a">
+<title>T4F Performance, por Thiago Cardoso</title>
+<meta name="description" content="Painel de BI para uma agência que leva viajantes aos Caminhos de Santiago. Reúne reservas, demanda, roteiros e hospedagem, e monta orçamentos.">
+<link rel="canonical" href="https://thiago-code-lab.github.io/Dashboards-Tour4Friends/projeto/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thiago-code-lab.github.io/Dashboards-Tour4Friends/projeto/">
+<meta property="og:title" content="T4F Performance">
+<meta property="og:description" content="Painel de BI para uma agência que leva viajantes aos Caminhos de Santiago. Reúne reservas, demanda, roteiros e hospedagem, e monta orçamentos.">
+<meta property="og:image" content="https://thiago-code-lab.github.io/thiago-720.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projeto.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<main id="conteudo">
+<div class="hero"><div class="wrap">
+<nav aria-label="Navegação principal"><a href="/">Thiago Cardoso</a><a href="#rodar">Rodar</a><a href="#projetos">Outros projetos</a><a href="https://github.com/Thiago-code-lab/Dashboards-Tour4Friends">GitHub</a></nav>
+<h1>T4F Performance</h1>
+<p class="lead">Painel de BI para uma agência que leva viajantes aos Caminhos de Santiago. Reúne reservas, demanda, roteiros e hospedagem, e monta orçamentos.</p>
+<div class="actions"><a class="btn" href="../">Abrir o painel</a><a class="btn btn-line" href="https://github.com/Thiago-code-lab/Dashboards-Tour4Friends">Ver o código</a></div>
+<picture><source media="(max-width: 640px)" srcset="abertura-pagina-celular.svg" width="640" height="338"><img src="abertura-pagina.svg" width="1200" height="514" alt="Mapa dos Caminhos Francês e Português até Santiago de Compostela, com 35 pontos."></picture>
+<p class="caption">Os 35 viajantes da base simulada, um ponto para cada, nos Caminhos Francês e Português.</p>
+</div></div>
+<section class="how"><div class="wrap">
+<h2>17 tabelas, 6 telas</h2>
+<p>As chaves são conferidas antes de os dados chegarem aos painéis.</p>
+<picture><source media="(max-width: 640px)" srcset="dados-pagina-celular.svg" width="640" height="636"><img src="dados-pagina.svg" width="1200" height="516" alt="17 tabelas passam pela conferência de chaves e alimentam as 6 telas do painel." loading=lazy></picture>
+</div></section>
+<section id="rodar"><div class="wrap">
+<h2>Rodar no seu computador</h2>
+<p>Você precisa do Node.js 22.12 ou superior. Não há banco nem credencial para configurar.</p>
+<ol class="steps">
+<li>
+<h3>Baixe e rode</h3>
+<pre tabindex="0"><code>git clone https://github.com/Thiago-code-lab/Dashboards-Tour4Friends.git
+cd Dashboards-Tour4Friends
+npm ci
+npm run dev</code></pre>
+</li>
+</ol>
+</div></section>
+<section class="facts"><div class="wrap">
+<h2>O que cada tela responde</h2>
+<p>O painel abre no navegador, sem login.</p>
+<table><tbody>
+<tr><th scope="row">Visão geral</th><td>Quantas reservas, viajantes e saídas existem</td></tr>
+<tr><th scope="row">Demanda e previsões</th><td>Como a procura varia no ano</td></tr>
+<tr><th scope="row">Reservas e comercial</th><td>Onde os interessados param antes de reservar</td></tr>
+<tr><th scope="row">Roteiros</th><td>Quanto cada percurso vende e custa</td></tr>
+<tr><th scope="row">Hospedagem</th><td>Que hotéis contatar em cada noite</td></tr>
+<tr><th scope="row">Gerador de orçamento</th><td>Quanto custa a viagem de um cliente</td></tr>
+</tbody></table>
+<ul class="stack" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Leaflet</li><li>Recharts</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+<p class="note">Projeto Integrador V da Fatec Ipiranga, com dados simulados. FastAPI e PostgreSQL são um laboratório opcional.</p>
+</div></section>
+<section class="others" id="projetos"><div class="wrap">
+<h2>Outros projetos</h2>
+<ul>
+<li><h3><a href="https://thiago-code-lab.github.io/aws-streaming-fraud-detection/">Detecção de fraudes na AWS</a></h3><p>Pipeline que dá uma pontuação de risco a cada transação, com regras explicáveis</p></li>
+<li><h3><a href="https://thiago-code-lab.github.io/data-engineering-netflix/">Pipeline ETL Netflix</a></h3><p>Lê, limpa e grava 8.807 títulos no PostgreSQL</p></li>
+<li><h3><a href="https://thiago-code-lab.github.io/tour4friends-datalake/">Tour4Friends Data Lake</a></h3><p>Reservas de turismo em camadas Bronze, Silver e Gold</p></li>
+<li><h3><a href="https://thiago-code-lab.github.io/projeto-phoenix/">Projeto Phoenix</a></h3><p>Metas, hábitos, finanças e estudos em um aplicativo de desktop</p></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">
+<strong>Thiago Cardoso</strong>
+<div class="actions"><a class="btn" href="/">Ver o portfólio</a><a class="btn btn-line" href="https://www.linkedin.com/in/analyticsthiagocardoso/">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>
